@@ -1,6 +1,24 @@
 const STORAGE_KEY = 'crm_ui_lab_theme_v1';
 const CUSTOM_PROFILES_KEY = 'crm_ui_lab_custom_profiles_v1';
 
+const DEFAULT_BG_CONFIG = {
+  meshColors: ['#2BFF4F', '#00B3FF', '#7A5CFF', '#FF5AA0'],
+  aurora: { playing: true, speed: 7, opacity: 62, mode: 'wave' },
+  image: { url: '', name: '', opacity: 55, blur: 0, fit: 'cover' },
+  dither: { useBrand: true, color1: '#0B0D12', color2: '#C7F000', pixelSize: 3 },
+  spatial: { scene: 'sunlit', veil: 18, blur: 0 }
+};
+
+function makeBgConfig(spatialOverride = {}) {
+  return {
+    meshColors: [...DEFAULT_BG_CONFIG.meshColors],
+    aurora: { ...DEFAULT_BG_CONFIG.aurora },
+    image: { ...DEFAULT_BG_CONFIG.image },
+    dither: { ...DEFAULT_BG_CONFIG.dither },
+    spatial: { ...DEFAULT_BG_CONFIG.spatial, ...spatialOverride }
+  };
+}
+
 export const PRESET_PROFILES = {
   'twenty-light': {
     id: 'twenty-light',
@@ -11,6 +29,9 @@ export const PRESET_PROFILES = {
     font: 'Inter',
     radius: 8,
     density: 'standard',
+    glassCards: false,
+    background: 'none',
+    bgConfig: makeBgConfig(),
     tokens: {
       '--bg-canvas': '#F7F8FA',
       '--bg-surface': '#FFFFFF',
@@ -42,6 +63,9 @@ export const PRESET_PROFILES = {
     font: 'Inter',
     radius: 8,
     density: 'standard',
+    glassCards: false,
+    background: 'none',
+    bgConfig: makeBgConfig(),
     tokens: {
       '--bg-canvas': '#08090A',
       '--bg-surface': '#0F1011',
@@ -73,6 +97,9 @@ export const PRESET_PROFILES = {
     font: 'Inter',
     radius: 6,
     density: 'standard',
+    glassCards: false,
+    background: 'none',
+    bgConfig: makeBgConfig(),
     tokens: {
       '--bg-canvas': '#F6F6F5',
       '--bg-surface': '#FFFFFF',
@@ -104,6 +131,9 @@ export const PRESET_PROFILES = {
     font: 'Montserrat',
     radius: 8,
     density: 'standard',
+    glassCards: false,
+    background: 'none',
+    bgConfig: makeBgConfig(),
     tokens: {
       '--bg-canvas': '#0B0D12',
       '--bg-surface': '#171D26',
@@ -124,6 +154,142 @@ export const PRESET_PROFILES = {
       '--status-err-bg': '#351319',
       '--status-info-fg': '#7DD3FC',
       '--status-info-bg': '#0F2537'
+    }
+  },
+  'vertix-glass': {
+    id: 'vertix-glass',
+    label: 'Vertix Spatial Glass',
+    swatch: '#0F7B6C',
+    builtin: true,
+    ctaUsesAccent: false,
+    font: 'Inter',
+    radius: 12,
+    density: 'standard',
+    glassCards: true,
+    background: 'spatial',
+    bgConfig: makeBgConfig({ scene: 'sunlit', veil: 18, blur: 0 }),
+    tokens: {
+      '--bg-canvas': '#D6CDC1',
+      '--bg-surface': '#FAF8F5',
+      '--bg-elevated': '#EFEAE2',
+      '--border-subtle': '#DED7CC',
+      '--border-control': '#7D756B',
+      '--text-primary': '#161412',
+      '--text-secondary': '#3B3631',
+      '--text-muted': '#5E5850',
+      '--accent-primary': '#0F7B6C',
+      '--cta-solid-bg': '#161412',
+      '--cta-solid-fg': '#FFFFFF',
+      '--status-ok-fg': '#0E6235',
+      '--status-ok-bg': '#E3F5EA',
+      '--status-warn-fg': '#784500',
+      '--status-warn-bg': '#FDF1D6',
+      '--status-err-fg': '#991B22',
+      '--status-err-bg': '#FCE8E8',
+      '--status-info-fg': '#0B5D56',
+      '--status-info-bg': '#DCF2EF'
+    }
+  },
+  'refract-dark': {
+    id: 'refract-dark',
+    label: 'Refract Liquid Dark',
+    swatch: '#F2683F',
+    builtin: true,
+    ctaUsesAccent: true,
+    font: 'Inter',
+    radius: 12,
+    density: 'standard',
+    glassCards: true,
+    background: 'spatial',
+    bgConfig: makeBgConfig({ scene: 'noir', veil: 28, blur: 0 }),
+    tokens: {
+      '--bg-canvas': '#07080C',
+      '--bg-surface': '#12141C',
+      '--bg-elevated': '#1B1E2A',
+      '--border-subtle': '#262A3A',
+      '--border-control': '#6B728E',
+      '--text-primary': '#F4F6FB',
+      '--text-secondary': '#C5CBE0',
+      '--text-muted': '#8E96B2',
+      '--accent-primary': '#F2683F',
+      '--cta-solid-bg': '#F2683F',
+      '--cta-solid-fg': '#0B0D12',
+      '--status-ok-fg': '#6EE7B7',
+      '--status-ok-bg': '#0C291E',
+      '--status-warn-fg': '#FCD34D',
+      '--status-warn-bg': '#2D1F05',
+      '--status-err-fg': '#FDA4AF',
+      '--status-err-bg': '#36131A',
+      '--status-info-fg': '#93C5FD',
+      '--status-info-bg': '#10233F'
+    }
+  },
+  'limora-olive': {
+    id: 'limora-olive',
+    label: 'Limora Olive & Lime',
+    swatch: '#BDEA34',
+    builtin: true,
+    ctaUsesAccent: false,
+    font: 'Plus Jakarta Sans',
+    radius: 12,
+    density: 'standard',
+    glassCards: false,
+    background: 'none',
+    bgConfig: makeBgConfig(),
+    tokens: {
+      '--bg-canvas': '#E4E6DE',
+      '--bg-surface': '#F7F8F4',
+      '--bg-elevated': '#EAECE3',
+      '--border-subtle': '#D8DDD0',
+      '--border-control': '#6F7565',
+      '--text-primary': '#171A10',
+      '--text-secondary': '#3D4233',
+      '--text-muted': '#5B6150',
+      '--accent-primary': '#4D6B06',
+      '--cta-solid-bg': '#171A10',
+      '--cta-solid-fg': '#FFFFFF',
+      '--status-ok-fg': '#185E2A',
+      '--status-ok-bg': '#E2F3E4',
+      '--status-warn-fg': '#754700',
+      '--status-warn-bg': '#FBF0CE',
+      '--status-err-fg': '#941E1B',
+      '--status-err-bg': '#FBE7E5',
+      '--status-info-fg': '#174E63',
+      '--status-info-bg': '#DFF0F6'
+    }
+  },
+  'folio-paper': {
+    id: 'folio-paper',
+    label: 'Folio Warm Paper',
+    swatch: '#28664B',
+    builtin: true,
+    ctaUsesAccent: false,
+    font: 'DM Sans',
+    radius: 8,
+    density: 'standard',
+    glassCards: false,
+    background: 'spatial',
+    bgConfig: makeBgConfig({ scene: 'atelier', veil: 12, blur: 0 }),
+    tokens: {
+      '--bg-canvas': '#F3EDE2',
+      '--bg-surface': '#FBF8F2',
+      '--bg-elevated': '#EFE9DD',
+      '--border-subtle': '#DFD6C7',
+      '--border-control': '#7F7364',
+      '--text-primary': '#241F1A',
+      '--text-secondary': '#4A4138',
+      '--text-muted': '#6B5F52',
+      '--accent-primary': '#28664B',
+      '--cta-solid-bg': '#241F1A',
+      '--cta-solid-fg': '#FBF8F2',
+      '--status-ok-fg': '#1B5E37',
+      '--status-ok-bg': '#E1EFE4',
+      '--status-warn-fg': '#78490A',
+      '--status-warn-bg': '#F5E7C9',
+      '--status-err-fg': '#8E2619',
+      '--status-err-bg': '#F4E0DA',
+      '--status-info-fg': '#234975',
+      '--status-info-bg': '#E0E8F2'
     }
   }
 };
@@ -227,7 +393,11 @@ function escapeHtml(text) {
 function cloneProfiles(src) {
   const out = {};
   Object.entries(src).forEach(([k, v]) => {
-    out[k] = { ...v, tokens: { ...v.tokens } };
+    out[k] = {
+      ...v,
+      tokens: { ...v.tokens },
+      bgConfig: v.bgConfig ? JSON.parse(JSON.stringify(v.bgConfig)) : null
+    };
   });
   return out;
 }

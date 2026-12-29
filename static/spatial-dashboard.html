@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es" data-density="standard" data-glass-cards="true" data-spatial-scene="sunlit" data-active-bg="spatial" data-sp-accent="emerald">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM UI Lab — Vista Demo Espacial (6 Vistas + 8 Skins)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>@layer reset, tokens, base, layouts, components, utilities;</style>
+  <link rel="stylesheet" href="./css/layers.css">
+  <link rel="stylesheet" href="./css/components-inputs.css">
+  <link rel="stylesheet" href="./css/components-data-overlays.css">
+  <link rel="stylesheet" href="./css/components-spatial.css">
+  <link rel="stylesheet" href="./css/backgrounds.css">
+  <link rel="stylesheet" href="./css/spatial-dashboard.css">
+</head>
+<body class="sp-body">
+  <div id="ambientBgStage" class="ambient-bg-stage" aria-hidden="true">
+    <div id="bgLayerSpatial" class="ambient-layer bg-spatial-layer" data-active="true">
+      <div class="bg-spatial-scene"></div>
+      <div class="bg-spatial-veil"></div>
+    </div>
+  </div>
+
+  <div class="sp-shell">
+    <!-- Floating Smoked-Glass Capsule Topbar -->
+    <header class="sp-topbar">
+      <div class="sp-anchor">
+        <button type="button" class="sp-hello" data-pop-trigger="spUserPop" aria-expanded="false" aria-haspopup="menu">
+          <span class="sp-avatar">RV</span>
+          <strong>Hola, Ronal Vargas</strong>
+        </button>
+        <div id="spUserPop" class="sp-pop left" role="menu" data-open="false">
+          <button type="button" class="sp-menu-item" data-sp-nav="settings">Apariencia &amp; Skins</button>
+          <button type="button" class="sp-menu-item" data-quick-act="replay">Repetir coreografía</button>
+          <button type="button" class="sp-menu-item" data-quick-act="palette">Paleta de comandos (⌘K)</button>
+          <hr style="border:0;border-top:1px solid var(--border-subtle);margin:4px 0">
+          <a href="./index.html" class="sp-menu-item">← Volver a CRM UI Lab (39)</a>
+        </div>
+      </div>
+
+      <div class="sp-ask-wrap">
+        <form id="spAskForm" class="sp-ask">
+          <span class="ai-orb" aria-hidden="true">
+            <span class="ai-orb__lobe ai-orb__lobe--1 bg-anim-controlled"></span>
+            <span class="ai-orb__lobe ai-orb__lobe--2 bg-anim-controlled"></span>
+            <span class="ai-orb__lobe ai-orb__lobe--3 bg-anim-controlled"></span>
+          </span>
+          <input id="spAskInput" type="text" placeholder="Ordena: Congelar tarjeta, Límite 9000, Skin Refract, Filtrar pendientes..." autocomplete="off">
+          <button type="button" class="sp-kbd-pill" data-quick-act="palette">⌘K</button>
+        </form>
+      </div>
+
+      <div class="sp-top-actions">
+        <a href="./index.html" class="sp-back-link">← Laboratorio (39)</a>
+        <div class="sp-anchor">
+          <button type="button" class="sp-circle-btn" data-pop-trigger="spNotifPop" aria-expanded="false" aria-label="Notificaciones">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="spBellDot" class="sp-dot"></span>
+          </button>
+          <div id="spNotifPop" class="sp-pop right" data-open="false" style="width:310px">
+            <div class="flex-between" style="margin-bottom:8px">
+              <strong>Notificaciones</strong>
+              <button type="button" class="crm-btn crm-btn--ghost" style="font-size:11px;padding:0 6px" id="spMarkReadBtn">Marcar todo</button>
+            </div>
+            <div id="spNotifList" class="flex-col" style="gap:6px"></div>
+            <button type="button" class="crm-btn crm-btn--outline w-full" style="margin-top:8px" data-sp-nav="activity">Ver toda la actividad</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="sp-frame">
+      <!-- Overlapping Left Glass Rail -->
+      <aside class="sp-rail" aria-label="Navegación principal espacial">
+        <nav class="sp-rail-pill">
+          <div id="spRailGroup" class="sp-rail-group">
+            <div id="spRailInd" class="sp-rail-ind" aria-hidden="true"></div>
+            <button type="button" class="sp-rail-btn" data-sp-nav="overview" aria-current="page" title="Resumen">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            </button>
+            <button type="button" class="sp-rail-btn" data-sp-nav="activity" aria-current="false" title="Actividad">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </button>
+            <button type="button" class="sp-rail-btn" data-sp-nav="cards" aria-current="false" title="Tarjetas y Límites">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </button>
+            <button type="button" class="sp-rail-btn" data-sp-nav="invoices" aria-current="false" title="Pipeline y Facturas">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+            </button>
+            <button type="button" class="sp-rail-btn" data-sp-nav="reports" aria-current="false" title="Reportes">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </button>
+            <button type="button" class="sp-rail-btn" data-sp-nav="settings" aria-current="false" title="Apariencia y Skins">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </button>
+          </div>
+          <div id="spRailMore" class="sp-rail-more" data-open="false">
+            <div class="sp-rail-more-clip">
+              <div class="sp-rail-more-inner">
+                <button type="button" class="sp-rail-btn" data-quick-act="transfer" title="Transferir">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/></svg>
+                </button>
+                <a href="./index.html" class="sp-rail-btn" title="Volver al Laboratorio">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          <button id="spRailMoreBtn" type="button" class="sp-rail-btn sp-rail-chev" aria-expanded="false" aria-label="Mostrar más acciones">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Frosted Stage Panel -->
+      <main class="sp-panel">
+        <div class="sp-page-head">
+          <div>
+            <h1 id="spPageTitle">Resumen Espacial</h1>
+            <p id="spPageSub">Estado consolidado de cuentas, cash-flow y operaciones CRM en vivo.</p>
+          </div>
+          <div class="flex-row" style="gap:8px">
+            <select id="spCurrencySelect" class="sp-currency-select" aria-label="Divisa global">
+              <option value="USD">USD $</option>
+              <option value="EUR">EUR €</option>
+              <option value="GBP">GBP £</option>
+              <option value="MXN">MXN $</option>
+            </select>
+            <button type="button" class="crm-btn crm-btn--outline" data-sp-nav="settings">Skins (8)</button>
+            <button type="button" class="crm-btn" data-quick-act="transfer">+ Transferir</button>
+          </div>
+        </div>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section class="sp-view" data-view="overview">
+          <div class="sp-ov-grid">
+            <div class="sp-col-stack">
+              <article class="sp-card" style="--d:0">
+                <div class="flex-between">
+                  <span class="crm-hint" style="font-size:12.5px">Balance Total Consolidado</span>
+                  <span class="delta-pill ok tnum">+5.8% ↑</span>
+                </div>
+                <strong id="spTotalBalance" class="sp-balance-val tnum">$689,372.00</strong>
+                <div class="sp-spark-wrap">
+                  <svg id="spBalanceSpark" aria-label="Balance últimos 30 días"></svg>
+                </div>
+                <span id="spSparkReadout" class="crm-hint mono tnum">Día 30 · $689,000</span>
+                <div class="flex-row" style="gap:8px">
+                  <button type="button" class="crm-btn" style="flex:1" data-quick-act="transfer">Transferir</button>
+                  <button type="button" class="crm-btn crm-btn--outline" style="flex:1" data-quick-act="request">Solicitar</button>
+                </div>
+                <div class="sp-soft-box">
+                  <div class="flex-between" style="margin-bottom:8px">
+                    <strong style="font-size:12px">Billeteras Multidivisa</strong>
+                    <span class="crm-hint">4 cuentas</span>
+                  </div>
+                  <div id="spWalletsStrip" class="sp-wallets-strip"></div>
+                </div>
+              </article>
+
+              <article class="sp-card" style="--d:2">
+                <div class="flex-between">
+                  <strong style="font-size:14px">Límite Mensual de Gasto</strong>
+                  <button type="button" class="crm-btn crm-btn--ghost" style="font-size:11.5px" data-sp-nav="cards">Ajustar →</button>
+                </div>
+                <div id="spSplitMeter" class="split-meter">
+                  <div class="flex-between">
+                    <span class="crm-hint">Liquidado + Pendiente</span>
+                    <span class="flex-row" style="gap:6px"><span class="mono tnum" data-split-pct>74%</span><span class="delta-pill ok" data-split-state>En ritmo</span></span>
+                  </div>
+                  <div class="split-meter__track" data-split-track data-tone="ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74">
+                    <div class="split-meter__fill" style="transform:scaleX(0.74)">
+                      <span class="split-meter__settled" data-split-settled style="flex-grow:78"></span>
+                      <span class="split-meter__pending" data-split-pending style="flex-grow:22"></span>
+                    </div>
+                  </div>
+                  <input type="range" class="bg-range" data-split-range min="10" max="100" value="74" aria-label="Simular gasto mensual">
+                  <span class="crm-hint mono tnum" data-split-detail></span>
+                </div>
+              </article>
+            </div>
+
+            <div class="sp-col-stack">
+              <article id="spSpotKpis" class="sp-card" style="--d:1">
+                <strong style="font-size:14px">Indicadores Clave</strong>
+                <div class="spot-kpi-grid" role="radiogroup" aria-label="KPI destacado">
+                  <button type="button" class="spot-kpi" role="radio" aria-checked="true" tabindex="0" data-kpi-label="Ganancias" data-kpi-detail="$48.9k (+12.4%)">
+                    <span class="spot-kpi__glow" aria-hidden="true"></span>
+                    <span class="spot-kpi__head"><span>Ganancias</span></span>
+                    <strong class="spot-kpi__val tnum">$48.9k</strong>
+                    <span class="spot-kpi__foot"><span class="delta-pill ok tnum">+12%</span></span>
+                  </button>
+                  <button type="button" class="spot-kpi" role="radio" aria-checked="false" tabindex="-1" data-kpi-label="Gasto" data-kpi-detail="$19.4k (−4.1%)">
+                    <span class="spot-kpi__glow" aria-hidden="true"></span>
+                    <span class="spot-kpi__head"><span>Gasto</span></span>
+                    <strong class="spot-kpi__val tnum">$19.4k</strong>
+                    <span class="spot-kpi__foot"><span class="delta-pill info tnum">−4%</span></span>
+                  </button>
+                  <button type="button" class="spot-kpi" role="radio" aria-checked="false" tabindex="-1" data-kpi-label="Ingresos" data-kpi-detail="$135.3k (+8.2%)">
+                    <span class="spot-kpi__glow" aria-hidden="true"></span>
+                    <span class="spot-kpi__head"><span>Ingresos</span></span>
+                    <strong class="spot-kpi__val tnum">$135k</strong>
+                    <span class="spot-kpi__foot"><span class="delta-pill ok tnum">+8%</span></span>
+                  </button>
+                  <button type="button" class="spot-kpi" role="radio" aria-checked="false" tabindex="-1" data-kpi-label="Cierre" data-kpi-detail="44.5% en 30 días">
+                    <span class="spot-kpi__glow" aria-hidden="true"></span>
+                    <span class="spot-kpi__head"><span>Cierre</span></span>
+                    <strong class="spot-kpi__val tnum">44.5%</strong>
+                    <span class="spot-kpi__foot"><span class="delta-pill ok tnum">+3%</span></span>
+                  </button>
+                </div>
+                <span class="crm-hint mono tnum" data-spot-readout>Ganancias · $48.9k (+12.4%)</span>
+              </article>
+
+              <article class="sp-card" style="--d:3">
+                <div class="flex-between">
+                  <strong style="font-size:14px">Mis Tarjetas 3D</strong>
+                  <button type="button" class="crm-btn crm-btn--outline" data-quick-act="card">+ Añadir</button>
+                </div>
+                <div id="spOverviewCardSlot"></div>
+                <span class="crm-hint">Haz clic en la tarjeta para girarla 180° o ve a <strong>Tarjetas &amp; Límites</strong>.</span>
+              </article>
+            </div>
+
+            <div class="sp-col-stack">
+              <article id="spCashFlow" class="sp-card" style="--d:2;flex:1">
+                <div class="cashflow-chart" style="flex:1;justify-content:space-between">
+                  <div class="cashflow-head">
+                    <strong style="font-size:14px">Cash-Flow (12 meses)</strong>
+                    <div class="cashflow-legend">
+                      <button type="button" class="cf-legend-btn" data-cf-toggle="kept" aria-pressed="true"><span class="cf-swatch cf-swatch--kept"></span>Retenido</button>
+                      <button type="button" class="cf-legend-btn" data-cf-toggle="spent" aria-pressed="true"><span class="cf-swatch cf-swatch--spent"></span>Gastado</button>
+                    </div>
+                  </div>
+                  <div class="cashflow-plot" data-cf-plot data-hovering="false"></div>
+                  <span class="crm-hint mono tnum" data-cf-readout></span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Operations Table spanning 3 columns -->
+            <article class="sp-card sp-span-3" style="--d:4">
+              <div class="flex-between" style="flex-wrap:wrap;gap:10px">
+                <strong style="font-size:15px">Operaciones Recientes CRM</strong>
+                <div class="flex-row" style="gap:6px">
+                  <div class="crm-input-wrap" style="min-height:32px;width:210px">
+                    <input id="spLedgerSearch" type="search" class="crm-input" placeholder="Buscar cuenta o ID..." style="height:30px">
+                  </div>
+                  <button type="button" class="profile-chip" data-status-filter="ALL" aria-pressed="true">Todas</button>
+                  <button type="button" class="profile-chip" data-status-filter="Completado" aria-pressed="false">Completado</button>
+                  <button type="button" class="profile-chip" data-status-filter="Pendiente" aria-pressed="false">Pendiente</button>
+                  <button type="button" class="crm-btn crm-btn--outline" id="spExportCsvBtn">Exportar CSV</button>
+                </div>
+              </div>
+              <div class="table-shell">
+                <table class="crm-table">
+                  <thead>
+                    <tr>
+                      <th style="width:34px"></th>
+                      <th>ID</th>
+                      <th>Concepto / Cuenta</th>
+                      <th>Estado</th>
+                      <th class="text-right">Monto</th>
+                      <th>Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="spLedgerBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: ACTIVITY -->
+        <section class="sp-view" data-view="activity" hidden>
+          <article class="sp-card">
+            <div class="flex-between">
+              <strong style="font-size:16px">Cronología Completa de Movimientos</strong>
+              <button type="button" class="crm-btn crm-btn--outline" id="spActExportBtn">Exportar CSV</button>
+            </div>
+            <div id="spActivityTimeline" class="sp-timeline"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 3: CARDS & LIMITS -->
+        <section class="sp-view" data-view="cards" hidden>
+          <div class="sp-split-2">
+            <article class="sp-card">
+              <strong style="font-size:16px">Escenario 3D de Tarjeta</strong>
+              <div id="spCardsHero" class="sp-soft-box" style="padding:28px 16px"></div>
+              <div id="spCardsPicker" class="flex-row" style="gap:8px"></div>
+            </article>
+            <article class="sp-card">
+              <strong style="font-size:16px">Controles de Seguridad &amp; Límites</strong>
+              <div id="spCardsControls"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 4: INVOICES -->
+        <section class="sp-view" data-view="invoices" hidden>
+          <div class="sp-split-2">
+            <article class="sp-card">
+              <strong style="font-size:16px">Facturas Emitidas</strong>
+              <div id="spInvList" class="flex-col" style="gap:8px"></div>
+            </article>
+            <div id="spInvPreview"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: REPORTS -->
+        <section class="sp-view" data-view="reports" hidden>
+          <div class="flex-between" style="margin-bottom:14px">
+            <div class="flex-row" style="gap:6px">
+              <button type="button" class="profile-chip" data-rep-period="week" aria-pressed="false">Semana</button>
+              <button type="button" class="profile-chip" data-rep-period="month" aria-pressed="false">Mes</button>
+              <button type="button" class="profile-chip" data-rep-period="year" aria-pressed="true">Año</button>
+            </div>
+            <button type="button" class="crm-btn crm-btn--outline" id="spRepExportBtn">Exportar CSV</button>
+          </div>
+          <div class="sp-split-reports">
+            <article class="sp-card">
+              <strong style="font-size:15px">Ingresos vs Gastos (Curva Bézier SVG)</strong>
+              <svg id="spReportLineSvg" style="width:100%;height:200px"></svg>
+            </article>
+            <article class="sp-card">
+              <strong style="font-size:15px">Gasto por Categoría</strong>
+              <div id="spReportDonut" class="sp-donut-wrap"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SETTINGS & SKINS -->
+        <section class="sp-view" data-view="settings" hidden>
+          <div class="flex-col" style="gap:18px">
+            <article class="sp-card">
+              <strong style="font-size:16px">8 Pieles Oficiales de CRM UI Lab</strong>
+              <p class="crm-hint">Sincronizadas con <code>ThemeStudio</code> vía <code>localStorage</code> y FastAPI.</p>
+              <div id="spSkinsGrid" class="sp-skins-grid"></div>
+            </article>
+            <article class="sp-card">
+              <div class="sp-split-2">
+                <div class="flex-col" style="gap:10px">
+                  <strong style="font-size:14px">Acento Contextual</strong>
+                  <div id="spAccentsRow" class="sp-accent-dots"></div>
+                  <div class="flex-between" style="margin-top:8px">
+                    <span>Modo Cristal Espacial</span>
+                    <button type="button" id="spGlassToggle" class="crm-switch" role="switch" aria-checked="true"><span class="crm-switch__thumb"></span></button>
+                  </div>
+                </div>
+                <div class="flex-col" style="gap:10px">
+                  <strong style="font-size:14px">Escena Espacial &amp; Densidad</strong>
+                  <div class="flex-row" style="gap:6px">
+                    <button type="button" class="profile-chip" data-sp-scene="sunlit" aria-pressed="true">Sunlit</button>
+                    <button type="button" class="profile-chip" data-sp-scene="noir" aria-pressed="false">Noir</button>
+                    <button type="button" class="profile-chip" data-sp-scene="atelier" aria-pressed="false">Atelier</button>
+                  </div>
+                  <div class="flex-row" style="gap:6px">
+                    <button type="button" class="profile-chip" data-sp-density="standard" aria-pressed="true">Estándar</button>
+                    <button type="button" class="profile-chip" data-sp-density="compact" aria-pressed="false">Compacta (0.78×)</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bottom Floating Glass Dock -->
+  <nav class="sp-dock" aria-label="Dock rápido espacial">
+    <div id="spDockTrack" class="spatial-dock__track" role="tablist">
+      <div id="spDockPill" class="spatial-dock__pill" aria-hidden="true"></div>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="overview" aria-selected="true" tabindex="0">Resumen</button>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="activity" aria-selected="false" tabindex="-1">Actividad</button>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="cards" aria-selected="false" tabindex="-1">Tarjetas</button>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="invoices" aria-selected="false" tabindex="-1">Facturas</button>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="reports" aria-selected="false" tabindex="-1">Reportes</button>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="settings" aria-selected="false" tabindex="-1">Skins</button>
+    </div>
+    <div class="spatial-dock-wrap" style="padding:0;border:0;background:none;box-shadow:none;backdrop-filter:none">
+      <button id="spDockPlus" type="button" class="spatial-dock__plus" aria-expanded="false" aria-label="Acciones rápidas">+</button>
+      <div id="spDockMenu" class="spatial-dock__menu" role="menu" data-open="false">
+        <button type="button" class="sp-menu-item" data-quick-act="transfer">Transferir fondos</button>
+        <button type="button" class="sp-menu-item" data-quick-act="request">Solicitar pago</button>
+        <button type="button" class="sp-menu-item" data-quick-act="card">Nueva tarjeta 3D</button>
+        <button type="button" class="sp-menu-item" data-quick-act="invoice">Nueva factura</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Floating Bulk Bar -->
+  <div id="spBulkBar" class="sp-bulk-bar" data-open="false">
+    <strong id="spBulkCount" class="tnum" style="font-size:12px">0 sel.</strong>
+    <button type="button" class="crm-btn crm-btn--outline" data-sp-bulk="complete">Completar</button>
+    <button type="button" class="crm-btn crm-btn--outline" data-sp-bulk="pending">Pendiente</button>
+    <button type="button" class="crm-btn crm-btn--outline" data-sp-bulk="csv">CSV</button>
+    <button type="button" class="crm-btn crm-btn--danger" data-sp-bulk="delete">Eliminar</button>
+    <button type="button" class="crm-btn crm-btn--ghost" style="color:inherit" data-sp-bulk="clear">×</button>
+  </div>
+
+  <!-- Modals -->
+  <div id="spTransferModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true">
+    <form id="spTransferForm" class="modal-panel">
+      <div class="modal-head">
+        <h2 id="spTrTitle" style="font-size:15px">Transferir fondos</h2>
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-sp-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="crm-field"><label class="crm-label" for="spTrContact">Contacto / Cuenta</label><div class="crm-input-wrap"><input id="spTrContact" class="crm-input" value="Solaris Tech" required></div></div>
+        <div class="crm-field"><label class="crm-label" for="spTrAmount">Monto (USD)</label><div class="crm-input-wrap"><input id="spTrAmount" type="number" class="crm-input tnum" value="500" min="1" required></div></div>
+        <div class="flex-row" style="gap:6px">
+          <button type="button" class="profile-chip tnum" data-q-amt="250">$250</button>
+          <button type="button" class="profile-chip tnum" data-q-amt="500">$500</button>
+          <button type="button" class="profile-chip tnum" data-q-amt="1500">$1,500</button>
+          <button type="button" class="profile-chip tnum" data-q-amt="5000">$5,000</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="crm-btn crm-btn--ghost" data-sp-close>Cancelar</button>
+        <button type="submit" class="crm-btn">Confirmar operación</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="spAddCardModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true">
+    <form id="spAddCardForm" class="modal-panel">
+      <div class="modal-head">
+        <h2 style="font-size:15px">Emitir Nueva Tarjeta 3D</h2>
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-sp-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="card3d-stage">
+          <div id="spNewCardPreview" class="corp-card3d" data-skin="emerald" style="pointer-events:none">
+            <div class="corp-card3d__inner"><div class="corp-card3d__face"><span class="corp-card3d__pill">Vista previa</span><span class="mono" style="font-weight:700">LAB PAY</span></div></div>
+          </div>
+        </div>
+        <div class="crm-field"><label class="crm-label" for="spNewCardLabel">Alias de tarjeta</label><div class="crm-input-wrap"><input id="spNewCardLabel" class="crm-input" placeholder="Ej. Marketing Q1" required></div></div>
+        <div class="card3d-swatches">
+          <button type="button" class="card3d-swatch" data-new-card-skin="emerald" aria-pressed="true" style="background:linear-gradient(135deg,#3FC4AE,#0B6E60)"></button>
+          <button type="button" class="card3d-swatch" data-new-card-skin="onyx" aria-pressed="false" style="background:#18181B"></button>
+          <button type="button" class="card3d-swatch" data-new-card-skin="ember" aria-pressed="false" style="background:linear-gradient(135deg,#F68B5F,#D6491C)"></button>
+          <button type="button" class="card3d-swatch" data-new-card-skin="ocean" aria-pressed="false" style="background:linear-gradient(135deg,#56CCF2,#1D4ED8)"></button>
+          <button type="button" class="card3d-swatch" data-new-card-skin="violet" aria-pressed="false" style="background:linear-gradient(135deg,#B18CFF,#562BC2)"></button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="crm-btn crm-btn--ghost" data-sp-close>Cancelar</button>
+        <button type="submit" class="crm-btn">Crear tarjeta</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="spInvoiceModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true">
+    <form id="spInvoiceForm" class="modal-panel">
+      <div class="modal-head">
+        <h2 style="font-size:15px">Nueva Factura</h2>
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-sp-close aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="crm-field"><label class="crm-label" for="spInvClient">Cliente</label><div class="crm-input-wrap"><input id="spInvClient" class="crm-input" value="Vega Retail" required></div></div>
+        <div class="crm-field"><label class="crm-label" for="spInvAmt">Total (USD)</label><div class="crm-input-wrap"><input id="spInvAmt" type="number" class="crm-input tnum" value="18500" min="100" required></div></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="crm-btn crm-btn--ghost" data-sp-close>Cancelar</button>
+        <button type="submit" class="crm-btn">Emitir factura</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="spReceiptModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 style="font-size:15px">Comprobante de Operación</h2>
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-sp-close aria-label="Cerrar">×</button>
+      </div>
+      <div id="spReceiptBody" class="modal-body"></div>
+      <div class="modal-foot"><button type="button" class="crm-btn" data-sp-close>Listo</button></div>
+    </div>
+  </div>
+
+  <div id="spPaletteModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <input id="spPaletteInput" class="crm-input" style="flex:1;font-size:14px" placeholder="Buscar vista o acción rápida...">
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-sp-close aria-label="Cerrar">×</button>
+      </div>
+      <div id="spPaletteList" class="modal-body" style="gap:4px"></div>
+    </div>
+  </div>
+
+  <div id="spToastViewport" class="toast-viewport" aria-live="polite"></div>
+
+  <script type="module" src="./js/spatial-dashboard.js"></script>
+</body>
+</html>

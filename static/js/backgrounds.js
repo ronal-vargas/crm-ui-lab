@@ -14,7 +14,8 @@ const BG_LABELS = {
   aurora: '02 · Aurora',
   image: '03 · Imagen',
   dither: '04 · Dithering',
-  dots: '05 · Puntos'
+  dots: '05 · Puntos',
+  spatial: '06 · Espacial'
 };
 
 export function createDefaultBgConfig() {
@@ -22,7 +23,8 @@ export function createDefaultBgConfig() {
     meshColors: [...DEFAULT_MESH],
     aurora: { playing: true, speed: 7, opacity: 62, mode: 'wave' },
     image: { url: '', name: '', opacity: 55, blur: 0, fit: 'cover' },
-    dither: { useBrand: true, color1: '#0B0D12', color2: '#C7F000', pixelSize: 3 }
+    dither: { useBrand: true, color1: '#0B0D12', color2: '#C7F000', pixelSize: 3 },
+    spatial: { scene: 'sunlit', veil: 18, blur: 0 }
   };
 }
 
@@ -275,7 +277,8 @@ export class BackgroundManager {
       aurora: document.getElementById('bgLayerAurora'),
       image: document.getElementById('bgLayerImage'),
       dither: document.getElementById('bgLayerDither'),
-      dots: document.getElementById('bgLayerDots')
+      dots: document.getElementById('bgLayerDots'),
+      spatial: document.getElementById('bgLayerSpatial')
     };
 
     this.ditherHero = new BayerDitherBackground(document.getElementById('bgDitherCanvas'), { pixelSize: 4 });
@@ -339,6 +342,7 @@ export class BackgroundManager {
     this.bindAuroraControls();
     this.bindImageControls();
     this.bindDitherControls();
+    this.bindSpatialControls();
 
     window.addEventListener('resize', () => {
       this.ditherHero.render();
@@ -623,17 +627,47 @@ export class BackgroundManager {
     });
   }
 
+  bindSpatialControls() {
+    document.querySelectorAll('[data-spatial-scene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.config.spatial.scene = btn.dataset.spatialScene;
+        this.activeBg = 'spatial';
+        this.applyCssVars();
+        this.syncUI();
+        this.emitChange();
+      });
+    });
+
+    const veilRange = document.getElementById('spatialVeilRange');
+    const blurRange = document.getElementById('spatialBlurRange');
+
+    veilRange?.addEventListener('input', () => {
+      this.config.spatial.veil = Number(veilRange.value);
+      this.applyCssVars();
+      this.syncUI();
+      this.emitChange();
+    });
+
+    blurRange?.addEventListener('input', () => {
+      this.config.spatial.blur = Number(blurRange.value);
+      this.applyCssVars();
+      this.syncUI();
+      this.emitChange();
+    });
+  }
+
   getConfig() {
     return {
       meshColors: [...this.config.meshColors],
       aurora: { ...this.config.aurora },
       image: { ...this.config.image },
-      dither: { ...this.config.dither }
+      dither: { ...this.config.dither },
+      spatial: { ...this.config.spatial }
     };
   }
 
   applyConfig(bg, bgConfig, silent = true) {
-    const valid = ['none', 'mesh', 'aurora', 'image', 'dither', 'dots'];
+    const valid = ['none', 'mesh', 'aurora', 'image', 'dither', 'dots', 'spatial'];
     this.activeBg = valid.includes(bg) ? bg : 'none';
     if (bgConfig && typeof bgConfig === 'object') {
       const def = createDefaultBgConfig();
@@ -643,7 +677,8 @@ export class BackgroundManager {
           : def.meshColors,
         aurora: { ...def.aurora, ...(bgConfig.aurora || {}) },
         image: { ...def.image, ...(bgConfig.image || {}) },
-        dither: { ...def.dither, ...(bgConfig.dither || {}) }
+        dither: { ...def.dither, ...(bgConfig.dither || {}) },
+        spatial: { ...def.spatial, ...(bgConfig.spatial || {}) }
       };
     }
     this.applyCssVars();
@@ -655,7 +690,7 @@ export class BackgroundManager {
   }
 
   setBackground(bg, silent = true) {
-    const valid = ['none', 'mesh', 'aurora', 'image', 'dither', 'dots'];
+    const valid = ['none', 'mesh', 'aurora', 'image', 'dither', 'dots', 'spatial'];
     this.activeBg = valid.includes(bg) ? bg : 'none';
     this.syncUI();
     if (this.activeBg === 'dither') this.ditherHero.render();
@@ -689,6 +724,11 @@ export class BackgroundManager {
       root.setProperty('--custom-bg-fit', fit);
       root.setProperty('--custom-bg-repeat', 'no-repeat');
     }
+
+    const sp = this.config.spatial || { scene: 'sunlit', veil: 18, blur: 0 };
+    document.documentElement.setAttribute('data-spatial-scene', sp.scene || 'sunlit');
+    root.setProperty('--spatial-veil', String(((sp.veil ?? 18) / 100).toFixed(2)));
+    root.setProperty('--spatial-blur', `${sp.blur ?? 0}px`);
   }
 
   refreshThemeColors() {
@@ -785,6 +825,21 @@ export class BackgroundManager {
     document.querySelectorAll('[data-dither-px]').forEach((b) => {
       b.setAttribute('aria-pressed', String(Number(b.dataset.ditherPx) === this.config.dither.pixelSize));
     });
+
+    const sp = this.config.spatial || { scene: 'sunlit', veil: 18, blur: 0 };
+    const spPreview = document.getElementById('bgPreviewSpatialScene');
+    if (spPreview) spPreview.setAttribute('data-preview-scene', sp.scene || 'sunlit');
+    document.querySelectorAll('[data-spatial-scene]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.spatialScene === (sp.scene || 'sunlit')));
+    });
+    const spVeilVal = document.getElementById('spatialVeilVal');
+    const spVeilRange = document.getElementById('spatialVeilRange');
+    if (spVeilVal) spVeilVal.textContent = `${sp.veil ?? 18}%`;
+    if (spVeilRange) spVeilRange.value = String(sp.veil ?? 18);
+    const spBlurVal = document.getElementById('spatialBlurVal');
+    const spBlurRange = document.getElementById('spatialBlurRange');
+    if (spBlurVal) spBlurVal.textContent = `${sp.blur ?? 0}px`;
+    if (spBlurRange) spBlurRange.value = String(sp.blur ?? 0);
   }
 
   emitChange() {

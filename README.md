@@ -1,6 +1,6 @@
 # CRM UI Lab
 
-Catálogo interactivo, laboratorio de temas en vivo y librería de **33 controles CRM en HTML5, CSS3 (`@layer`) y JavaScript ES6 puro** (cero frameworks y cero dependencias externas), diseñado para que cualquier desarrollador copie componentes y le aplique una piel minimalista y accesible a su CRM.
+Catálogo interactivo, laboratorio de temas en vivo y librería de **39 controles CRM en HTML5, CSS3 (`@layer`) y JavaScript ES6 puro** (cero frameworks y cero dependencias externas), más una **Vista Demo Espacial completa** (`spatial-dashboard.html`) para que cualquier desarrollador copie componentes y le aplique una piel minimalista, editorial o glassmórfica accesible a su CRM.
 
 > **Demo en vivo (GitHub Pages):** [https://ronal-vargas.github.io/crm-ui-lab/](https://ronal-vargas.github.io/crm-ui-lab/)
 
@@ -9,7 +9,7 @@ Catálogo interactivo, laboratorio de temas en vivo y librería de **33 controle
 ## Qué incluye
 
 - **1. Motor de Perfiles & Tokens CSS (`ThemeStudio`)**:
-  - 4 pieles prediseñadas: **Twenty Light**, **Linear Dark**, **Espresso Mono** y **Graphite & Electric Lime**.
+  - 8 pieles prediseñadas con auditoría WCAG 2.2 AA: **Twenty Light**, **Linear Dark**, **Espresso Mono**, **Graphite & Electric Lime**, **Vertix Spatial Glass**, **Refract Liquid Dark**, **Limora Olive & Lime** y **Folio Warm Paper**.
   - Creación de perfiles personalizados (persistencia JSON en FastAPI local o `localStorage` automático en modo demo estático) y restauración segura de prediseñados.
   - Editor cromático en vivo con auditoría perceptual **WCAG 2.2 AA + APCA `Lc`**, 8 tipografías, escala de radios (`0px`–`12px`), densidad (`Estándar` / `Compacta 0.78×`) y **exportador CSS `:root`**.
 - **2. Motor de Backgrounds & Lienzo (`BackgroundManager`)**:
@@ -18,14 +18,17 @@ Catálogo interactivo, laboratorio de temas en vivo y librería de **33 controle
   - `03 · Imagen personalizada` (drag & drop, opacidad, blur y ajuste `cover`/`contain`/`repeat`).
   - `04 · Dithering` (Bayer 4×4 en Canvas 2D con selector de 2 colores o sincronización de marca).
   - `05 · Rejilla de puntos` (Canvas interactivo reactivo al cursor/touch con 0% CPU en reposo).
-- **Floating Glass Sidebar**: colapsable (`Ctrl+B` / `⌘B`), tooltips flotantes, bandeja de mensajes sincronizada con el Modal `#31` y **Modo cristal** aplicable a todas las tarjetas `.lab-card`.
-- **33 Objetos Interactivos (`#01`–`#33`)**:
+  - `06 · Escena Espacial` (3 ambientes arquitectónicos CSS/SVG puros sin imágenes externas: `Sunlit`, `Noir`, `Atelier` con velo y blur ajustables).
+- **Floating Glass Sidebar**: colapsable (`Ctrl+B` / `⌘B`), tooltips flotantes, bandeja de mensajes sincronizada con el Modal `#31`, enlace directo a la **Vista Demo Espacial** y **Modo cristal espacial multicapa** (`isolation: isolate` + `::before`).
+- **39 Objetos Interactivos (`#01`–`#39`)**:
   - **A. Entradas y Numéricos (01–07):** validación tardía (*Reward Early, Punish Late*), moneda/teléfono con `tabular-nums`, API token con entropía, buscador global (`Ctrl+K` / `⌘K`), stepper acelerado, slider simple/doble y textarea auto-grow.
   - **B. Selección y Pastillas (08–13):** switch toggle, checkbox tri-estado, radio pills / segmented control deslizante, radio clásico, filter pills y chips dinámicos.
   - **C. Listas, Fechas y Archivos (14–19):** dropdown select custom, listbox multi-select (`Space`), combobox WAI-ARIA 1.2 (`aria-activedescendant`), date & time picker, swatch/hex picker y file dropzone.
   - **D. Botones y Progreso (20–23):** jerarquía de botones + smart tooltips (`500 ms → 0 ms`) + split button, botón asíncrono sin salto de ancho, progress bar (3 formatos), quota meter y skeletons.
   - **E. KPI, Datos y Contenedores (24–30):** sparkline SVG, micro-barras, bullet chart, tarjeta Kanban, tabla CRM con edición en celda y barra masiva, acordeón CSS Grid (`0fr → 1fr`) y tabs deslizantes.
   - **F. Capas Flotantes (31–33):** modal de mensajes con protección de borrador, slide-over drawer (`400px`) y toasts apilados con `Deshacer` + menú contextual (`⋮`).
+  - **G. Espacial & Glass (34–39):** Barra de Comando IA con Orbe CSS vivo, Matriz KPI 2×2 con Spotlight Radial (`clip-path: circle()`), Cash-Flow 12m con trama diagonal accesible, Medidor de Cuota Split (liquidado + pendiente tramado), Tarjeta Corporativa 3D (flip 180° + capa de escarcha *Freeze*) y Dock Flotante Espacial (`ResizeObserver` + menú `+` `135°`).
+- **Vista Demo Completa (`static/spatial-dashboard.html`)**: Dashboard CRM espacial de 6 vistas operativas (`Resumen`, `Actividad`, `Tarjetas & Límites`, `Pipeline & Facturas`, `Reportes`, `Apariencia & Skins`) con riel solapado, topbar ahumada con orbe IA, paleta `⌘K`, multidivisa en vivo, curva Bézier 30d con scrubbing y sincronización bidireccional con `ThemeStudio`.
 
 ---
 

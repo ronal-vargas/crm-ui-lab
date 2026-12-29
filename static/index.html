@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRM UI Lab — 33 Objetos + Backgrounds + ThemeStudio</title>
+  <title>CRM UI Lab — 39 Objetos + 8 Skins + Backgrounds + ThemeStudio</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="alternate icon" href="./favicon.ico" sizes="16x16 32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./css/sidebar.css">
   <link rel="stylesheet" href="./css/components-inputs.css">
   <link rel="stylesheet" href="./css/components-data-overlays.css">
+  <link rel="stylesheet" href="./css/components-spatial.css">
   <link rel="stylesheet" href="./css/backgrounds.css">
 </head>
 <body>
@@ -38,6 +39,10 @@
     <div id="bgLayerDots" class="ambient-layer bg-dots-layer" data-active="false">
       <canvas id="bgDotsCanvas" class="bg-dots-canvas"></canvas>
     </div>
+    <div id="bgLayerSpatial" class="ambient-layer bg-spatial-layer" data-active="false">
+      <div class="bg-spatial-scene"></div>
+      <div class="bg-spatial-veil"></div>
+    </div>
   </div>
 
   <div class="crm-shell">
@@ -58,10 +63,10 @@
             <div class="gs-divider"></div>
 
             <div class="gs-icon-stack">
-              <button type="button" class="gs-icon-btn gs-nav-active gs-tip-trigger" data-nav-collapsed="Catálogo (33)" data-cat="ALL" data-tooltip="Catálogo (33)" aria-label="Catálogo (33)">
+              <button type="button" class="gs-icon-btn gs-nav-active gs-tip-trigger" data-nav-collapsed="Catálogo (39)" data-cat="ALL" data-tooltip="Catálogo (39)" aria-label="Catálogo (39)">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
               </button>
-              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="ThemeStudio" data-action="studio" data-tooltip="ThemeStudio" data-badge="4" aria-label="ThemeStudio">
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="ThemeStudio" data-action="studio" data-tooltip="ThemeStudio" data-badge="8" aria-label="ThemeStudio">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"/></svg>
               </button>
               <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Formularios" data-cat="A" data-tooltip="Formularios" aria-label="Formularios">
@@ -86,8 +91,11 @@
               <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Capas Flotantes" data-cat="F" data-tooltip="Capas Flotantes" aria-label="Capas Flotantes">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="14" height="11" rx="2"/><rect x="7" y="9" width="14" height="11" rx="2"/></svg>
               </button>
-              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Backgrounds (5)" data-action="backgrounds" data-tooltip="Backgrounds (5)" aria-label="Backgrounds">
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Backgrounds (6)" data-action="backgrounds" data-tooltip="Backgrounds (6)" aria-label="Backgrounds">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="9" cy="10" r="4"/><circle cx="15" cy="14" r="4"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Vista Demo Espacial" data-action="spatial-demo" data-tooltip="Vista Demo Espacial" aria-label="Abrir Vista Demo Espacial">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg>
               </button>
               <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Exportar :root" data-action="export" data-tooltip="Exportar :root" aria-label="Exportar :root">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
@@ -130,12 +138,12 @@
               <div>
                 <div class="gs-section-label">Laboratorio</div>
                 <div class="gs-nav-list">
-                  <button type="button" class="gs-nav-btn gs-nav-active" data-nav-item="Catálogo (33)" data-cat="ALL" data-gs-filter="Catálogo todos 33">
-                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Catálogo (33)</span></span>
+                  <button type="button" class="gs-nav-btn gs-nav-active" data-nav-item="Catálogo (39)" data-cat="ALL" data-gs-filter="Catálogo todos 39">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Catálogo (39)</span></span>
                   </button>
                   <button type="button" class="gs-nav-btn" data-nav-item="ThemeStudio" data-action="studio" data-gs-filter="ThemeStudio perfiles colores tokens">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"/></svg><span>ThemeStudio</span></span>
-                    <span id="gsThemeStudioCount" class="gs-pill-count">4</span>
+                    <span id="gsThemeStudioCount" class="gs-pill-count">8</span>
                   </button>
                   <button type="button" class="gs-nav-btn" data-nav-item="Formularios" data-cat="A" data-gs-filter="Formularios entradas inputs">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg><span>Formularios</span></span>
@@ -166,6 +174,7 @@
                           <button type="button" class="gs-sub-btn" data-sub-item="Selección y Pills" data-sub-cat="B"><span class="gs-color-dot" style="background:var(--accent-primary)"></span><span>Selección y Pills</span></button>
                           <button type="button" class="gs-sub-btn" data-sub-item="Listas y Pickers" data-sub-cat="C"><span class="gs-color-dot" style="background:#FBBF24"></span><span>Listas y Pickers</span></button>
                           <button type="button" class="gs-sub-btn" data-sub-item="Acciones y Botones" data-sub-cat="D"><span class="gs-color-dot" style="background:#A78BFA"></span><span>Acciones y Botones</span></button>
+                          <button type="button" class="gs-sub-btn" data-sub-item="Espacial & Glass" data-sub-cat="G"><span class="gs-color-dot" style="background:#14B8A6"></span><span>Espacial &amp; Glass (6)</span></button>
                         </div>
                       </div>
                     </div>
@@ -174,9 +183,13 @@
                   <button type="button" class="gs-nav-btn" data-nav-item="Capas Flotantes" data-cat="F" data-gs-filter="Capas flotantes modal drawer toast">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="14" height="11" rx="2"/><rect x="7" y="9" width="14" height="11" rx="2"/></svg><span>Capas Flotantes</span></span>
                   </button>
-                  <button type="button" class="gs-nav-btn" data-nav-item="Backgrounds (5)" data-action="backgrounds" data-gs-filter="Backgrounds fondos mesh aurora imagen dithering puntos">
+                  <button type="button" class="gs-nav-btn" data-nav-item="Backgrounds (6)" data-action="backgrounds" data-gs-filter="Backgrounds fondos mesh aurora imagen dithering puntos espacial">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="10" r="4"/><circle cx="15" cy="14" r="4"/></svg><span>Backgrounds</span></span>
-                    <span class="gs-pill-count">5</span>
+                    <span class="gs-pill-count">6</span>
+                  </button>
+                  <button type="button" class="gs-nav-btn" data-nav-item="Vista Demo Espacial" data-action="spatial-demo" data-gs-filter="Vista Demo Espacial dashboard vertix refract glass">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M9 10h6M9 14h4"/></svg><span>Demo Espacial</span></span>
+                    <span class="gs-pill-count">↗</span>
                   </button>
                   <button type="button" class="gs-nav-btn" data-nav-item="Exportar :root" data-action="export" data-gs-filter="Exportar css root tokens">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Exportar :root</span></span>
@@ -194,12 +207,12 @@
                 </span>
                 <span id="gsNightSwitch" class="gs-ios-switch" role="switch" aria-checked="false"><span class="gs-ios-thumb"></span></span>
               </button>
-              <button type="button" class="gs-profile-row" data-nav-item="Catálogo (33)" data-cat="ALL">
+              <button type="button" class="gs-profile-row" data-nav-item="Catálogo (39)" data-cat="ALL">
                 <span class="gs-profile-info">
                   <span class="gs-avatar-btn">UI<span class="gs-online-dot"></span></span>
                   <span style="text-align:left">
                     <span class="gs-profile-name" style="display:block">CRM UI Lab</span>
-                    <span class="gs-profile-handle" style="display:block">33 Objetos · ES6</span>
+                    <span class="gs-profile-handle" style="display:block">39 Objetos · ES6</span>
                   </span>
                 </span>
               </button>
@@ -239,7 +252,7 @@
         </div>
 
         <div id="externalCollapsedTooltip" class="gs-floating-tooltip gs-collapsed-tooltip" style="top:80px">
-          <span id="extTooltipLabel">Catálogo (33)</span>
+          <span id="extTooltipLabel">Catálogo (39)</span>
           <span id="extTooltipBadge" class="gs-tip-badge" hidden>12</span>
         </div>
       </nav>
@@ -249,11 +262,12 @@
       <header class="crm-topbar">
         <div class="topbar-left">
           <span class="brand-mark">U</span>
-          <span class="topbar-title">CRM UI Lab · 33 Objetos ES6</span>
-          <span class="topbar-meta">· <strong id="topbarActiveModule" style="color:var(--text-primary);font-weight:600">Catálogo (33)</strong></span>
+          <span class="topbar-title">CRM UI Lab · 39 Objetos ES6</span>
+          <span class="topbar-meta">· <strong id="topbarActiveModule" style="color:var(--text-primary);font-weight:600">Catálogo (39)</strong></span>
         </div>
         <div class="topbar-right">
           <span class="topbar-meta">Perfil: <strong id="topbarProfileLabel" style="color:var(--text-primary)">Graphite &amp; Electric Lime</strong></span>
+          <a href="./spatial-dashboard.html" class="crm-btn">Vista Demo Espacial ↗</a>
           <button id="topbarSearchTriggerBtn" type="button" class="crm-btn crm-btn--outline kb-instant" aria-label="Ir al Buscador Global (Ctrl+K)">Buscar <kbd id="topbarSearchKbd">Ctrl K</kbd></button>
           <button id="topbarToggleSidebarBtn" type="button" class="crm-btn crm-btn--outline" aria-expanded="false">Expandir menú</button>
         </div>
@@ -351,6 +365,7 @@
               <button type="button" class="profile-chip" data-bg-pick="image" aria-pressed="false">03 · Imagen</button>
               <button type="button" class="profile-chip" data-bg-pick="dither" aria-pressed="false">04 · Dithering</button>
               <button type="button" class="profile-chip" data-bg-pick="dots" aria-pressed="false">05 · Puntos</button>
+              <button type="button" class="profile-chip" data-bg-pick="spatial" aria-pressed="false">06 · Espacial</button>
               <button id="bgStudioToggleBtn" type="button" class="crm-btn crm-btn--outline" aria-expanded="true">Ocultar backgrounds</button>
             </div>
           </div>
@@ -489,6 +504,35 @@
                   </div>
                 </div>
 
+                <div class="bg-module-card" data-bg-card="spatial" data-selected="false">
+                  <div class="bg-module-card__head">
+                    <span class="bg-module-card__title">06 · Escena Espacial</span>
+                  </div>
+                  <div class="bg-preview-stage">
+                    <span class="bg-preview-badge">CSS / SVG</span>
+                    <div id="bgPreviewSpatialScene" class="bg-preview--spatial" data-preview-scene="sunlit"></div>
+                  </div>
+                  <div class="mini-option-row">
+                    <button type="button" class="mini-opt-btn" data-spatial-scene="sunlit" aria-pressed="true">Sunlit</button>
+                    <button type="button" class="mini-opt-btn" data-spatial-scene="noir" aria-pressed="false">Noir</button>
+                    <button type="button" class="mini-opt-btn" data-spatial-scene="atelier" aria-pressed="false">Atelier</button>
+                  </div>
+                  <div class="bg-control-row">
+                    <span>Velo</span>
+                    <input id="spatialVeilRange" type="range" class="bg-range" min="0" max="65" value="18" aria-label="Velo escena espacial">
+                    <span id="spatialVeilVal" class="mono tnum">18%</span>
+                  </div>
+                  <div class="bg-control-row">
+                    <span>Blur</span>
+                    <input id="spatialBlurRange" type="range" class="bg-range" min="0" max="24" value="0" aria-label="Desenfoque escena espacial">
+                    <span id="spatialBlurVal" class="mono tnum">0px</span>
+                  </div>
+                  <div class="bg-module-foot">
+                    <span class="crm-hint">Zero assets</span>
+                    <button type="button" class="crm-btn crm-btn--outline" data-bg-toggle="spatial" aria-pressed="false">Activar</button>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>
@@ -496,15 +540,16 @@
 
         <nav class="category-bar" aria-label="Filtrar objetos por categoría">
           <div class="flex-row" style="gap:5px">
-            <button type="button" class="profile-chip" data-cat-filter="ALL" aria-pressed="true">Todos (33)</button>
+            <button type="button" class="profile-chip" data-cat-filter="ALL" aria-pressed="true">Todos (39)</button>
             <button type="button" class="profile-chip" data-cat-filter="A" aria-pressed="false">A. Entradas (7)</button>
             <button type="button" class="profile-chip" data-cat-filter="B" aria-pressed="false">B. Selección (6)</button>
             <button type="button" class="profile-chip" data-cat-filter="C" aria-pressed="false">C. Pickers (6)</button>
             <button type="button" class="profile-chip" data-cat-filter="D" aria-pressed="false">D. Acciones (4)</button>
             <button type="button" class="profile-chip" data-cat-filter="E" aria-pressed="false">E. KPI y Datos (7)</button>
             <button type="button" class="profile-chip" data-cat-filter="F" aria-pressed="false">F. Overlays (3)</button>
+            <button type="button" class="profile-chip" data-cat-filter="G" aria-pressed="false">G. Espacial &amp; Glass (6)</button>
           </div>
-          <span id="catalogCounter" class="catalog-counter tnum">33 de 33 objetos</span>
+          <span id="catalogCounter" class="catalog-counter tnum">39 de 39 objetos</span>
         </nav>
 
         <div class="lab-grid" id="catalogGrid">
@@ -585,7 +630,7 @@
             </div>
             <div class="lab-card__body">
               <div class="crm-field">
-                <label class="crm-label" for="globalSearchInput"><span>Filtrar los 33 objetos del catálogo</span><span id="globalSearchStatus" class="mono muted tnum" aria-live="polite">33 activos</span></label>
+                <label class="crm-label" for="globalSearchInput"><span>Filtrar los 39 objetos del catálogo</span><span id="globalSearchStatus" class="mono muted tnum" aria-live="polite">39 activos</span></label>
                 <div class="crm-input-wrap kb-instant">
                   <span class="crm-input-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg></span>
                   <input id="globalSearchInput" type="search" class="crm-input kb-instant" placeholder="Ej. slider, tabla, combobox..." autocomplete="off" spellcheck="false">
@@ -1266,6 +1311,228 @@
               </div>
             </div>
             <div class="lab-card__foot"><span>Origin anclado al disparador</span><span class="mono">popover</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="G"><h2>G. Componentes Espaciales, Cristal Multicapa y Visualización Avanzada</h2><span>Objetos 34 – 39</span></div>
+
+          <article id="obj-34" class="lab-card span-6" data-category="G" data-num="34" data-keywords="34 barra comando ia orbe css animacion prompt vertix refract limora folio cristal">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">34</span><div><h3 class="lab-card__title">Barra de Comando IA con Orbe CSS</h3><p class="lab-card__sub">Orbe multicapa con 3 lóbulos screen/blur y acciones reales</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 34">&lt;/&gt;</button>
+            </div>
+            <div id="obj-34-orb" class="lab-card__body">
+              <div class="orb-cmd">
+                <form class="orb-cmd__bar" data-orb-form>
+                  <span class="ai-orb" aria-hidden="true">
+                    <span class="ai-orb__lobe ai-orb__lobe--1 bg-anim-controlled"></span>
+                    <span class="ai-orb__lobe ai-orb__lobe--2 bg-anim-controlled"></span>
+                    <span class="ai-orb__lobe ai-orb__lobe--3 bg-anim-controlled"></span>
+                  </span>
+                  <input type="text" class="orb-cmd__input" data-orb-input placeholder="Ordena: Skin Vertix, Activar cristal, Exportar CSS..." autocomplete="off">
+                  <button type="button" class="orb-cmd__clear" data-orb-clear hidden aria-label="Limpiar comando">×</button>
+                  <button type="submit" class="crm-btn">Ejecutar</button>
+                </form>
+                <div class="orb-cmd__chips">
+                  <button type="button" class="profile-chip" data-orb-prompt="Skin Vertix">Skin Vertix</button>
+                  <button type="button" class="profile-chip" data-orb-prompt="Skin Refract">Skin Refract</button>
+                  <button type="button" class="profile-chip" data-orb-prompt="Skin Limora">Skin Limora</button>
+                  <button type="button" class="profile-chip" data-orb-prompt="Activar cristal">Activar cristal</button>
+                  <button type="button" class="profile-chip" data-orb-prompt="Exportar CSS">Exportar CSS</button>
+                </div>
+                <div class="orb-cmd__result" data-orb-result hidden>
+                  <div class="orb-cmd__result-copy">
+                    <strong data-orb-result-title></strong>
+                    <small data-orb-result-sub></small>
+                  </div>
+                  <button type="button" class="crm-btn crm-btn--outline" data-orb-result-action hidden></button>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Cero Canvas/WebGL · 100% CSS</span><span class="mono">mix-blend-mode</span></div>
+          </article>
+
+          <article id="obj-35" class="lab-card span-6" data-category="G" data-num="35" data-keywords="35 kpi spotlight radial clip-path circle matriz 2x2 cqi">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">35</span><div><h3 class="lab-card__title">Matriz KPI 2×2 con Spotlight Radial</h3><p class="lab-card__sub">Expansión clip-path desde el puntero + tipografía fluida cqi</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 35">&lt;/&gt;</button>
+            </div>
+            <div id="obj-35-spot" class="lab-card__body">
+              <div class="spot-kpi-grid" role="radiogroup" aria-label="Seleccionar KPI destacado">
+                <button type="button" class="spot-kpi" role="radio" aria-checked="true" tabindex="0" data-kpi-label="Ingresos Netos" data-kpi-detail="$48,920 · +12.4% este mes">
+                  <span class="spot-kpi__glow" aria-hidden="true"></span>
+                  <span class="spot-kpi__head"><span>Ingresos Netos</span></span>
+                  <strong class="spot-kpi__val tnum">$48.9k</strong>
+                  <span class="spot-kpi__foot"><span class="delta-pill ok tnum">+12.4% ↑</span><span>Mes actual</span></span>
+                </button>
+                <button type="button" class="spot-kpi" role="radio" aria-checked="false" tabindex="-1" data-kpi-label="Gasto Operativo" data-kpi-detail="$19,400 · −4.1% vs objetivo">
+                  <span class="spot-kpi__glow" aria-hidden="true"></span>
+                  <span class="spot-kpi__head"><span>Gasto Operativo</span></span>
+                  <strong class="spot-kpi__val tnum">$19.4k</strong>
+                  <span class="spot-kpi__foot"><span class="delta-pill info tnum">−4.1% ↓</span><span>Controlado</span></span>
+                </button>
+                <button type="button" class="spot-kpi" role="radio" aria-checked="false" tabindex="-1" data-kpi-label="Pipeline Activo" data-kpi-detail="$202,500 en 6 cuentas abiertas">
+                  <span class="spot-kpi__glow" aria-hidden="true"></span>
+                  <span class="spot-kpi__head"><span>Pipeline Activo</span></span>
+                  <strong class="spot-kpi__val tnum">$202k</strong>
+                  <span class="spot-kpi__foot"><span class="delta-pill ok tnum">+8.2% ↑</span><span>6 tratos</span></span>
+                </button>
+                <button type="button" class="spot-kpi" role="radio" aria-checked="false" tabindex="-1" data-kpi-label="Tasa de Cierre" data-kpi-detail="44.5% en los últimos 30 días">
+                  <span class="spot-kpi__glow" aria-hidden="true"></span>
+                  <span class="spot-kpi__head"><span>Tasa de Cierre</span></span>
+                  <strong class="spot-kpi__val tnum">44.5%</strong>
+                  <span class="spot-kpi__foot"><span class="delta-pill ok tnum">+3.1% ↑</span><span>Últimos 30d</span></span>
+                </button>
+              </div>
+              <span class="crm-hint mono tnum" data-spot-readout>Ingresos Netos · $48,920 · +12.4% este mes</span>
+            </div>
+            <div class="lab-card__foot"><span>GPU clip-path + Container Queries</span><span class="mono">circle()</span></div>
+          </article>
+
+          <article id="obj-36" class="lab-card span-6" data-category="G" data-num="36" data-keywords="36 cash flow grafico barras trama diagonal daltonismo leyenda toggle">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">36</span><div><h3 class="lab-card__title">Cash-Flow con Trama Diagonal</h3><p class="lab-card__sub">12 meses apilados, accesible para daltonismo y toggle de series</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 36">&lt;/&gt;</button>
+            </div>
+            <div id="obj-36-cf" class="lab-card__body">
+              <div class="cashflow-chart">
+                <div class="cashflow-head">
+                  <span class="crm-hint">Flujo mensual neto (miles USD)</span>
+                  <div class="cashflow-legend">
+                    <button type="button" class="cf-legend-btn" data-cf-toggle="kept" aria-pressed="true"><span class="cf-swatch cf-swatch--kept"></span>Retenido</button>
+                    <button type="button" class="cf-legend-btn" data-cf-toggle="spent" aria-pressed="true"><span class="cf-swatch cf-swatch--spent"></span>Gastado</button>
+                  </div>
+                </div>
+                <div class="cashflow-plot" data-cf-plot data-hovering="false"></div>
+                <div class="cf-readout">
+                  <span class="mono tnum" data-cf-readout>Dic: Retenido $56k · Gastado $28k · Neto +$28k</span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>repeating-linear-gradient 135°</span><span class="mono">series toggle</span></div>
+          </article>
+
+          <article id="obj-37" class="lab-card span-6" data-category="G" data-num="37" data-keywords="37 medidor split cuota limite liquidado pendiente tramado">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">37</span><div><h3 class="lab-card__title">Medidor de Cuota Split (Liquidado / Pendiente)</h3><p class="lab-card__sub">Doble tramo sólido + tramado sobre pista diagonal 115°</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 37">&lt;/&gt;</button>
+            </div>
+            <div id="obj-37-split" class="lab-card__body">
+              <div class="split-meter">
+                <div class="flex-between">
+                  <span class="crm-hint">Límite mensual de gasto</span>
+                  <span class="flex-row" style="gap:6px"><span class="mono tnum" data-split-pct>58%</span><span class="delta-pill ok" data-split-state>En ritmo</span></span>
+                </div>
+                <div class="split-meter__track" data-split-track data-tone="ok" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58">
+                  <div class="split-meter__fill" style="transform:scaleX(0.58)">
+                    <span class="split-meter__settled" data-split-settled style="flex-grow:72"></span>
+                    <span class="split-meter__pending" data-split-pending style="flex-grow:28"></span>
+                  </div>
+                </div>
+                <input type="range" class="bg-range" data-split-range min="10" max="100" value="58" aria-label="Ajustar consumo mensual">
+                <div class="split-meter__legend">
+                  <span class="mono tnum" data-split-detail>$2,310 liquidado · $880 pendiente · Límite $5,500</span>
+                  <div class="mini-option-row">
+                    <button type="button" class="mini-opt-btn tnum" data-split-preset="58">58%</button>
+                    <button type="button" class="mini-opt-btn tnum" data-split-preset="80">80%</button>
+                    <button type="button" class="mini-opt-btn tnum" data-split-preset="96">96%</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Sólido = liquidado · Tramado = pendiente</span><span class="mono">role=meter</span></div>
+          </article>
+
+          <article id="obj-38" class="lab-card span-6" data-category="G" data-num="38" data-keywords="38 tarjeta 3d flip congelar freeze escarcha frost acabados skin">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">38</span><div><h3 class="lab-card__title">Tarjeta Corporativa 3D (Flip + Frost Freeze)</h3><p class="lab-card__sub">Giro 180° CSS 3D, 5 acabados y capa de escarcha al congelar</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 38">&lt;/&gt;</button>
+            </div>
+            <div id="obj-38-card" class="lab-card__body">
+              <div class="card3d-widget">
+                <div class="card3d-stage">
+                  <button type="button" class="corp-card3d" data-skin="emerald" data-flipped="false" data-frozen="false" data-full-number="4532  8910  4421  6782" data-masked-number="••••  ••••  ••••  6782" aria-label="Girar tarjeta corporativa">
+                    <span class="corp-card3d__inner">
+                      <span class="corp-card3d__face">
+                        <span class="corp-card3d__spark corp-card3d__spark--1 bg-anim-controlled" aria-hidden="true"></span>
+                        <span class="corp-card3d__spark corp-card3d__spark--2 bg-anim-controlled" aria-hidden="true"></span>
+                        <span class="corp-card3d__top">
+                          <span class="corp-card3d__pill" data-c3d-status>Activa</span>
+                          <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em">LAB PAY</span>
+                        </span>
+                        <span class="corp-card3d__bottom">
+                          <span class="corp-card3d__meta">
+                            <small>Número</small>
+                            <strong class="tnum" data-c3d-number>••••  ••••  ••••  6782</strong>
+                          </span>
+                          <span class="corp-card3d__meta">
+                            <small>Vence</small>
+                            <strong class="tnum">09/29</strong>
+                          </span>
+                        </span>
+                        <span class="corp-card3d__frost" aria-hidden="true">
+                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+                        </span>
+                      </span>
+                      <span class="corp-card3d__face corp-card3d__back">
+                        <span class="corp-card3d__strip"></span>
+                        <span class="corp-card3d__sign"><span>Ronal Vargas</span><span class="tnum">CVV 611</span></span>
+                        <span class="corp-card3d__note">Emitida por CRM UI Lab (demo interactiva). Haz clic para volver al frente.</span>
+                        <span class="corp-card3d__frost" aria-hidden="true">
+                          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+                <div class="flex-between">
+                  <div class="flex-row" style="gap:6px">
+                    <button type="button" class="crm-btn crm-btn--outline" data-c3d-flip aria-pressed="false">Girar 180°</button>
+                    <button type="button" class="crm-btn crm-btn--outline" data-c3d-freeze aria-pressed="false">Congelar</button>
+                    <button type="button" class="crm-btn crm-btn--outline" data-c3d-reveal aria-pressed="false">Mostrar Nº</button>
+                  </div>
+                  <div class="card3d-swatches" role="group" aria-label="Acabado de tarjeta">
+                    <button type="button" class="card3d-swatch" data-c3d-skin="emerald" aria-pressed="true" aria-label="Esmeralda" style="background:linear-gradient(135deg,#3FC4AE,#0B6E60)"></button>
+                    <button type="button" class="card3d-swatch" data-c3d-skin="onyx" aria-pressed="false" aria-label="Onyx" style="background:#18181B"></button>
+                    <button type="button" class="card3d-swatch" data-c3d-skin="ember" aria-pressed="false" aria-label="Terracota" style="background:linear-gradient(135deg,#F68B5F,#D6491C)"></button>
+                    <button type="button" class="card3d-swatch" data-c3d-skin="ocean" aria-pressed="false" aria-label="Océano" style="background:linear-gradient(135deg,#56CCF2,#1D4ED8)"></button>
+                    <button type="button" class="card3d-swatch" data-c3d-skin="violet" aria-pressed="false" aria-label="Violeta" style="background:linear-gradient(135deg,#B18CFF,#562BC2)"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>preserve-3d + backface-visibility</span><span class="mono">rotateY(180deg)</span></div>
+          </article>
+
+          <article id="obj-39" class="lab-card span-6" data-category="G" data-num="39" data-keywords="39 dock flotante espacial pastilla deslizante resizeobserver menu rapido +">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">39</span><div><h3 class="lab-card__title">Dock Flotante Espacial + Menú + (135°)</h3><p class="lab-card__sub">Pastilla blanca sincronizada por ResizeObserver y menú rápido</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 39">&lt;/&gt;</button>
+            </div>
+            <div id="obj-39-dock" class="lab-card__body">
+              <div class="spatial-dock-stage">
+                <div class="spatial-dock-wrap">
+                  <div class="spatial-dock__track" role="tablist" aria-label="Vistas del dock espacial">
+                    <div class="spatial-dock__pill" aria-hidden="true"></div>
+                    <button type="button" class="spatial-dock__tab" role="tab" aria-selected="true" tabindex="0">Resumen</button>
+                    <button type="button" class="spatial-dock__tab" role="tab" aria-selected="false" tabindex="-1">Actividad</button>
+                    <button type="button" class="spatial-dock__tab" role="tab" aria-selected="false" tabindex="-1">Tarjetas</button>
+                    <button type="button" class="spatial-dock__tab" role="tab" aria-selected="false" tabindex="-1">Reportes</button>
+                  </div>
+                  <button type="button" class="spatial-dock__plus" aria-expanded="false" aria-label="Acciones rápidas">+</button>
+                  <div class="spatial-dock__menu" role="menu" data-open="false">
+                    <button type="button" role="menuitem" class="context-menu__item" data-dock-action="demo"><span>Abrir Vista Demo Espacial</span><span class="muted">↗</span></button>
+                    <button type="button" role="menuitem" class="context-menu__item" data-dock-action="message"><span>Nuevo mensaje CRM</span><span class="muted">#31</span></button>
+                    <button type="button" role="menuitem" class="context-menu__item" data-dock-action="glass"><span>Alternar Modo Cristal</span><span class="muted">FX</span></button>
+                    <button type="button" role="menuitem" class="context-menu__item" data-dock-action="export"><span>Exportar :root CSS</span><span class="muted">CSS</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-between">
+                <span class="crm-hint mono" data-dock-status>Vista activa: Resumen</span>
+                <a href="./spatial-dashboard.html" class="crm-btn crm-btn--outline">Ver en Dashboard completo ↗</a>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Se adapta a densidad y fuentes</span><span class="mono">ResizeObserver</span></div>
           </article>
 
           <div id="catalogEmptyState" class="catalog-empty-state" role="status" aria-live="polite" hidden>

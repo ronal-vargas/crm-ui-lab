@@ -656,3 +656,33 @@ Tu tarea:
    - Los controles y estados de formulario/tabla/overlay necesarios respetando los contratos de la sección 6 (Reward Early/Punish Late, inline-grid async button, ARIA 1.2 Combobox, focus trap y protección de borradores).
 4. Al terminar, verifica sintaxis, ausencia de transition: all, manejo seguro de e.key y ausencia de regresiones en eventos.
 ```
+
+
+---
+
+## 11. Extensión Espacial: Cristal Multicapa, 8 Skins, Controles `#34`–`#39` y `spatial-dashboard.html`
+
+### 11.1 Arquitectura de Cristal Espacial Multicapa (`isolation: isolate` + `::before`)
+Para evitar que contenedores anidados con `backdrop-filter` anulen el desenfoque del fondo en Chromium/Safari, el cristal se aplica sobre un pseudo-elemento `::before` con `z-index: -1` y `pointer-events: none` mientras el contenedor declara `position: relative; isolation: isolate;`:
+- **Chrome flotante** (`.crm-topbar`, `.category-bar`, `.sp-topbar`, `.sp-rail-pill`, `.sp-dock`): mayor saturación y desenfoque (`blur(30px) saturate(165%)`) con borde especular superior.
+- **Panel escenario** (`.sp-panel`): `blur(42px) saturate(155%)`, radio `40px` y solapamiento negativo `-34px` con el riel lateral.
+- **Tarjetas y sub-superficies**: las sub-tarjetas internas usan `color-mix()` translúcido sin re-aplicar `backdrop-filter` innecesario.
+
+### 11.2 Nuevos Perfiles Oficiales (`8` Totales en `ThemeStudio` & FastAPI)
+| ID | Etiqueta | Estilo | Fondo Default | Cristal |
+| :--- | :--- | :--- | :--- | :--- |
+| `vertix-glass` | Vertix Spatial Glass | Cristal cálido + acento esmeralda AA | `spatial` (`sunlit`) | `true` |
+| `refract-dark` | Refract Liquid Dark | Cristal ahumado oscuro + coral `#F2683F` | `spatial` (`noir`) | `true` |
+| `limora-olive` | Limora Olive & Lime | Editorial plano oliva/tinta/lima | `none` | `false` |
+| `folio-paper` | Folio Warm Paper | Papel marfil con grano SVG procedural | `spatial` (`atelier`) | `false` |
+
+### 11.3 Controles ES6 Espaciales (`static/js/controls-spatial.js` + `static/css/components-spatial.css`)
+- **`#34` · `AiCommandOrbBar`**: Orbe CSS de 3 lóbulos giratorios (`mix-blend-mode: screen; filter: blur(4px)`) + intérprete de comandos locales.
+- **`#35` · `RadialSpotlightKpis`**: Matriz 2×2 `role="radiogroup"` con expansión GPU `clip-path: circle()` anclada al puntero y tipografía fluida `cqi`.
+- **`#36` · `HatchedCashFlowChart`**: 12 meses con trama diagonal `135°` accesible para daltonismo y botones de alternancia de series (`Retenido` / `Gastado`).
+- **`#37` · `SplitQuotaMeter`**: Pista tramada `115°` con doble segmento (liquidado sólido + pendiente tramado) y umbrales semánticos (`<75%`, `75–89%`, `≥90%`).
+- **`#38` · `CorporateCard3D`**: Giro 3D (`perspective: 1200px`, `rotateY(180deg)`), 5 acabados y película de escarcha *Freeze*.
+- **`#39` · `SpatialFloatingDock`**: Pastilla deslizante sincronizada con `ResizeObserver` y botón `+` con rotación `135°`.
+
+### 11.4 Vista Demo Integrada (`static/spatial-dashboard.html`)
+Aplicación estática 100% Vanilla ES6 (`static/js/spatial-dashboard.js` + `static/css/spatial-dashboard.css`) con 6 vistas operativas sincronizadas con los tokens de `ThemeStudio` vía `localStorage` y FastAPI.

@@ -334,9 +334,10 @@
   }
 
   .mini-opt-btn[aria-pressed="true"] {
-    background-color: var(--cta-solid-bg);
-    border-color: var(--cta-solid-bg);
-    color: var(--cta-solid-fg);
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--accent-fg);
+    font-weight: 600;
   }
 
   .mini-opt-btn:active {

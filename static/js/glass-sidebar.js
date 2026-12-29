@@ -13,7 +13,7 @@ export class GlassSidebar {
       inMessagesView: false,
       isNightMode: false,
       isControlsOpen: true,
-      activeNav: 'Catálogo (33)',
+      activeNav: 'Catálogo (39)',
       messages: [
         { id: 1, initial: 'GA', name: 'Grupo Andino', time: '2m', preview: 'SLA final listo para firma', bg: '#C7F000', fg: '#0B0D12', unread: true },
         { id: 2, initial: 'ST', name: 'Solaris Tech', time: '8m', preview: 'Revisando licencias anuales', bg: '#FB923C', fg: '#0F172A', unread: true },

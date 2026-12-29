@@ -47,6 +47,14 @@ import {
   MessageModal,
   SlideOverDrawer
 } from './controls-overlays.js';
+import {
+  AiCommandOrbBar,
+  RadialSpotlightKpis,
+  HatchedCashFlowChart,
+  SplitQuotaMeter,
+  CorporateCard3D,
+  SpatialFloatingDock
+} from './controls-spatial.js';
 
 const INITIAL_DEALS = [
   { id: 'd1', account: 'Grupo Andino', stage: 'Negociación', amount: 42800, closeDate: '2026-12-30', owner: 'Ronal Vargas', notes: 'Revisar SLA final de migración.' },
@@ -240,6 +248,8 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('backgroundStudioPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else if (action === 'export') {
         studio.openExportModal();
+      } else if (action === 'spatial-demo') {
+        window.location.href = './spatial-dashboard.html';
       }
     },
     onToggle: (isExpanded) => {
@@ -468,6 +478,31 @@ document.addEventListener('DOMContentLoaded', () => {
       const [text, opts] = msgs[tone] || msgs.info;
       notify(text, tone, opts);
     });
+  });
+
+  // === Sección G · Controles Espaciales y Cristal (#34–#39) ===
+  new AiCommandOrbBar(document.getElementById('obj-34-orb'), {
+    onApplyProfile: (id) => studio.applyProfile(id),
+    onToggleGlass: (enabled) => {
+      studio.setGlassCards(enabled, false);
+      sidebar.setGlassMode(enabled, true);
+    },
+    onExportCss: () => studio.openExportModal(),
+    onOpenMessages: () => messageModal.open(),
+    onNotify: notify
+  });
+  new RadialSpotlightKpis(document.getElementById('obj-35-spot'));
+  new HatchedCashFlowChart(document.getElementById('obj-36-cf'));
+  new SplitQuotaMeter(document.getElementById('obj-37-split'));
+  new CorporateCard3D(document.getElementById('obj-38-card'), { onNotify: notify });
+  new SpatialFloatingDock(document.getElementById('obj-39-dock'), {
+    onAction: (action) => {
+      if (action === 'demo') window.location.href = './spatial-dashboard.html';
+      else if (action === 'message') messageModal.open();
+      else if (action === 'glass') sidebar.toggleNightMode();
+      else if (action === 'export') studio.openExportModal();
+    },
+    onNotify: notify
   });
 
   function syncKanbanCard(deal) {

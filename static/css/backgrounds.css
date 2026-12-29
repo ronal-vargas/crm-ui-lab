@@ -15,6 +15,10 @@
     --custom-bg-blur: 0px;
     --custom-bg-fit: cover;
     --custom-bg-repeat: no-repeat;
+
+    --spatial-veil: 0.18;
+    --spatial-blur: 0px;
+    --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.34 0 0 0 0 0.26 0 0 0 0 0.17 0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
   }
 
   .ambient-bg-stage {
@@ -287,21 +291,96 @@
     pointer-events: none;
   }
 
+  /* === 06 · Escena Espacial Arquitectónica (CSS/SVG puro) === */
+  .bg-spatial-layer {
+    overflow: hidden;
+  }
+
+  .bg-spatial-scene,
+  .bg-preview--spatial {
+    position: absolute;
+    inset: -24px;
+    filter: blur(var(--spatial-blur));
+    transition:
+      opacity 420ms var(--ease-out-ui),
+      filter 260ms var(--ease-out-ui),
+      transform 900ms var(--ease-out-ui);
+    transform: scale(1.03);
+  }
+
+  .bg-spatial-layer[data-active="true"] .bg-spatial-scene {
+    transform: scale(1);
+  }
+
+  .bg-preview--spatial {
+    inset: 0;
+    filter: none;
+    transform: none;
+  }
+
+  .bg-spatial-veil {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(36, 24, 14, calc(var(--spatial-veil) * 0.42)) 0%,
+      rgba(36, 24, 14, var(--spatial-veil)) 100%
+    );
+  }
+
+  /* Sunlit warm studio (Vertix-inspired clean-room architectural lighting) */
+  [data-spatial-scene="sunlit"] .bg-spatial-scene,
+  .bg-preview--spatial[data-preview-scene="sunlit"] {
+    background:
+      repeating-linear-gradient(
+        118deg,
+        rgba(255, 250, 242, 0.24) 0 26px,
+        rgba(255, 250, 242, 0.04) 26px 52px,
+        transparent 52px 86px
+      ),
+      radial-gradient(ellipse 68% 58% at 14% 16%, rgba(255, 251, 242, 0.92) 0%, rgba(242, 228, 208, 0.56) 44%, transparent 74%),
+      radial-gradient(ellipse 56% 52% at 86% 24%, rgba(21, 145, 127, 0.22) 0%, transparent 66%),
+      radial-gradient(ellipse 72% 48% at 72% 92%, rgba(164, 126, 86, 0.52) 0%, transparent 70%),
+      radial-gradient(ellipse 62% 46% at 18% 88%, rgba(224, 165, 114, 0.42) 0%, transparent 68%),
+      linear-gradient(155deg, #efe7da 0%, #d8c8b3 48%, #a99076 100%);
+  }
+
+  /* Smoked liquid dark studio (Refract-inspired clean-room lighting) */
+  [data-spatial-scene="noir"] .bg-spatial-scene,
+  .bg-preview--spatial[data-preview-scene="noir"] {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.035) 0 1px,
+        transparent 1px 42px
+      ),
+      radial-gradient(ellipse 54% 48% at 18% 22%, rgba(242, 104, 63, 0.36) 0%, rgba(242, 104, 63, 0.08) 42%, transparent 70%),
+      radial-gradient(ellipse 58% 46% at 82% 28%, rgba(56, 189, 248, 0.26) 0%, transparent 66%),
+      radial-gradient(ellipse 62% 52% at 54% 92%, rgba(124, 79, 224, 0.24) 0%, transparent 68%),
+      linear-gradient(160deg, #0b0d14 0%, #07080c 52%, #11131d 100%);
+  }
+
+  /* Warm editorial atelier paper (Folio-inspired clean-room surface) */
+  [data-spatial-scene="atelier"] .bg-spatial-scene,
+  .bg-preview--spatial[data-preview-scene="atelier"] {
+    background:
+      var(--paper-grain),
+      radial-gradient(ellipse 65% 50% at 16% 12%, rgba(255, 252, 246, 0.92) 0%, transparent 70%),
+      radial-gradient(ellipse 52% 46% at 88% 82%, rgba(40, 102, 75, 0.16) 0%, transparent 68%),
+      radial-gradient(ellipse 46% 38% at 82% 16%, rgba(168, 132, 60, 0.16) 0%, transparent 64%),
+      linear-gradient(150deg, #f7f2e7 0%, #ece3d4 58%, #e2d7c5 100%);
+  }
+
   /* === Tarjeta fija 2. Motor de Backgrounds === */
   .bg-studio-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
     padding: 14px;
   }
 
-  @media (max-width: 1380px) {
-    .bg-studio-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 960px) {
+  @media (max-width: 1120px) {
     .bg-studio-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -451,40 +530,116 @@
     border-top: 1px solid var(--border-subtle);
   }
 
-  /* === Modo Cristal Global para TODAS las .lab-card === */
-  [data-glass-cards="true"] .lab-card {
-    background: linear-gradient(
-      155deg,
-      color-mix(in srgb, var(--bg-surface) 56%, rgba(255, 255, 255, 0.10)) 0%,
-      color-mix(in srgb, var(--bg-surface) 40%, rgba(255, 255, 255, 0.03)) 100%
-    );
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  /* === Modo Cristal Espacial Multicapa (isolation: isolate + ::before) === */
+  [data-glass-cards="true"] .lab-card,
+  [data-glass-cards="true"] .theme-studio,
+  [data-glass-cards="true"] .category-bar,
+  [data-glass-cards="true"] .crm-topbar {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
   }
 
-  [data-canvas-tone="light"][data-glass-cards="true"] .lab-card {
+  [data-glass-cards="true"] .lab-card::before,
+  [data-glass-cards="true"] .theme-studio::before,
+  [data-glass-cards="true"] .category-bar::before,
+  [data-glass-cards="true"] .crm-topbar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  [data-glass-cards="true"] .lab-card {
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  [data-glass-cards="true"] .lab-card::before {
     background: linear-gradient(
       155deg,
-      color-mix(in srgb, var(--bg-surface) 64%, rgba(255, 255, 255, 0.62)) 0%,
-      color-mix(in srgb, var(--bg-surface) 48%, rgba(255, 255, 255, 0.38)) 100%
+      color-mix(in srgb, var(--bg-surface) 60%, rgba(255, 255, 255, 0.10)) 0%,
+      color-mix(in srgb, var(--bg-surface) 44%, rgba(255, 255, 255, 0.03)) 100%
     );
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
-    border-color: color-mix(in srgb, var(--border-control) 42%, rgba(255, 255, 255, 0.85));
-    box-shadow: 0 18px 40px -14px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+  }
+
+  [data-glass-cards="true"] .crm-topbar::before,
+  [data-glass-cards="true"] .category-bar::before {
+    background: color-mix(in srgb, var(--bg-surface) 62%, rgba(20, 22, 30, 0.22));
+    backdrop-filter: blur(30px) saturate(170%);
+    -webkit-backdrop-filter: blur(30px) saturate(170%);
+  }
+
+  [data-glass-cards="true"] .theme-studio::before {
+    background: color-mix(in srgb, var(--bg-surface) 64%, transparent);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
   }
 
   [data-glass-cards="true"] .theme-studio,
-  [data-glass-cards="true"] .category-bar {
-    background: color-mix(in srgb, var(--bg-surface) 62%, transparent);
-    backdrop-filter: blur(20px) saturate(165%);
-    -webkit-backdrop-filter: blur(20px) saturate(165%);
+  [data-glass-cards="true"] .category-bar,
+  [data-glass-cards="true"] .crm-topbar {
+    border-color: rgba(255, 255, 255, 0.18);
   }
 
-  [data-canvas-tone="dark"][data-glass-cards="true"] .theme-studio,
-  [data-canvas-tone="dark"][data-glass-cards="true"] .category-bar {
-    border-color: rgba(255, 255, 255, 0.16);
+  [data-canvas-tone="light"][data-glass-cards="true"] .lab-card {
+    border-color: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 22px 44px -26px rgba(40, 28, 16, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  [data-canvas-tone="light"][data-glass-cards="true"] .lab-card::before {
+    background: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.64) 0%,
+      rgba(250, 246, 239, 0.44) 100%
+    );
+    backdrop-filter: blur(26px) saturate(160%);
+    -webkit-backdrop-filter: blur(26px) saturate(160%);
+  }
+
+  [data-canvas-tone="light"][data-glass-cards="true"] .crm-topbar,
+  [data-canvas-tone="light"][data-glass-cards="true"] .category-bar,
+  [data-canvas-tone="light"][data-glass-cards="true"] .theme-studio {
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 20px 44px -24px rgba(40, 28, 16, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  }
+
+  [data-canvas-tone="light"][data-glass-cards="true"] .crm-topbar::before,
+  [data-canvas-tone="light"][data-glass-cards="true"] .category-bar::before {
+    background: rgba(250, 248, 244, 0.64);
+    backdrop-filter: blur(30px) saturate(165%);
+    -webkit-backdrop-filter: blur(30px) saturate(165%);
+  }
+
+  [data-canvas-tone="light"][data-glass-cards="true"] .theme-studio::before {
+    background: rgba(250, 248, 244, 0.66);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+  }
+
+  [data-glass-cards="true"] .skeleton-card,
+  [data-glass-cards="true"] .kanban-card,
+  [data-glass-cards="true"] .table-shell,
+  [data-glass-cards="true"] .accordion-list,
+  [data-glass-cards="true"] .crm-listbox-box {
+    background-color: color-mix(in srgb, var(--bg-surface) 74%, transparent);
+  }
+
+  /* Acabado editorial específico para Folio Warm Paper */
+  [data-profile="folio-paper"] .lab-card,
+  [data-profile="folio-paper"] .theme-studio {
+    background-image: var(--paper-grain);
+    box-shadow: 0 1px 0 rgba(96, 74, 50, 0.08), 0 8px 22px -18px rgba(64, 46, 28, 0.22);
+  }
+
+  /* Realce lima editorial específico para Limora Olive & Lime */
+  [data-profile="limora-olive"] .lab-card__num {
+    background-color: #BDEA34;
+    border-color: #A4CF1E;
+    color: #171A10;
   }
 }

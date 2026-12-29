@@ -30,7 +30,7 @@ ALLOWED_FONTS = (
     "JetBrains Mono",
 )
 
-ALLOWED_BACKGROUNDS = ("none", "mesh", "aurora", "image", "dither", "dots")
+ALLOWED_BACKGROUNDS = ("none", "mesh", "aurora", "image", "dither", "dots", "spatial")
 
 ALLOWED_IMAGE_TYPES = {
     "image/png": "png",
@@ -50,6 +50,7 @@ DEFAULT_BG_CONFIG = {
     "aurora": {"playing": True, "speed": 7, "opacity": 62, "mode": "wave"},
     "image": {"url": "", "name": "", "opacity": 55, "blur": 0, "fit": "cover"},
     "dither": {"useBrand": True, "color1": "#0B0D12", "color2": "#C7F000", "pixelSize": 3},
+    "spatial": {"scene": "sunlit", "veil": 18, "blur": 0},
 }
 
 FACTORY_PRESETS = {
@@ -189,6 +190,151 @@ FACTORY_PRESETS = {
             "--status-info-bg": "#0F2537",
         },
     },
+    "vertix-glass": {
+        "id": "vertix-glass",
+        "label": "Vertix Spatial Glass",
+        "swatch": "#0F7B6C",
+        "builtin": True,
+        "ctaUsesAccent": False,
+        "font": "Inter",
+        "radius": 12,
+        "density": "standard",
+        "glassCards": True,
+        "background": "spatial",
+        "bgConfig": {
+            **deepcopy(DEFAULT_BG_CONFIG),
+            "spatial": {"scene": "sunlit", "veil": 18, "blur": 0},
+        },
+        "tokens": {
+            "--bg-canvas": "#D6CDC1",
+            "--bg-surface": "#FAF8F5",
+            "--bg-elevated": "#EFEAE2",
+            "--border-subtle": "#DED7CC",
+            "--border-control": "#7D756B",
+            "--text-primary": "#161412",
+            "--text-secondary": "#3B3631",
+            "--text-muted": "#5E5850",
+            "--accent-primary": "#0F7B6C",
+            "--cta-solid-bg": "#161412",
+            "--cta-solid-fg": "#FFFFFF",
+            "--status-ok-fg": "#0E6235",
+            "--status-ok-bg": "#E3F5EA",
+            "--status-warn-fg": "#784500",
+            "--status-warn-bg": "#FDF1D6",
+            "--status-err-fg": "#991B22",
+            "--status-err-bg": "#FCE8E8",
+            "--status-info-fg": "#0B5D56",
+            "--status-info-bg": "#DCF2EF",
+        },
+    },
+    "refract-dark": {
+        "id": "refract-dark",
+        "label": "Refract Liquid Dark",
+        "swatch": "#F2683F",
+        "builtin": True,
+        "ctaUsesAccent": True,
+        "font": "Inter",
+        "radius": 12,
+        "density": "standard",
+        "glassCards": True,
+        "background": "spatial",
+        "bgConfig": {
+            **deepcopy(DEFAULT_BG_CONFIG),
+            "spatial": {"scene": "noir", "veil": 28, "blur": 0},
+        },
+        "tokens": {
+            "--bg-canvas": "#07080C",
+            "--bg-surface": "#12141C",
+            "--bg-elevated": "#1B1E2A",
+            "--border-subtle": "#262A3A",
+            "--border-control": "#6B728E",
+            "--text-primary": "#F4F6FB",
+            "--text-secondary": "#C5CBE0",
+            "--text-muted": "#8E96B2",
+            "--accent-primary": "#F2683F",
+            "--cta-solid-bg": "#F2683F",
+            "--cta-solid-fg": "#0B0D12",
+            "--status-ok-fg": "#6EE7B7",
+            "--status-ok-bg": "#0C291E",
+            "--status-warn-fg": "#FCD34D",
+            "--status-warn-bg": "#2D1F05",
+            "--status-err-fg": "#FDA4AF",
+            "--status-err-bg": "#36131A",
+            "--status-info-fg": "#93C5FD",
+            "--status-info-bg": "#10233F",
+        },
+    },
+    "limora-olive": {
+        "id": "limora-olive",
+        "label": "Limora Olive & Lime",
+        "swatch": "#BDEA34",
+        "builtin": True,
+        "ctaUsesAccent": False,
+        "font": "Plus Jakarta Sans",
+        "radius": 12,
+        "density": "standard",
+        "glassCards": False,
+        "background": "none",
+        "bgConfig": deepcopy(DEFAULT_BG_CONFIG),
+        "tokens": {
+            "--bg-canvas": "#E4E6DE",
+            "--bg-surface": "#F7F8F4",
+            "--bg-elevated": "#EAECE3",
+            "--border-subtle": "#D8DDD0",
+            "--border-control": "#6F7565",
+            "--text-primary": "#171A10",
+            "--text-secondary": "#3D4233",
+            "--text-muted": "#5B6150",
+            "--accent-primary": "#4D6B06",
+            "--cta-solid-bg": "#171A10",
+            "--cta-solid-fg": "#FFFFFF",
+            "--status-ok-fg": "#185E2A",
+            "--status-ok-bg": "#E2F3E4",
+            "--status-warn-fg": "#754700",
+            "--status-warn-bg": "#FBF0CE",
+            "--status-err-fg": "#941E1B",
+            "--status-err-bg": "#FBE7E5",
+            "--status-info-fg": "#174E63",
+            "--status-info-bg": "#DFF0F6",
+        },
+    },
+    "folio-paper": {
+        "id": "folio-paper",
+        "label": "Folio Warm Paper",
+        "swatch": "#28664B",
+        "builtin": True,
+        "ctaUsesAccent": False,
+        "font": "DM Sans",
+        "radius": 8,
+        "density": "standard",
+        "glassCards": False,
+        "background": "spatial",
+        "bgConfig": {
+            **deepcopy(DEFAULT_BG_CONFIG),
+            "spatial": {"scene": "atelier", "veil": 12, "blur": 0},
+        },
+        "tokens": {
+            "--bg-canvas": "#F3EDE2",
+            "--bg-surface": "#FBF8F2",
+            "--bg-elevated": "#EFE9DD",
+            "--border-subtle": "#DFD6C7",
+            "--border-control": "#7F7364",
+            "--text-primary": "#241F1A",
+            "--text-secondary": "#4A4138",
+            "--text-muted": "#6B5F52",
+            "--accent-primary": "#28664B",
+            "--cta-solid-bg": "#241F1A",
+            "--cta-solid-fg": "#FBF8F2",
+            "--status-ok-fg": "#1B5E37",
+            "--status-ok-bg": "#E1EFE4",
+            "--status-warn-fg": "#78490A",
+            "--status-warn-bg": "#F5E7C9",
+            "--status-err-fg": "#8E2619",
+            "--status-err-bg": "#F4E0DA",
+            "--status-info-fg": "#234975",
+            "--status-info-bg": "#E0E8F2",
+        },
+    },
 }
 
 DEFAULT_ACTIVE_ID = "graphite-lime"
@@ -289,6 +435,18 @@ def sanitize_bg_config(raw: Optional[dict]) -> dict:
             base["dither"]["pixelSize"] = ps if ps in (2, 3, 4) else 3
         except Exception:
             pass
+    sp = raw.get("spatial")
+    if isinstance(sp, dict):
+        scene = sp.get("scene", "sunlit")
+        base["spatial"]["scene"] = scene if scene in ("sunlit", "noir", "atelier") else "sunlit"
+        try:
+            base["spatial"]["veil"] = max(0, min(65, int(sp.get("veil", 18))))
+        except Exception:
+            pass
+        try:
+            base["spatial"]["blur"] = max(0, min(24, int(sp.get("blur", 0))))
+        except Exception:
+            pass
     return base
 
 
@@ -373,8 +531,8 @@ def health_check():
     return {
         "status": "ok",
         "service": "fastapi-uiux",
-        "components": 33,
-        "backgrounds": 5,
+        "components": 39,
+        "backgrounds": 6,
     }
 
 

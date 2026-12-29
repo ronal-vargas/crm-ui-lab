@@ -896,7 +896,7 @@
 
     .glass-sidebar {
       width: 100%;
-      max-width: 340px;
+      max-width: min(100%, 540px);
       height: auto;
       min-height: 0;
       max-height: none;
@@ -909,20 +909,53 @@
     }
 
     .glass-sidebar:not(.expanded) {
-      height: 66px;
+      width: auto;
+      max-width: calc(100vw - 24px);
+      height: 58px;
       border-radius: 9999px;
-      padding: 0 12px;
+      padding: 0 8px;
+      overflow: hidden;
+    }
+
+    .glass-sidebar:not(.expanded) .gs-viewport {
+      overflow: hidden;
     }
 
     .glass-sidebar:not(.expanded) .gs-view-collapsed {
+      position: relative;
+      inset: auto;
       flex-direction: row;
-      padding: 8px 4px;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100%;
+      padding: 0 4px;
       overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 4px;
+    }
+
+    .glass-sidebar:not(.expanded) .gs-view-collapsed::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     .glass-sidebar:not(.expanded) .gs-icon-stack {
       flex-direction: row;
+      align-items: center;
       width: auto;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .glass-sidebar:not(.expanded) .gs-icon-btn,
+    .glass-sidebar:not(.expanded) .gs-logo-btn,
+    .glass-sidebar:not(.expanded) .gs-avatar-btn {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
     }
 
     .glass-sidebar:not(.expanded) .gs-divider {
