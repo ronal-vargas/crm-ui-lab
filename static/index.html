@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRM UI Lab — 39 Objetos + 8 Skins + Backgrounds + ThemeStudio</title>
+  <title>CRM UI Lab — 43 Objetos + 9 Skins + Schedule + ThemeStudio</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="alternate icon" href="./favicon.ico" sizes="16x16 32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>@layer reset, tokens, base, layouts, components, utilities;</style>
   <link rel="stylesheet" href="./css/layers.css">
   <link rel="stylesheet" href="./css/sidebar.css">
   <link rel="stylesheet" href="./css/components-inputs.css">
   <link rel="stylesheet" href="./css/components-data-overlays.css">
   <link rel="stylesheet" href="./css/components-spatial.css">
+  <link rel="stylesheet" href="./css/components-tactile-schedule.css">
   <link rel="stylesheet" href="./css/backgrounds.css">
 </head>
 <body>
@@ -63,10 +64,10 @@
             <div class="gs-divider"></div>
 
             <div class="gs-icon-stack">
-              <button type="button" class="gs-icon-btn gs-nav-active gs-tip-trigger" data-nav-collapsed="Catálogo (39)" data-cat="ALL" data-tooltip="Catálogo (39)" aria-label="Catálogo (39)">
+              <button type="button" class="gs-icon-btn gs-nav-active gs-tip-trigger" data-nav-collapsed="Catálogo (43)" data-cat="ALL" data-tooltip="Catálogo (43)" aria-label="Catálogo (43)">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
               </button>
-              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="ThemeStudio" data-action="studio" data-tooltip="ThemeStudio" data-badge="8" aria-label="ThemeStudio">
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="ThemeStudio" data-action="studio" data-tooltip="ThemeStudio" data-badge="9" aria-label="ThemeStudio">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"/></svg>
               </button>
               <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Formularios" data-cat="A" data-tooltip="Formularios" aria-label="Formularios">
@@ -138,12 +139,12 @@
               <div>
                 <div class="gs-section-label">Laboratorio</div>
                 <div class="gs-nav-list">
-                  <button type="button" class="gs-nav-btn gs-nav-active" data-nav-item="Catálogo (39)" data-cat="ALL" data-gs-filter="Catálogo todos 39">
-                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Catálogo (39)</span></span>
+                  <button type="button" class="gs-nav-btn gs-nav-active" data-nav-item="Catálogo (43)" data-cat="ALL" data-gs-filter="Catálogo todos 43">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Catálogo (43)</span></span>
                   </button>
                   <button type="button" class="gs-nav-btn" data-nav-item="ThemeStudio" data-action="studio" data-gs-filter="ThemeStudio perfiles colores tokens">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"/></svg><span>ThemeStudio</span></span>
-                    <span id="gsThemeStudioCount" class="gs-pill-count">8</span>
+                    <span id="gsThemeStudioCount" class="gs-pill-count">9</span>
                   </button>
                   <button type="button" class="gs-nav-btn" data-nav-item="Formularios" data-cat="A" data-gs-filter="Formularios entradas inputs">
                     <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg><span>Formularios</span></span>
@@ -175,6 +176,7 @@
                           <button type="button" class="gs-sub-btn" data-sub-item="Listas y Pickers" data-sub-cat="C"><span class="gs-color-dot" style="background:#FBBF24"></span><span>Listas y Pickers</span></button>
                           <button type="button" class="gs-sub-btn" data-sub-item="Acciones y Botones" data-sub-cat="D"><span class="gs-color-dot" style="background:#A78BFA"></span><span>Acciones y Botones</span></button>
                           <button type="button" class="gs-sub-btn" data-sub-item="Espacial & Glass" data-sub-cat="G"><span class="gs-color-dot" style="background:#14B8A6"></span><span>Espacial &amp; Glass (6)</span></button>
+                          <button type="button" class="gs-sub-btn" data-sub-item="Post-its & Schedule" data-sub-cat="H"><span class="gs-color-dot" style="background:#F59E0B"></span><span>Post-its &amp; Schedule (4)</span></button>
                         </div>
                       </div>
                     </div>
@@ -207,12 +209,12 @@
                 </span>
                 <span id="gsNightSwitch" class="gs-ios-switch" role="switch" aria-checked="false"><span class="gs-ios-thumb"></span></span>
               </button>
-              <button type="button" class="gs-profile-row" data-nav-item="Catálogo (39)" data-cat="ALL">
+              <button type="button" class="gs-profile-row" data-nav-item="Catálogo (43)" data-cat="ALL">
                 <span class="gs-profile-info">
                   <span class="gs-avatar-btn">UI<span class="gs-online-dot"></span></span>
                   <span style="text-align:left">
                     <span class="gs-profile-name" style="display:block">CRM UI Lab</span>
-                    <span class="gs-profile-handle" style="display:block">39 Objetos · ES6</span>
+                    <span class="gs-profile-handle" style="display:block">43 Objetos · ES6</span>
                   </span>
                 </span>
               </button>
@@ -252,7 +254,7 @@
         </div>
 
         <div id="externalCollapsedTooltip" class="gs-floating-tooltip gs-collapsed-tooltip" style="top:80px">
-          <span id="extTooltipLabel">Catálogo (39)</span>
+          <span id="extTooltipLabel">Catálogo (43)</span>
           <span id="extTooltipBadge" class="gs-tip-badge" hidden>12</span>
         </div>
       </nav>
@@ -262,8 +264,8 @@
       <header class="crm-topbar">
         <div class="topbar-left">
           <span class="brand-mark">U</span>
-          <span class="topbar-title">CRM UI Lab · 39 Objetos ES6</span>
-          <span class="topbar-meta">· <strong id="topbarActiveModule" style="color:var(--text-primary);font-weight:600">Catálogo (39)</strong></span>
+          <span class="topbar-title">CRM UI Lab · 43 Objetos ES6</span>
+          <span class="topbar-meta">· <strong id="topbarActiveModule" style="color:var(--text-primary);font-weight:600">Catálogo (43)</strong></span>
         </div>
         <div class="topbar-right">
           <span class="topbar-meta">Perfil: <strong id="topbarProfileLabel" style="color:var(--text-primary)">Graphite &amp; Electric Lime</strong></span>
@@ -540,7 +542,7 @@
 
         <nav class="category-bar" aria-label="Filtrar objetos por categoría">
           <div class="flex-row" style="gap:5px">
-            <button type="button" class="profile-chip" data-cat-filter="ALL" aria-pressed="true">Todos (39)</button>
+            <button type="button" class="profile-chip" data-cat-filter="ALL" aria-pressed="true">Todos (43)</button>
             <button type="button" class="profile-chip" data-cat-filter="A" aria-pressed="false">A. Entradas (7)</button>
             <button type="button" class="profile-chip" data-cat-filter="B" aria-pressed="false">B. Selección (6)</button>
             <button type="button" class="profile-chip" data-cat-filter="C" aria-pressed="false">C. Pickers (6)</button>
@@ -548,8 +550,9 @@
             <button type="button" class="profile-chip" data-cat-filter="E" aria-pressed="false">E. KPI y Datos (7)</button>
             <button type="button" class="profile-chip" data-cat-filter="F" aria-pressed="false">F. Overlays (3)</button>
             <button type="button" class="profile-chip" data-cat-filter="G" aria-pressed="false">G. Espacial &amp; Glass (6)</button>
+            <button type="button" class="profile-chip" data-cat-filter="H" aria-pressed="false">H. Post-its &amp; Schedule (4)</button>
           </div>
-          <span id="catalogCounter" class="catalog-counter tnum">39 de 39 objetos</span>
+          <span id="catalogCounter" class="catalog-counter tnum">43 de 43 objetos</span>
         </nav>
 
         <div class="lab-grid" id="catalogGrid">
@@ -630,7 +633,7 @@
             </div>
             <div class="lab-card__body">
               <div class="crm-field">
-                <label class="crm-label" for="globalSearchInput"><span>Filtrar los 39 objetos del catálogo</span><span id="globalSearchStatus" class="mono muted tnum" aria-live="polite">39 activos</span></label>
+                <label class="crm-label" for="globalSearchInput"><span>Filtrar los 43 objetos del catálogo</span><span id="globalSearchStatus" class="mono muted tnum" aria-live="polite">43 activos</span></label>
                 <div class="crm-input-wrap kb-instant">
                   <span class="crm-input-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg></span>
                   <input id="globalSearchInput" type="search" class="crm-input kb-instant" placeholder="Ej. slider, tabla, combobox..." autocomplete="off" spellcheck="false">
@@ -1533,6 +1536,88 @@
               </div>
             </div>
             <div class="lab-card__foot"><span>Se adapta a densidad y fuentes</span><span class="mono">ResizeObserver</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="H"><h2>H. Tarjetas Post-it Táctiles Aisladas y Agenda CRM Completa</h2><span>Objetos 40 – 43</span></div>
+
+          <article id="obj-40" class="lab-card span-12" data-category="H" data-num="40" data-keywords="40 post-it postit notas adhesivas colores cinta masking tape amarillo azul rosa verde aislado">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">40</span><div><h3 class="lab-card__title">Notas Adhesivas Tipo Post-it de Colores (Aisladas)</h3><p class="lab-card__sub">4 tonos pastel con cinta adhesiva translúcida, textura de papel e independencia total del tema global</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 40">&lt;/&gt;</button>
+            </div>
+            <div id="obj-40-postits" class="lab-card__body">
+              <div class="tactile-postit-board">
+                <div class="postit-grid" data-postit-grid></div>
+                <form class="postit-composer" data-postit-form>
+                  <input type="text" class="postit-input" data-postit-kicker placeholder="Etiqueta (ej. URGENTE)" maxlength="18" style="max-width:150px">
+                  <input type="text" class="postit-input" data-postit-title placeholder="Título del post-it..." maxlength="36" required>
+                  <input type="text" class="postit-input" data-postit-body placeholder="Nota breve..." maxlength="72">
+                  <div class="postit-tone-picks" role="group" aria-label="Color de post-it">
+                    <button type="button" class="postit-tone-dot" data-postit-tone="yellow" aria-pressed="true" aria-label="Amarillo" style="background:#F7E7A1"></button>
+                    <button type="button" class="postit-tone-dot" data-postit-tone="blue" aria-pressed="false" aria-label="Azul" style="background:#D7E6EE"></button>
+                    <button type="button" class="postit-tone-dot" data-postit-tone="pink" aria-pressed="false" aria-label="Rosa" style="background:#F3D7CF"></button>
+                    <button type="button" class="postit-tone-dot" data-postit-tone="green" aria-pressed="false" aria-label="Verde" style="background:#DDE9C6"></button>
+                  </div>
+                  <button type="submit" class="postit-add-btn">+ Pegar nota</button>
+                </form>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Totalmente aislado (funciona en temas oscuros y claros)</span><span class="mono">Caveat + Tape</span></div>
+          </article>
+
+          <article id="obj-41" class="lab-card span-6" data-category="H" data-num="41" data-keywords="41 corcho corkboard fichas trato index card chincheta pushpin 3d aislado">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">41</span><div><h3 class="lab-card__title">Tablero de Corcho con Fichas y Chincheta 3D</h3><p class="lab-card__sub">Tarjetas rayadas fijadas con chinchetas esféricas, barras de probabilidad y cambio de etapa</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 41">&lt;/&gt;</button>
+            </div>
+            <div id="obj-41-cork" class="lab-card__body">
+              <div class="tactile-cork-stage">
+                <div class="cork-cols" data-cork-cols></div>
+                <div class="cork-footer-bar">
+                  <span style="font-size:11px;color:#FFFDF7;text-shadow:0 1px 2px rgba(40,20,6,0.5)">Haz clic en <strong>⇄</strong> para mover la ficha entre columnas</span>
+                  <button type="button" class="cork-add-btn" data-cork-add>+ Ficha</button>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Corcho procedural SVG + rayado azul</span><span class="mono">Fraunces + Pin 3D</span></div>
+          </article>
+
+          <article id="obj-42" class="lab-card span-6" data-category="H" data-num="42" data-keywords="42 bloc amarillo legal pad tareas post-it notas margen rojo tachado aislado">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">42</span><div><h3 class="lab-card__title">Bloc Amarillo Legal (Tareas Táctiles)</h3><p class="lab-card__sub">Doble margen rojo, lomo cosido con remaches, alta rápida con Enter y tachado en tinta roja</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 42">&lt;/&gt;</button>
+            </div>
+            <div id="obj-42-pad" class="lab-card__body">
+              <div class="tactile-legal-pad">
+                <div class="pad-binding">
+                  <span class="pad-rivet" aria-hidden="true"></span>
+                  <span class="pad-brand">CRM LAB · LEGAL RULED · NO. 12</span>
+                  <span class="pad-rivet" aria-hidden="true"></span>
+                </div>
+                <div class="pad-sheet">
+                  <form class="pad-add-row" data-pad-form>
+                    <span class="pad-plus-col" aria-hidden="true">+</span>
+                    <input type="text" class="pad-input" data-pad-input placeholder="Escribe una tarea y pulsa Enter..." maxlength="56" required>
+                    <select class="pad-prio-select" data-pad-prio aria-label="Prioridad">
+                      <option value="High">High</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Low">Low</option>
+                    </select>
+                  </form>
+                  <div data-pad-list></div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Hojas apiladas + perforado + checkmark SVG rojo</span><span class="mono">Legal Pad</span></div>
+          </article>
+
+          <article id="obj-43" class="lab-card span-12" data-category="H" data-num="43" data-keywords="43 schedule agenda calendario meses dias horas citas recordatorios llamadas cierres">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">43</span><div><h3 class="lab-card__title">Schedule CRM Completo (Meses, Días y Horas)</h3><p class="lab-card__sub">Selector de 12 meses, calendario mensual, franja semanal, grilla horaria 08:00–20:00 y alta de citas/recordatorios</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 43">&lt;/&gt;</button>
+            </div>
+            <div id="obj-43-schedule" class="lab-card__body"></div>
+            <div class="lab-card__foot"><span>Vistas Día / Semana / Mes · Filtros · Undo al eliminar</span><span class="mono">ES6 Schedule</span></div>
           </article>
 
           <div id="catalogEmptyState" class="catalog-empty-state" role="status" aria-live="polite" hidden>

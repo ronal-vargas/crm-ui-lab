@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRM UI Lab — Vista Demo Espacial (6 Vistas + 8 Skins)</title>
+  <title>CRM UI Lab — Vista Demo Espacial (7 Vistas + 9 Skins)</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>@layer reset, tokens, base, layouts, components, utilities;</style>
   <link rel="stylesheet" href="./css/layers.css">
   <link rel="stylesheet" href="./css/components-inputs.css">
   <link rel="stylesheet" href="./css/components-data-overlays.css">
   <link rel="stylesheet" href="./css/components-spatial.css">
+  <link rel="stylesheet" href="./css/components-tactile-schedule.css">
   <link rel="stylesheet" href="./css/backgrounds.css">
   <link rel="stylesheet" href="./css/spatial-dashboard.css">
 </head>
@@ -37,7 +38,7 @@
           <button type="button" class="sp-menu-item" data-quick-act="replay">Repetir coreografía</button>
           <button type="button" class="sp-menu-item" data-quick-act="palette">Paleta de comandos (⌘K)</button>
           <hr style="border:0;border-top:1px solid var(--border-subtle);margin:4px 0">
-          <a href="./index.html" class="sp-menu-item">← Volver a CRM UI Lab (39)</a>
+          <a href="./index.html" class="sp-menu-item">← Volver a CRM UI Lab (43)</a>
         </div>
       </div>
 
@@ -54,7 +55,7 @@
       </div>
 
       <div class="sp-top-actions">
-        <a href="./index.html" class="sp-back-link">← Laboratorio (39)</a>
+        <a href="./index.html" class="sp-back-link">← Laboratorio (43)</a>
         <div class="sp-anchor">
           <button type="button" class="sp-circle-btn" data-pop-trigger="spNotifPop" aria-expanded="false" aria-label="Notificaciones">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
@@ -89,6 +90,9 @@
             </button>
             <button type="button" class="sp-rail-btn" data-sp-nav="invoices" aria-current="false" title="Pipeline y Facturas">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16l4-2 4 2 4-2 4 2V8z"/><line x1="8" y1="13" x2="16" y2="13"/></svg>
+            </button>
+            <button type="button" class="sp-rail-btn" data-sp-nav="schedule" aria-current="false" title="Agenda CRM">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
             </button>
             <button type="button" class="sp-rail-btn" data-sp-nav="reports" aria-current="false" title="Reportes">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -129,7 +133,7 @@
               <option value="GBP">GBP £</option>
               <option value="MXN">MXN $</option>
             </select>
-            <button type="button" class="crm-btn crm-btn--outline" data-sp-nav="settings">Skins (8)</button>
+            <button type="button" class="crm-btn crm-btn--outline" data-sp-nav="settings">Skins (9)</button>
             <button type="button" class="crm-btn" data-quick-act="transfer">+ Transferir</button>
           </div>
         </div>
@@ -333,11 +337,18 @@
           </div>
         </section>
 
-        <!-- VIEW 6: SETTINGS & SKINS -->
+        <!-- VIEW 6: SCHEDULE -->
+        <section class="sp-view" data-view="schedule" hidden>
+          <article class="sp-card">
+            <div id="spScheduleMount"></div>
+          </article>
+        </section>
+
+        <!-- VIEW 7: SETTINGS & SKINS -->
         <section class="sp-view" data-view="settings" hidden>
           <div class="flex-col" style="gap:18px">
             <article class="sp-card">
-              <strong style="font-size:16px">8 Pieles Oficiales de CRM UI Lab</strong>
+              <strong style="font-size:16px">9 Pieles Oficiales de CRM UI Lab</strong>
               <p class="crm-hint">Sincronizadas con <code>ThemeStudio</code> vía <code>localStorage</code> y FastAPI.</p>
               <div id="spSkinsGrid" class="sp-skins-grid"></div>
             </article>
@@ -379,6 +390,7 @@
       <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="activity" aria-selected="false" tabindex="-1">Actividad</button>
       <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="cards" aria-selected="false" tabindex="-1">Tarjetas</button>
       <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="invoices" aria-selected="false" tabindex="-1">Facturas</button>
+      <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="schedule" aria-selected="false" tabindex="-1">Agenda</button>
       <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="reports" aria-selected="false" tabindex="-1">Reportes</button>
       <button type="button" class="spatial-dock__tab" role="tab" data-sp-nav="settings" aria-selected="false" tabindex="-1">Skins</button>
     </div>
@@ -493,7 +505,7 @@
     </div>
   </div>
 
-  <div id="spToastViewport" class="toast-viewport" aria-live="polite"></div>
+  <div id="spToastViewport" class="toast-viewport" style="bottom:92px" aria-live="polite"></div>
 
   <script type="module" src="./js/spatial-dashboard.js"></script>
 </body>

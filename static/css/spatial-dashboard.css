@@ -861,4 +861,8 @@
   .sp-view[hidden] {
     display: none !important;
   }
+
+  .sp-body .toast-viewport {
+    bottom: 92px;
+  }
 }

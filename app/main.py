@@ -335,6 +335,40 @@ FACTORY_PRESETS = {
             "--status-info-bg": "#E0E8F2",
         },
     },
+    "crm-v2-volt": {
+        "id": "crm-v2-volt",
+        "label": "CRM v2 · Lumen Volt",
+        "swatch": "#D4F75C",
+        "builtin": True,
+        "ctaUsesAccent": False,
+        "font": "Inter",
+        "radius": 12,
+        "density": "standard",
+        "glassCards": False,
+        "background": "dots",
+        "bgConfig": deepcopy(DEFAULT_BG_CONFIG),
+        "tokens": {
+            "--bg-canvas": "#F3F3EF",
+            "--bg-surface": "#FFFFFF",
+            "--bg-elevated": "#F2F2EC",
+            "--border-subtle": "#E5E5DE",
+            "--border-control": "#82827A",
+            "--text-primary": "#0F0F0E",
+            "--text-secondary": "#3A3A37",
+            "--text-muted": "#66665F",
+            "--accent-primary": "#536B00",
+            "--cta-solid-bg": "#0F0F0E",
+            "--cta-solid-fg": "#FFFFFF",
+            "--status-ok-fg": "#0D7140",
+            "--status-ok-bg": "#E2F5E9",
+            "--status-warn-fg": "#7D5500",
+            "--status-warn-bg": "#FCF1D4",
+            "--status-err-fg": "#A8242A",
+            "--status-err-bg": "#FDEAEA",
+            "--status-info-fg": "#2350C8",
+            "--status-info-bg": "#E7EEFF",
+        },
+    },
 }
 
 DEFAULT_ACTIVE_ID = "graphite-lime"
@@ -531,7 +565,7 @@ def health_check():
     return {
         "status": "ok",
         "service": "fastapi-uiux",
-        "components": 39,
+        "components": 43,
         "backgrounds": 6,
     }
 

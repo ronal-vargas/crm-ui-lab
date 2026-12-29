@@ -55,6 +55,12 @@ import {
   CorporateCard3D,
   SpatialFloatingDock
 } from './controls-spatial.js';
+import {
+  TapedStickyNotesBoard,
+  PinnedCorkIndexCards,
+  LegalPadTaskSheet,
+  CrmSchedulePlanner
+} from './controls-tactile-schedule.js';
 
 const INITIAL_DEALS = [
   { id: 'd1', account: 'Grupo Andino', stage: 'Negociación', amount: 42800, closeDate: '2026-12-30', owner: 'Ronal Vargas', notes: 'Revisar SLA final de migración.' },
@@ -504,6 +510,12 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     onNotify: notify
   });
+
+  // === Sección H · Tarjetas Post-it Aisladas y Schedule (#40–#43) ===
+  new TapedStickyNotesBoard(document.getElementById('obj-40-postits'), { onNotify: notify });
+  new PinnedCorkIndexCards(document.getElementById('obj-41-cork'), { onNotify: notify });
+  new LegalPadTaskSheet(document.getElementById('obj-42-pad'), { onNotify: notify });
+  new CrmSchedulePlanner(document.getElementById('obj-43-schedule'), { onNotify: notify });
 
   function syncKanbanCard(deal) {
     const amt = document.getElementById('kanbanDealAmount');

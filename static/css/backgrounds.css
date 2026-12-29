@@ -642,4 +642,53 @@
     border-color: #A4CF1E;
     color: #171A10;
   }
+
+  /* Acabado insignia CRM v2 · Lumen Volt (#F3F3EF + #0F0F0E + Volt #D4F75C) */
+  [data-profile="crm-v2-volt"] .crm-topbar {
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: saturate(1.6) blur(18px);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+    border-radius: 24px;
+    border-color: #E5E5DE;
+    box-shadow: 0 12px 32px -22px rgba(15, 15, 14, 0.22);
+  }
+
+  [data-profile="crm-v2-volt"] .lab-card {
+    border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(15, 15, 14, 0.02), 0 12px 32px -22px rgba(15, 15, 14, 0.18);
+  }
+
+  [data-profile="crm-v2-volt"] .lab-card__num,
+  [data-profile="crm-v2-volt"] .brand-mark,
+  [data-profile="crm-v2-volt"] .gs-logo-btn,
+  [data-profile="crm-v2-volt"] .gs-pill-accent {
+    background-color: #D4F75C;
+    border-color: #BCDF42;
+    color: #0F0F0E;
+  }
+
+  [data-profile="crm-v2-volt"] .profile-chip[aria-pressed="true"] {
+    background-color: #D4F75C;
+    border-color: #BCDF42;
+    color: #0F0F0E;
+    font-weight: 600;
+  }
+
+  [data-profile="crm-v2-volt"] .spot-kpi[aria-checked="true"] .spot-kpi__glow {
+    background:
+      radial-gradient(120% 110% at var(--spot-x, 0%) var(--spot-y, 0%), rgba(255, 255, 255, 0.45) 0%, transparent 48%),
+      repeating-linear-gradient(135deg, rgba(15, 15, 14, 0.05) 0 10px, transparent 10px 20px),
+      #D4F75C;
+  }
+
+  [data-profile="crm-v2-volt"] .spot-kpi[aria-checked="true"] .spot-kpi__head,
+  [data-profile="crm-v2-volt"] .spot-kpi[aria-checked="true"] .spot-kpi__val,
+  [data-profile="crm-v2-volt"] .spot-kpi[aria-checked="true"] .spot-kpi__foot {
+    color: #0F0F0E;
+  }
+
+  [data-profile="crm-v2-volt"] .spot-kpi[aria-checked="true"] .delta-pill {
+    background-color: rgba(15, 15, 14, 0.12);
+    color: #0F0F0E;
+  }
 }

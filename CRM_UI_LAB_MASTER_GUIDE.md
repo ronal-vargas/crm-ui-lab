@@ -686,3 +686,12 @@ Para evitar que contenedores anidados con `backdrop-filter` anulen el desenfoque
 
 ### 11.4 Vista Demo Integrada (`static/spatial-dashboard.html`)
 Aplicación estática 100% Vanilla ES6 (`static/js/spatial-dashboard.js` + `static/css/spatial-dashboard.css`) con 6 vistas operativas sincronizadas con los tokens de `ThemeStudio` vía `localStorage` y FastAPI.
+
+
+---
+
+## 12. Skin `CRM v2 · Lumen Volt`, Post-its Táctiles Aislados (`#40`–`#42`) y Schedule CRM (`#43`)
+
+- **Perfil #9 (`crm-v2-volt`)**: Lienzo `#F3F3EF`, superficies blancas `#FFFFFF` (`border-radius: 22px`), barra flotante esmerilada, tinta carbón `#0F0F0E`, acento de contraste accesible `#536B00` (6.05:1 AA) y realces insignia Volt `#D4F75C` con texto `#0F0F0E` (15.76:1) sobre rejilla de puntos `dots`.
+- **Aislamiento total de los widgets táctiles (`#40`–`#42`)**: Todas las variables de textura SVG (`feTurbulence`), tintas (`#2C2418`, `#22335A`), papel pastel (`#F7E7A1`, `#D7E6EE`, `#F3D7CF`, `#DDE9C6`), corcho procedural y chinchetas 3D viven encapsuladas dentro de `.tactile-postit-board`, `.tactile-cork-stage` y `.tactile-legal-pad` con `color-scheme: light` para funcionar sin sangrado cromático tanto en pieles claras como oscuras.
+- **`CrmSchedulePlanner` (`#43`)**: Componente ES6 independiente (`static/js/controls-tactile-schedule.js` + `static/css/components-tactile-schedule.css`) con selector de 12 meses, calendario `7×6`, franja semanal interactiva, vistas `Día por Horas` (`08:00–20:00`), `Semana (7 Días)` y `Resumen Mes`, filtros por tipo (`Cita`, `Recordatorio`, `Llamada`, `Cierre`), formulario de alta por slot horario y eliminación con `Deshacer`. También integrado como vista **`Agenda`** dentro de `static/spatial-dashboard.html`.

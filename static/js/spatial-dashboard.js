@@ -5,6 +5,7 @@ import {
   SplitQuotaMeter
 } from './controls-spatial.js';
 import { ToastManager } from './controls-overlays.js';
+import { CrmSchedulePlanner } from './controls-tactile-schedule.js';
 
 const THEME_STORAGE_KEY = 'crm_ui_lab_theme_v1';
 const RATES = {
@@ -42,8 +43,9 @@ const VIEW_META = {
   activity: { title: 'Actividad & Ledger', sub: 'Registro completo con filtrado, selección masiva y exportación CSV.' },
   cards: { title: 'Tarjetas & Límites', sub: 'Gestiona tus tarjetas 3D, congelamiento temporal y límites mensuales.' },
   invoices: { title: 'Pipeline & Facturas', sub: 'Emite, revisa y liquida facturas con vista previa de documento.' },
+  schedule: { title: 'Agenda & Recordatorios', sub: 'Calendario por meses, días y horas para citas, llamadas y cierres CRM.' },
   reports: { title: 'Reportes Analíticos', sub: 'Comparativa de ingresos vs gastos y distribución por categoría.' },
-  settings: { title: 'Apariencia & Skins', sub: 'Cambia entre las 8 pieles de CRM UI Lab sincronizadas con el catálogo.' }
+  settings: { title: 'Apariencia & Skins', sub: 'Cambia entre las 9 pieles de CRM UI Lab sincronizadas con el catálogo.' }
 };
 
 function esc(v) {
@@ -218,6 +220,9 @@ class SpatialDemoApp {
       limit: this.state.monthlyLimitUsd,
       pending: this.state.pendingUsd,
       settledPct: Math.round(((this.state.spentUsd + this.state.pendingUsd) / this.state.monthlyLimitUsd) * 100)
+    });
+    this.schedule = new CrmSchedulePlanner(document.getElementById('spScheduleMount'), {
+      onNotify: (msg, tone, opts) => this.toasts.show(msg, tone, opts)
     });
   }
 
@@ -1144,12 +1149,13 @@ class SpatialDemoApp {
       { label: 'Ir a Actividad & Ledger', run: () => this.switchView('activity') },
       { label: 'Ir a Tarjetas & Límites', run: () => this.switchView('cards') },
       { label: 'Ir a Pipeline & Facturas', run: () => this.switchView('invoices') },
+      { label: 'Ir a Agenda & Recordatorios', run: () => this.switchView('schedule') },
       { label: 'Ir a Reportes Analíticos', run: () => this.switchView('reports') },
       { label: 'Ir a Apariencia & Skins', run: () => this.switchView('settings') },
       { label: 'Nueva Transferencia', run: () => this.openTransferModal('out') },
       { label: 'Nueva Tarjeta 3D', run: () => this.openAddCardModal() },
       { label: 'Exportar Ledger CSV', run: () => this.exportCsv() },
-      { label: 'Volver a CRM UI Lab (39 controles)', run: () => { window.location.href = './index.html'; } }
+      { label: 'Volver a CRM UI Lab (43 controles)', run: () => { window.location.href = './index.html'; } }
     ];
     const q = query.trim().toLowerCase();
     const filtered = items.filter((i) => !q || i.label.toLowerCase().includes(q));
