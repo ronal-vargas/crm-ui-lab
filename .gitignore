@@ -1,0 +1,21 @@
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+*$py.class
+.venv*/
+venv/
+env/
+.env
+
+# Uploads locales generados en pruebas
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Archivos del sistema / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Artefactos temporales internos de herramientas
+.github/modernize/

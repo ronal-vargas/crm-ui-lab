@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="es" data-density="standard" data-profile="graphite-lime">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM UI Lab — 33 Objetos + Backgrounds + ThemeStudio</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="alternate icon" href="./favicon.ico" sizes="16x16 32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>@layer reset, tokens, base, layouts, components, utilities;</style>
+  <link rel="stylesheet" href="./css/layers.css">
+  <link rel="stylesheet" href="./css/sidebar.css">
+  <link rel="stylesheet" href="./css/components-inputs.css">
+  <link rel="stylesheet" href="./css/components-data-overlays.css">
+  <link rel="stylesheet" href="./css/backgrounds.css">
+</head>
+<body>
+  <div id="ambientBgStage" class="ambient-bg-stage" aria-hidden="true">
+    <div id="bgLayerMesh" class="ambient-layer bg-mesh-layer" data-active="false">
+      <div class="mesh-blob mesh-blob--1 bg-anim-controlled"></div>
+      <div class="mesh-blob mesh-blob--2 bg-anim-controlled"></div>
+      <div class="mesh-blob mesh-blob--3 bg-anim-controlled"></div>
+      <div class="mesh-blob mesh-blob--4 bg-anim-controlled"></div>
+    </div>
+    <div id="bgLayerAurora" class="ambient-layer bg-aurora-layer" data-active="false">
+      <div class="aurora-ribbon aurora-ribbon--green bg-anim-controlled"></div>
+      <div class="aurora-ribbon aurora-ribbon--violet bg-anim-controlled"></div>
+      <div class="aurora-ribbon aurora-ribbon--cyan bg-anim-controlled"></div>
+    </div>
+    <div id="bgLayerImage" class="ambient-layer bg-image-layer" data-active="false">
+      <div id="bgImageSurface" class="bg-image-surface"></div>
+    </div>
+    <div id="bgLayerDither" class="ambient-layer bg-dither-layer" data-active="false">
+      <canvas id="bgDitherCanvas" class="bg-dither-canvas"></canvas>
+    </div>
+    <div id="bgLayerDots" class="ambient-layer bg-dots-layer" data-active="false">
+      <canvas id="bgDotsCanvas" class="bg-dots-canvas"></canvas>
+    </div>
+  </div>
+
+  <div class="crm-shell">
+
+    <aside class="sidebar-stage" id="sidebarStage" aria-label="Navegación CRM UI Lab">
+      <nav id="glassSidebar" class="glass-sidebar" aria-label="Navegación CRM UI Lab">
+        <div class="gs-viewport">
+          <div id="collapsedView" class="gs-view-layer gs-view-collapsed gs-view-active">
+            <div class="gs-icon-stack">
+              <button id="gsLogoCollapsed" type="button" class="gs-logo-btn gs-tip-trigger" data-tooltip="CRM UI Lab" aria-label="Expandir CRM UI Lab">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13.5 2Z"/></svg>
+              </button>
+              <button id="gsSearchCollapsed" type="button" class="gs-icon-btn gs-tip-trigger" data-tooltip="Buscar módulo" aria-label="Buscar módulo">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+              </button>
+            </div>
+
+            <div class="gs-divider"></div>
+
+            <div class="gs-icon-stack">
+              <button type="button" class="gs-icon-btn gs-nav-active gs-tip-trigger" data-nav-collapsed="Catálogo (33)" data-cat="ALL" data-tooltip="Catálogo (33)" aria-label="Catálogo (33)">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="ThemeStudio" data-action="studio" data-tooltip="ThemeStudio" data-badge="4" aria-label="ThemeStudio">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Formularios" data-cat="A" data-tooltip="Formularios" aria-label="Formularios">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="KPIs y Tabla" data-cat="E" data-tooltip="KPIs y Tabla" aria-label="KPIs y Tabla">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>
+                <span class="gs-accent-dot"></span>
+              </button>
+            </div>
+
+            <div class="gs-divider"></div>
+
+            <div class="gs-icon-stack">
+              <button id="gsCollapsedMessagesBtn" type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Mensajes CRM" data-tooltip="Mensajes CRM" data-badge="3" aria-label="Mensajes CRM">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20.5l1.4-4.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span id="gsCollapsedMessagesDot" class="gs-accent-dot"></span>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Controles UI" data-cat="B" data-tooltip="Controles UI" aria-label="Controles UI">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17.5 12 22.5 21 17.5"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Capas Flotantes" data-cat="F" data-tooltip="Capas Flotantes" aria-label="Capas Flotantes">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="14" height="11" rx="2"/><rect x="7" y="9" width="14" height="11" rx="2"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Backgrounds (5)" data-action="backgrounds" data-tooltip="Backgrounds (5)" aria-label="Backgrounds">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="9" cy="10" r="4"/><circle cx="15" cy="14" r="4"/></svg>
+              </button>
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-nav-collapsed="Exportar :root" data-action="export" data-tooltip="Exportar :root" aria-label="Exportar :root">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </button>
+            </div>
+
+            <div class="gs-divider"></div>
+
+            <div class="gs-icon-stack">
+              <button type="button" class="gs-icon-btn gs-tip-trigger" data-gs-night data-tooltip="Modo cristal en tarjetas" aria-label="Alternar modo cristal">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              </button>
+              <button id="gsProfileCollapsed" type="button" class="gs-avatar-btn gs-tip-trigger" data-tooltip="CRM UI Lab · Vanilla ES6" aria-label="CRM UI Lab">
+                UI
+                <span class="gs-online-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <div id="expandedMainView" class="gs-view-layer gs-view-expanded gs-view-hidden-fade">
+            <div>
+              <button id="gsBrandHeader" type="button" class="gs-header-btn" title="Contraer barra lateral" aria-label="Contraer barra lateral">
+                <span class="gs-logo-btn">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13.5 2Z"/></svg>
+                </span>
+                <span>
+                  <span class="gs-brand-title" style="display:block">CRM UI Lab</span>
+                  <span class="gs-brand-sub" style="display:block">Catálogo &amp; Tokens ES6</span>
+                </span>
+              </button>
+
+              <div class="gs-search-wrap">
+                <svg class="gs-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+                <input id="gsSearchInput" type="text" class="gs-search-input" placeholder="Filtrar módulos..." autocomplete="off">
+                <span class="gs-kbd">Ctrl B</span>
+              </div>
+            </div>
+
+            <div class="gs-scroll-area no-scrollbar">
+              <div>
+                <div class="gs-section-label">Laboratorio</div>
+                <div class="gs-nav-list">
+                  <button type="button" class="gs-nav-btn gs-nav-active" data-nav-item="Catálogo (33)" data-cat="ALL" data-gs-filter="Catálogo todos 33">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span>Catálogo (33)</span></span>
+                  </button>
+                  <button type="button" class="gs-nav-btn" data-nav-item="ThemeStudio" data-action="studio" data-gs-filter="ThemeStudio perfiles colores tokens">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3"/></svg><span>ThemeStudio</span></span>
+                    <span id="gsThemeStudioCount" class="gs-pill-count">4</span>
+                  </button>
+                  <button type="button" class="gs-nav-btn" data-nav-item="Formularios" data-cat="A" data-gs-filter="Formularios entradas inputs">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2.5"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="14" y2="13"/></svg><span>Formularios</span></span>
+                  </button>
+                  <button type="button" class="gs-nav-btn" data-nav-item="KPIs y Tabla" data-cat="E" data-gs-filter="KPIs tabla graficos datos">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg><span>KPIs y Tabla</span></span>
+                    <span class="gs-accent-dot gs-accent-dot--inline"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="gs-section-label">Componentes</div>
+                <div class="gs-nav-list">
+                  <button type="button" class="gs-nav-btn" data-nav-item="Mensajes CRM" data-gs-filter="Mensajes CRM bandeja">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 20.5l1.4-4.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Mensajes CRM</span></span>
+                    <span id="gsExpandedMessagesBadge" class="gs-pill-accent">3</span>
+                  </button>
+
+                  <div data-gs-filter="Controles UI selección pills listas pickers acciones botones">
+                    <button id="gsControlsAccordionBtn" type="button" class="gs-nav-btn">
+                      <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 3 3 8 12 13 21 8 12 3"/><polyline points="3 13 12 18 21 13"/><polyline points="3 17.5 12 22.5 21 17.5"/></svg><span>Controles UI</span></span>
+                      <svg id="gsControlsChevron" class="gs-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+                    </button>
+                    <div id="gsControlsSubmenu" class="gs-submenu">
+                      <div class="gs-submenu-inner">
+                        <div class="gs-submenu-rail">
+                          <button type="button" class="gs-sub-btn" data-sub-item="Selección y Pills" data-sub-cat="B"><span class="gs-color-dot" style="background:var(--accent-primary)"></span><span>Selección y Pills</span></button>
+                          <button type="button" class="gs-sub-btn" data-sub-item="Listas y Pickers" data-sub-cat="C"><span class="gs-color-dot" style="background:#FBBF24"></span><span>Listas y Pickers</span></button>
+                          <button type="button" class="gs-sub-btn" data-sub-item="Acciones y Botones" data-sub-cat="D"><span class="gs-color-dot" style="background:#A78BFA"></span><span>Acciones y Botones</span></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button type="button" class="gs-nav-btn" data-nav-item="Capas Flotantes" data-cat="F" data-gs-filter="Capas flotantes modal drawer toast">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="14" height="11" rx="2"/><rect x="7" y="9" width="14" height="11" rx="2"/></svg><span>Capas Flotantes</span></span>
+                  </button>
+                  <button type="button" class="gs-nav-btn" data-nav-item="Backgrounds (5)" data-action="backgrounds" data-gs-filter="Backgrounds fondos mesh aurora imagen dithering puntos">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="10" r="4"/><circle cx="15" cy="14" r="4"/></svg><span>Backgrounds</span></span>
+                    <span class="gs-pill-count">5</span>
+                  </button>
+                  <button type="button" class="gs-nav-btn" data-nav-item="Exportar :root" data-action="export" data-gs-filter="Exportar css root tokens">
+                    <span class="gs-nav-lead"><svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Exportar :root</span></span>
+                  </button>
+                </div>
+                <p id="gsEmptySearch" class="gs-empty-search" hidden>Sin coincidencias en el menú</p>
+              </div>
+            </div>
+
+            <div class="gs-footer">
+              <button type="button" class="gs-night-row" data-gs-night>
+                <span class="gs-nav-lead">
+                  <svg class="gs-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                  <span>Modo cristal</span>
+                </span>
+                <span id="gsNightSwitch" class="gs-ios-switch" role="switch" aria-checked="false"><span class="gs-ios-thumb"></span></span>
+              </button>
+              <button type="button" class="gs-profile-row" data-nav-item="Catálogo (33)" data-cat="ALL">
+                <span class="gs-profile-info">
+                  <span class="gs-avatar-btn">UI<span class="gs-online-dot"></span></span>
+                  <span style="text-align:left">
+                    <span class="gs-profile-name" style="display:block">CRM UI Lab</span>
+                    <span class="gs-profile-handle" style="display:block">33 Objetos · ES6</span>
+                  </span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div id="messagesDrillView" class="gs-view-layer gs-view-messages gs-view-hidden-right">
+            <div>
+              <div class="gs-msg-head">
+                <div class="gs-msg-head-left">
+                  <button id="gsMessagesBackBtn" type="button" class="gs-back-btn" aria-label="Volver">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                  </button>
+                  <div>
+                    <div class="gs-msg-title">Mensajes CRM</div>
+                    <div id="gsMessagesSubtitle" class="gs-msg-sub">3 sin leer</div>
+                  </div>
+                </div>
+                <button id="gsMarkAllReadBtn" type="button" class="gs-mark-all">Marcar todo</button>
+              </div>
+              <div id="gsMessagesList" class="gs-msg-list no-scrollbar"></div>
+              <form id="gsNewMessageForm" class="gs-msg-form" hidden>
+                <div class="flex-between">
+                  <span style="font-size:11px;font-weight:700;color:var(--gs-accent)">Mensaje rápido</span>
+                  <button id="gsCloseComposerBtn" type="button" style="color:var(--gs-ink-muted);font-size:12px">✕</button>
+                </div>
+                <input id="gsNewMsgSender" type="text" class="gs-msg-input" placeholder="Cuenta o equipo" maxlength="24">
+                <input id="gsNewMsgText" type="text" class="gs-msg-input" placeholder="Escribe un mensaje..." maxlength="60" required>
+                <button type="submit" class="gs-inline-submit">Enviar a bandeja</button>
+              </form>
+            </div>
+            <div>
+              <button id="gsToggleComposerBtn" type="button" class="gs-new-msg-btn">+ Nuevo mensaje</button>
+              <div class="gs-msg-footnote">Sincronizado con el Modal #31</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="externalCollapsedTooltip" class="gs-floating-tooltip gs-collapsed-tooltip" style="top:80px">
+          <span id="extTooltipLabel">Catálogo (33)</span>
+          <span id="extTooltipBadge" class="gs-tip-badge" hidden>12</span>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="crm-workspace">
+      <header class="crm-topbar">
+        <div class="topbar-left">
+          <span class="brand-mark">U</span>
+          <span class="topbar-title">CRM UI Lab · 33 Objetos ES6</span>
+          <span class="topbar-meta">· <strong id="topbarActiveModule" style="color:var(--text-primary);font-weight:600">Catálogo (33)</strong></span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-meta">Perfil: <strong id="topbarProfileLabel" style="color:var(--text-primary)">Graphite &amp; Electric Lime</strong></span>
+          <button id="topbarSearchTriggerBtn" type="button" class="crm-btn crm-btn--outline kb-instant" aria-label="Ir al Buscador Global (Ctrl+K)">Buscar <kbd id="topbarSearchKbd">Ctrl K</kbd></button>
+          <button id="topbarToggleSidebarBtn" type="button" class="crm-btn crm-btn--outline" aria-expanded="false">Expandir menú</button>
+        </div>
+      </header>
+
+      <main class="crm-main">
+
+        <section id="themeStudioPanel" class="theme-studio" aria-label="Motor de perfiles y tokens CSS en vivo">
+          <div class="theme-studio__bar">
+            <div class="theme-studio__title">
+              <span>1. Motor de Perfiles &amp; Tokens CSS</span>
+              <span id="studioSyncBadge" class="delta-pill info">Backend JSON</span>
+            </div>
+            <div class="profile-switcher" role="group" aria-label="Perfiles de color">
+              <div id="studioProfileList" class="profile-switcher"></div>
+              <button id="studioNewProfileBtn" type="button" class="crm-btn">+ Nuevo perfil</button>
+              <button id="studioToggleBtn" type="button" class="crm-btn crm-btn--outline" aria-expanded="true">Ocultar editor</button>
+            </div>
+          </div>
+
+          <div id="themeStudioCollapse" class="theme-studio__collapse" data-collapsed="false">
+            <div class="theme-studio__inner">
+              <div class="theme-studio__grid">
+                <div class="studio-group">
+                  <div class="studio-group__label">Editor cromático :root y pares semánticos</div>
+                  <div id="studioTokenGrid" class="token-grid"></div>
+                </div>
+
+                <div class="studio-group">
+                  <div class="studio-group__label">Auditoría en vivo (WCAG 2.2 + APCA Lc)</div>
+                  <div id="studioContrastGrid" class="contrast-grid"></div>
+                </div>
+
+                <div class="studio-controls-col">
+                  <div class="studio-group">
+                    <div id="studioCustomModeHint" class="studio-group__label">Perfil personalizado (JSON Backend)</div>
+                    <div class="custom-profile-row">
+                      <div class="crm-input-wrap" style="min-height:var(--control-h-sm)">
+                        <span class="custom-profile-swatch" aria-hidden="true"></span>
+                        <input id="studioCustomName" type="text" class="crm-input" style="height:calc(var(--control-h-sm) - 2px);font-size:12px" placeholder="Nombre (ej. Océano CRM)" maxlength="36" aria-label="Nombre del perfil personalizado">
+                      </div>
+                      <button id="studioSaveCustomBtn" type="button" class="crm-btn">Guardar en JSON</button>
+                      <button id="studioCancelNewBtn" type="button" class="crm-btn crm-btn--ghost" hidden>Cancelar</button>
+                    </div>
+                  </div>
+                  <div class="studio-group">
+                    <div class="studio-group__label">Densidad de interfaz</div>
+                    <div class="mini-option-row">
+                      <button type="button" class="mini-opt-btn" data-density-btn="standard" aria-pressed="true">Estándar</button>
+                      <button type="button" class="mini-opt-btn" data-density-btn="compact" aria-pressed="false">Compacta (0.78×)</button>
+                    </div>
+                  </div>
+                  <div class="studio-group">
+                    <div class="studio-group__label">Radio de borde (--radius-base)</div>
+                    <div class="mini-option-row">
+                      <button type="button" class="mini-opt-btn tnum" data-radius-btn="0" aria-pressed="false">0px</button>
+                      <button type="button" class="mini-opt-btn tnum" data-radius-btn="6" aria-pressed="false">6px</button>
+                      <button type="button" class="mini-opt-btn tnum" data-radius-btn="8" aria-pressed="true">8px</button>
+                      <button type="button" class="mini-opt-btn tnum" data-radius-btn="12" aria-pressed="false">12px</button>
+                    </div>
+                  </div>
+                  <div class="studio-group">
+                    <div class="studio-group__label">Tipografía (8 fuentes)</div>
+                    <div class="mini-option-row">
+                      <button type="button" class="mini-opt-btn" style="font-family:'Inter',sans-serif" data-font-btn="Inter" aria-pressed="false">Inter</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'Montserrat',sans-serif" data-font-btn="Montserrat" aria-pressed="true">Montserrat</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'Plus Jakarta Sans',sans-serif" data-font-btn="Plus Jakarta Sans" aria-pressed="false">Plus Jakarta Sans</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'DM Sans',sans-serif" data-font-btn="DM Sans" aria-pressed="false">DM Sans</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'Space Grotesk',sans-serif" data-font-btn="Space Grotesk" aria-pressed="false">Space Grotesk</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'Outfit',sans-serif" data-font-btn="Outfit" aria-pressed="false">Outfit</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'IBM Plex Sans',sans-serif" data-font-btn="IBM Plex Sans" aria-pressed="false">IBM Plex Sans</button>
+                      <button type="button" class="mini-opt-btn" style="font-family:'JetBrains Mono',monospace" data-font-btn="JetBrains Mono" aria-pressed="false">JetBrains Mono</button>
+                    </div>
+                  </div>
+                  <div class="flex-row" style="padding-top:4px">
+                    <button id="studioExportBtn" type="button" class="crm-btn crm-btn--outline">Exportar :root CSS</button>
+                    <button id="studioResetBtn" type="button" class="crm-btn crm-btn--danger" title="Restaura Twenty Light, Linear Dark, Espresso Mono y Graphite & Electric Lime conservando tus perfiles personalizados">Resetear prediseñados</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="backgroundStudioPanel" class="theme-studio" aria-label="Motor de backgrounds y lienzo">
+          <div class="theme-studio__bar">
+            <div class="theme-studio__title">
+              <span>2. Motor de Backgrounds &amp; Lienzo</span>
+              <span id="bgActiveBadge" class="delta-pill info">Desactivado</span>
+            </div>
+            <div class="profile-switcher" role="group" aria-label="Activar o desactivar background">
+              <button type="button" class="profile-chip" data-bg-pick="none" aria-pressed="true">Desactivado</button>
+              <button type="button" class="profile-chip" data-bg-pick="mesh" aria-pressed="false">01 · Mesh</button>
+              <button type="button" class="profile-chip" data-bg-pick="aurora" aria-pressed="false">02 · Aurora</button>
+              <button type="button" class="profile-chip" data-bg-pick="image" aria-pressed="false">03 · Imagen</button>
+              <button type="button" class="profile-chip" data-bg-pick="dither" aria-pressed="false">04 · Dithering</button>
+              <button type="button" class="profile-chip" data-bg-pick="dots" aria-pressed="false">05 · Puntos</button>
+              <button id="bgStudioToggleBtn" type="button" class="crm-btn crm-btn--outline" aria-expanded="true">Ocultar backgrounds</button>
+            </div>
+          </div>
+
+          <div id="bgStudioCollapse" class="theme-studio__collapse" data-collapsed="false">
+            <div class="theme-studio__inner">
+              <div class="bg-studio-grid">
+
+                <div class="bg-module-card" data-bg-card="mesh" data-selected="false">
+                  <div class="bg-module-card__head">
+                    <span class="bg-module-card__title">01 · Mesh gradient</span>
+                    <button id="meshResetBtn" type="button" class="crm-btn crm-btn--ghost" style="padding:0 6px;min-height:22px;font-size:10.5px">Reset</button>
+                  </div>
+                  <div class="bg-preview-stage">
+                    <span class="bg-preview-badge">4 blobs editables</span>
+                    <div class="bg-preview--mesh">
+                      <div class="mesh-blob mesh-blob--1 bg-anim-controlled"></div>
+                      <div class="mesh-blob mesh-blob--2 bg-anim-controlled"></div>
+                      <div class="mesh-blob mesh-blob--3 bg-anim-controlled"></div>
+                      <div class="mesh-blob mesh-blob--4 bg-anim-controlled"></div>
+                    </div>
+                  </div>
+                  <div class="mesh-swatches-row">
+                    <label class="bg-color-chip"><input type="color" data-mesh-color="0" value="#2BFF4F" aria-label="Color blob 1"><input type="text" class="bg-color-hex" data-mesh-hex="0" value="#2BFF4F" maxlength="7"></label>
+                    <label class="bg-color-chip"><input type="color" data-mesh-color="1" value="#00B3FF" aria-label="Color blob 2"><input type="text" class="bg-color-hex" data-mesh-hex="1" value="#00B3FF" maxlength="7"></label>
+                    <label class="bg-color-chip"><input type="color" data-mesh-color="2" value="#7A5CFF" aria-label="Color blob 3"><input type="text" class="bg-color-hex" data-mesh-hex="2" value="#7A5CFF" maxlength="7"></label>
+                    <label class="bg-color-chip"><input type="color" data-mesh-color="3" value="#FF5AA0" aria-label="Color blob 4"><input type="text" class="bg-color-hex" data-mesh-hex="3" value="#FF5AA0" maxlength="7"></label>
+                  </div>
+                  <div class="bg-module-foot">
+                    <span class="crm-hint">Pure CSS</span>
+                    <button type="button" class="crm-btn crm-btn--outline" data-bg-toggle="mesh" aria-pressed="false">Activar</button>
+                  </div>
+                </div>
+
+                <div class="bg-module-card" data-bg-card="aurora" data-selected="false">
+                  <div class="bg-module-card__head">
+                    <span class="bg-module-card__title">02 · Aurora</span>
+                    <button id="auroraPlayBtn" type="button" class="mini-opt-btn" aria-pressed="true">⏸ Pausar</button>
+                  </div>
+                  <div class="bg-preview-stage">
+                    <span class="bg-preview-badge">3 cintas vivas</span>
+                    <div class="bg-preview--aurora">
+                      <div class="aurora-ribbon aurora-ribbon--green bg-anim-controlled"></div>
+                      <div class="aurora-ribbon aurora-ribbon--violet bg-anim-controlled"></div>
+                      <div class="aurora-ribbon aurora-ribbon--cyan bg-anim-controlled"></div>
+                    </div>
+                  </div>
+                  <div class="bg-control-row">
+                    <span>Velocidad</span>
+                    <input id="auroraSpeedRange" type="range" class="bg-range" min="3" max="20" value="7" aria-label="Velocidad aurora">
+                    <span id="auroraSpeedVal" class="mono tnum">7s</span>
+                  </div>
+                  <div class="bg-control-row">
+                    <span>Intensidad</span>
+                    <input id="auroraOpacityRange" type="range" class="bg-range" min="20" max="95" value="62" aria-label="Intensidad aurora">
+                    <span id="auroraOpacityVal" class="mono tnum">62%</span>
+                  </div>
+                  <div class="mini-option-row">
+                    <button type="button" class="mini-opt-btn" data-aurora-mode="wave" aria-pressed="true">Suave</button>
+                    <button type="button" class="mini-opt-btn" data-aurora-mode="intense" aria-pressed="false">Intensa</button>
+                    <button type="button" class="mini-opt-btn" data-aurora-mode="boreal" aria-pressed="false">Boreal</button>
+                  </div>
+                  <div class="bg-module-foot">
+                    <span class="crm-hint">GPU transform</span>
+                    <button type="button" class="crm-btn crm-btn--outline" data-bg-toggle="aurora" aria-pressed="false">Activar</button>
+                  </div>
+                </div>
+
+                <div class="bg-module-card" data-bg-card="image" data-selected="false">
+                  <div class="bg-module-card__head">
+                    <span class="bg-module-card__title">03 · Imagen personalizada</span>
+                    <button id="bgImageClearBtn" type="button" class="crm-btn crm-btn--ghost" style="padding:0 6px;min-height:22px;font-size:10.5px;color:var(--status-err-fg)" hidden>Quitar</button>
+                  </div>
+                  <div id="bgImageDropzone" class="bg-image-drop" data-dragover="false">
+                    <input id="bgImageInput" type="file" accept="image/*" hidden>
+                    <div class="bg-image-drop__preview"></div>
+                    <span id="bgImageDropLabel" class="bg-image-drop__label">Adjuntar o soltar imagen</span>
+                  </div>
+                  <div class="bg-control-row">
+                    <span>Opacidad</span>
+                    <input id="bgImageOpacityRange" type="range" class="bg-range" min="15" max="100" value="55" aria-label="Opacidad imagen">
+                    <span id="bgImageOpacityVal" class="mono tnum">55%</span>
+                  </div>
+                  <div class="bg-control-row">
+                    <span>Blur</span>
+                    <input id="bgImageBlurRange" type="range" class="bg-range" min="0" max="20" value="0" aria-label="Desenfoque imagen">
+                    <span id="bgImageBlurVal" class="mono tnum">0px</span>
+                  </div>
+                  <div class="mini-option-row">
+                    <button type="button" class="mini-opt-btn" data-img-fit="cover" aria-pressed="true">Cover</button>
+                    <button type="button" class="mini-opt-btn" data-img-fit="contain" aria-pressed="false">Contain</button>
+                    <button type="button" class="mini-opt-btn" data-img-fit="repeat" aria-pressed="false">Mosaico</button>
+                  </div>
+                  <div class="bg-module-foot">
+                    <button id="bgImageUploadBtn" type="button" class="crm-btn crm-btn--ghost" style="padding:0 6px;font-size:11px">Adjuntar...</button>
+                    <button type="button" class="crm-btn crm-btn--outline" data-bg-toggle="image" aria-pressed="false">Activar</button>
+                  </div>
+                </div>
+
+                <div class="bg-module-card" data-bg-card="dither" data-selected="false">
+                  <div class="bg-module-card__head">
+                    <span class="bg-module-card__title">04 · Dithering</span>
+                    <button id="ditherSyncBrandBtn" type="button" class="mini-opt-btn" aria-pressed="true">Usar marca</button>
+                  </div>
+                  <div class="bg-preview-stage">
+                    <span class="bg-preview-badge">Bayer 4×4</span>
+                    <canvas id="bgPreviewDitherCanvas" class="bg-dither-canvas"></canvas>
+                  </div>
+                  <div class="dither-colors-row">
+                    <label class="bg-color-chip" title="Color base"><input id="ditherColor1" type="color" value="#0B0D12" aria-label="Color base dithering"><input id="ditherHex1" type="text" class="bg-color-hex" value="#0B0D12" maxlength="7"></label>
+                    <label class="bg-color-chip" title="Color trama"><input id="ditherColor2" type="color" value="#C7F000" aria-label="Color trama dithering"><input id="ditherHex2" type="text" class="bg-color-hex" value="#C7F000" maxlength="7"></label>
+                  </div>
+                  <div class="mini-option-row">
+                    <button type="button" class="mini-opt-btn tnum" data-dither-px="2" aria-pressed="false">2px</button>
+                    <button type="button" class="mini-opt-btn tnum" data-dither-px="3" aria-pressed="true">3px</button>
+                    <button type="button" class="mini-opt-btn tnum" data-dither-px="4" aria-pressed="false">4px</button>
+                  </div>
+                  <div class="bg-module-foot">
+                    <span class="crm-hint">Canvas 2D</span>
+                    <button type="button" class="crm-btn crm-btn--outline" data-bg-toggle="dither" aria-pressed="false">Activar</button>
+                  </div>
+                </div>
+
+                <div class="bg-module-card" data-bg-card="dots" data-selected="false">
+                  <div class="bg-module-card__head">
+                    <span class="bg-module-card__title">05 · Rejilla de puntos</span>
+                  </div>
+                  <div id="bgPreviewDotsStage" class="bg-preview-stage">
+                    <span class="bg-preview-badge">Cursor / Touch</span>
+                    <canvas id="bgPreviewDotsCanvas" class="bg-dots-canvas"></canvas>
+                  </div>
+                  <p class="crm-hint">Los puntos crecen y se iluminan cerca del cursor o dedo con retorno suave (0% CPU en reposo).</p>
+                  <div class="bg-module-foot">
+                    <span class="crm-hint">Easing GPU</span>
+                    <button type="button" class="crm-btn crm-btn--outline" data-bg-toggle="dots" aria-pressed="false">Activar</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <nav class="category-bar" aria-label="Filtrar objetos por categoría">
+          <div class="flex-row" style="gap:5px">
+            <button type="button" class="profile-chip" data-cat-filter="ALL" aria-pressed="true">Todos (33)</button>
+            <button type="button" class="profile-chip" data-cat-filter="A" aria-pressed="false">A. Entradas (7)</button>
+            <button type="button" class="profile-chip" data-cat-filter="B" aria-pressed="false">B. Selección (6)</button>
+            <button type="button" class="profile-chip" data-cat-filter="C" aria-pressed="false">C. Pickers (6)</button>
+            <button type="button" class="profile-chip" data-cat-filter="D" aria-pressed="false">D. Acciones (4)</button>
+            <button type="button" class="profile-chip" data-cat-filter="E" aria-pressed="false">E. KPI y Datos (7)</button>
+            <button type="button" class="profile-chip" data-cat-filter="F" aria-pressed="false">F. Overlays (3)</button>
+          </div>
+          <span id="catalogCounter" class="catalog-counter tnum">33 de 33 objetos</span>
+        </nav>
+
+        <div class="lab-grid" id="catalogGrid">
+
+          <div class="lab-section-banner" data-category="A"><h2>A. Entradas de Texto y Controles Numéricos</h2><span>Objetos 01 – 07</span></div>
+
+          <article id="obj-01" class="lab-card span-4" data-category="A" data-num="01" data-keywords="01 input texto validacion tardia reward early punish late correo email blur">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">01</span><div><h3 class="lab-card__title">Input con Validación Tardía</h3><p class="lab-card__sub">Reward Early, Punish Late (onBlur / onChange)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 01">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-field">
+                <label class="crm-label" for="obj-01-input">Correo corporativo</label>
+                <div class="crm-input-wrap">
+                  <span class="crm-input-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span>
+                  <input id="obj-01-input" type="email" class="crm-input" placeholder="ana@empresa.com" aria-describedby="obj-01-err">
+                  <button type="button" class="crm-input-action" data-clear hidden aria-label="Limpiar campo">×</button>
+                </div>
+                <span id="obj-01-err" class="crm-error" role="alert"></span>
+                <span class="crm-valid-note"></span>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Prueba: escribe «abc» y sal del campo</span><span class="mono">onBlur</span></div>
+          </article>
+
+          <article id="obj-02" class="lab-card span-4" data-category="A" data-num="02" data-keywords="02 input mascara moneda divisa telefono prefijo tabular-nums">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">02</span><div><h3 class="lab-card__title">Input Tipado: Moneda y Teléfono</h3><p class="lab-card__sub">Selector compacto integrado + tabular-nums</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 02">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-02-currency" class="crm-field">
+                <label class="crm-label" for="obj-02-cur-in"><span>Importe estimado</span><span class="mono muted tnum" data-currency-preview>USD 42,800.00</span></label>
+                <div class="crm-input-wrap">
+                  <select data-currency-select class="crm-prefix-select" aria-label="Divisa"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="VES">VES Bs</option></select>
+                  <input id="obj-02-cur-in" data-currency-input type="text" class="crm-input tnum text-right" value="4280000" inputmode="numeric">
+                </div>
+              </div>
+              <div id="obj-02-phone" class="crm-field">
+                <label class="crm-label" for="obj-02-ph-in">Teléfono comercial</label>
+                <div class="crm-input-wrap">
+                  <select data-country-select class="crm-prefix-select" aria-label="Código país"><option value="+58">+58</option><option value="+1">+1</option><option value="+34">+34</option></select>
+                  <input id="obj-02-ph-in" data-phone-input type="tel" class="crm-input tnum" value="4125550194" placeholder="(412) 555-0194">
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Formato progresivo tabular</span><span class="mono">tnum</span></div>
+          </article>
+
+          <article id="obj-03" class="lab-card span-4" data-category="A" data-num="03" data-keywords="03 credenciales password api token visibilidad copiar entropia">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">03</span><div><h3 class="lab-card__title">Credenciales / API Token</h3><p class="lab-card__sub">Visibilidad, copiado rápido y medidor de entropía</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 03">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-field">
+                <label class="crm-label" for="obj-03-input"><span>API Token</span><span data-entropy-label class="mono">Óptima</span></label>
+                <div class="crm-input-wrap">
+                  <input id="obj-03-input" type="password" class="crm-input mono" value="sk_live_9fA2$xK8!mQ7vR4">
+                  <button type="button" class="crm-input-action" data-toggle-vis aria-pressed="false" aria-label="Mostrar token">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button type="button" class="crm-input-action" data-copy-token aria-label="Copiar token">Copiar</button>
+                </div>
+                <div class="entropy-bars" aria-hidden="true">
+                  <span class="entropy-bar"></span><span class="entropy-bar"></span><span class="entropy-bar"></span><span class="entropy-bar"></span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>4 niveles dinámicos</span><span class="mono">password</span></div>
+          </article>
+
+          <article id="obj-04" class="lab-card span-4" data-category="A" data-num="04" data-keywords="04 buscador global search ctrl k shortcut atajo esc 0ms">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">04</span><div><h3 class="lab-card__title">Buscador Global (Ctrl+K / ⌘K)</h3><p class="lab-card__sub">Foco instantáneo 0 ms y filtrado en tiempo real</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 04">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-field">
+                <label class="crm-label" for="globalSearchInput"><span>Filtrar los 33 objetos del catálogo</span><span id="globalSearchStatus" class="mono muted tnum" aria-live="polite">33 activos</span></label>
+                <div class="crm-input-wrap kb-instant">
+                  <span class="crm-input-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg></span>
+                  <input id="globalSearchInput" type="search" class="crm-input kb-instant" placeholder="Ej. slider, tabla, combobox..." autocomplete="off" spellcheck="false">
+                  <button type="button" class="crm-input-action kb-instant" data-search-clear hidden aria-label="Limpiar búsqueda">×</button>
+                  <kbd style="margin-right:6px">Ctrl K</kbd>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Pulsa Esc para limpiar y desenfocar</span><span class="mono">0 ms</span></div>
+          </article>
+
+          <article id="obj-05" class="lab-card span-4" data-category="A" data-num="05" data-keywords="05 stepper numerico number press hold incremento decremento min max step">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">05</span><div><h3 class="lab-card__title">Stepper Numérico Personalizado</h3><p class="lab-card__sub">Pulsación mantenida acelerada (press-and-hold)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 05">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="flex-between">
+                <div id="obj-05-stepper" class="crm-stepper">
+                  <button type="button" class="crm-stepper__btn" data-step-dec aria-label="Reducir">−</button>
+                  <input type="text" class="crm-stepper__input tnum" value="2" inputmode="numeric" aria-label="Licencias">
+                  <button type="button" class="crm-stepper__btn" data-step-inc aria-label="Aumentar">+</button>
+                </div>
+                <div class="mini-option-row">
+                  <button type="button" class="mini-opt-btn tnum" data-stepper-step="1" aria-pressed="true">Step 1</button>
+                  <button type="button" class="mini-opt-btn tnum" data-stepper-step="5" aria-pressed="false">Step 5</button>
+                </div>
+              </div>
+              <span class="crm-hint">Límites configurados: min=0 · max=20. Mantén pulsado + o −.</span>
+            </div>
+            <div class="lab-card__foot"><span>Sin flechas nativas</span><span class="mono">role=spinbutton</span></div>
+          </article>
+
+          <article id="obj-06" class="lab-card span-4" data-category="A" data-num="06" data-keywords="06 range slider doble tirador presupuesto probabilidad">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">06</span><div><h3 class="lab-card__title">Range Slider (Simple y Doble)</h3><p class="lab-card__sub">Arrastre GPU y teclado completo</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 06">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-slider-group">
+                <div>
+                  <div class="crm-hint" style="margin-bottom:14px">Probabilidad de cierre (0% – 100%)</div>
+                  <div id="obj-06-single" class="crm-slider">
+                    <div class="crm-slider__track"><div class="crm-slider__fill"></div></div>
+                    <div class="crm-slider__thumb" role="slider" tabindex="0" aria-label="Probabilidad de cierre" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span class="crm-slider__bubble">68%</span></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="crm-hint" style="margin-bottom:14px">Rango de presupuesto ($5k – $85k)</div>
+                  <div id="obj-06-double" class="crm-slider">
+                    <div class="crm-slider__track"><div class="crm-slider__fill"></div></div>
+                    <div class="crm-slider__thumb" role="slider" tabindex="0" aria-label="Presupuesto mínimo" aria-valuemin="5000" aria-valuemax="85000" aria-valuenow="18000"><span class="crm-slider__bubble">$18k</span></div>
+                    <div class="crm-slider__thumb" role="slider" tabindex="0" aria-label="Presupuesto máximo" aria-valuemin="5000" aria-valuemax="85000" aria-valuenow="56000"><span class="crm-slider__bubble">$56k</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Pointer Capture + Arrow keys</span><span class="mono">role=slider</span></div>
+          </article>
+
+          <article id="obj-07" class="lab-card span-12" data-category="A" data-num="07" data-keywords="07 textarea auto grow notas contador caracteres limite">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">07</span><div><h3 class="lab-card__title">Textarea Auto-ajustable (Auto-grow)</h3><p class="lab-card__sub">Expansión fluida según contenido con alerta de límite</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 07">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-field">
+                <label class="crm-label" for="obj-07-textarea"><span>Notas de negociación</span><span id="obj-07-counter" class="char-counter tnum">0 / 240</span></label>
+                <textarea id="obj-07-textarea" class="crm-textarea" placeholder="Escribe varias líneas para ver el auto-ajuste sin barras de scroll..."></textarea>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Alerta ámbar ≥80% · roja al 100%</span><span class="mono">scrollHeight</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="B"><h2>B. Selección Binaria y Pastillas (Pills / Radios / Checkboxes)</h2><span>Objetos 08 – 13</span></div>
+
+          <article id="obj-08" class="lab-card span-4" data-category="B" data-num="08" data-keywords="08 switch toggle booleano role switch crm">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">08</span><div><h3 class="lab-card__title">Switch Toggle CRM</h3><p class="lab-card__sub">Traslación GPU 140 ms · activo, inactivo y bloqueado</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 08">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="switch-row">
+                <div class="switch-meta"><span class="switch-title">Sincronización de correos</span><span class="switch-desc">Bidireccional con hilos del cliente</span></div>
+                <button type="button" class="crm-switch" role="switch" aria-checked="true" aria-label="Sincronización de correos"><span class="crm-switch__thumb"></span></button>
+              </div>
+              <div class="switch-row">
+                <div class="switch-meta"><span class="switch-title">Notificación de cierre</span><span class="switch-desc">Resumen diario a las 18:00</span></div>
+                <button type="button" class="crm-switch" role="switch" aria-checked="false" aria-label="Notificación de cierre"><span class="crm-switch__thumb"></span></button>
+              </div>
+              <div class="switch-row">
+                <div class="switch-meta"><span class="switch-title">Auditoría SSO (bloqueado)</span><span class="switch-desc">Gestionado por administrador</span></div>
+                <button type="button" class="crm-switch" role="switch" aria-checked="true" aria-disabled="true" aria-label="Auditoría SSO"><span class="crm-switch__thumb"></span></button>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Transición 140 ms</span><span class="mono">role=switch</span></div>
+          </article>
+
+          <article id="obj-09" class="lab-card span-4" data-category="B" data-num="09" data-keywords="09 checkbox tres estados indeterminado mixed lote tabla">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">09</span><div><h3 class="lab-card__title">Checkbox de Tres Estados</h3><p class="lab-card__sub">Marcado, desmarcado e indeterminado ([ - ])</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 09">&lt;/&gt;</button>
+            </div>
+            <div id="obj-09" class="lab-card__body">
+              <div class="flex-between">
+                <label class="crm-checkbox-row" style="font-weight:600">
+                  <button type="button" role="checkbox" class="crm-check-btn" data-check-master aria-checked="mixed" aria-label="Seleccionar lote">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="3.5 8.5 6.5 11.5 12.5 4.5"/><line class="mixed-path" x1="3.5" y1="8" x2="12.5" y2="8"/></svg>
+                  </button>
+                  <span>Seleccionar lote de cuentas</span>
+                </label>
+                <span class="crm-hint tnum" data-check-status>1 de 3</span>
+              </div>
+              <label class="crm-checkbox-row sub"><button type="button" role="checkbox" class="crm-check-btn" data-check-item aria-checked="true" aria-label="Grupo Andino"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button><span>Grupo Andino</span></label>
+              <label class="crm-checkbox-row sub"><button type="button" role="checkbox" class="crm-check-btn" data-check-item aria-checked="false" aria-label="Solaris Tech"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button><span>Solaris Tech</span></label>
+              <label class="crm-checkbox-row sub"><button type="button" role="checkbox" class="crm-check-btn" data-check-item aria-checked="false" aria-label="Norte Logística"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg></button><span>Norte Logística</span></label>
+            </div>
+            <div class="lab-card__foot"><span>Trazo SVG animado</span><span class="mono">aria-checked=mixed</span></div>
+          </article>
+
+          <article id="obj-10" class="lab-card span-4" data-category="B" data-num="10" data-keywords="10 radio pills segmented control vista tabla kanban resumen deslizante">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">10</span><div><h3 class="lab-card__title">Radio Pills y Segmented Control</h3><p class="lab-card__sub">Fondo deslizante animado por transform GPU</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 10">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-hint">Prioridad (Radio Pills)</div>
+              <div id="obj-10-pills" class="radio-pills" role="radiogroup" aria-label="Prioridad">
+                <button type="button" class="radio-pill" role="radio" aria-checked="false" tabindex="-1">Baja</button>
+                <button type="button" class="radio-pill" role="radio" aria-checked="true" tabindex="0">Media</button>
+                <button type="button" class="radio-pill" role="radio" aria-checked="false" tabindex="-1">Alta</button>
+                <button type="button" class="radio-pill" role="radio" aria-checked="false" tabindex="-1">Urgente</button>
+              </div>
+              <div class="crm-hint" style="margin-top:4px">Vista operativa (Segmented Control)</div>
+              <div id="obj-10-seg" class="segmented-control" role="radiogroup" aria-label="Cambiar vista">
+                <div class="segmented-control__thumb" aria-hidden="true"></div>
+                <button type="button" class="segmented-control__btn" role="radio" data-value="Tabla" aria-checked="true" tabindex="0">Tabla</button>
+                <button type="button" class="segmented-control__btn" role="radio" data-value="Kanban" aria-checked="false" tabindex="-1">Kanban</button>
+                <button type="button" class="segmented-control__btn" role="radio" data-value="Resumen" aria-checked="false" tabindex="-1">Resumen</button>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Roving tabindex + flechas</span><span class="mono">translate3d</span></div>
+          </article>
+
+          <article id="obj-11" class="lab-card span-4" data-category="B" data-num="11" data-keywords="11 radio buttons clasico permisos vertical anillo animado">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">11</span><div><h3 class="lab-card__title">Radio Buttons Clásico Minimalista</h3><p class="lab-card__sub">Anillo interior animado y texto auxiliar</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 11">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-11-radio" class="classic-radio-list" role="radiogroup" aria-label="Visibilidad del trato">
+                <button type="button" class="classic-radio-item" role="radio" aria-checked="true" tabindex="0">
+                  <span class="classic-radio-ring"><span class="classic-radio-dot"></span></span>
+                  <span><strong style="display:block;font-size:12px">Solo propietario</strong><span class="crm-hint">Privado hasta pasar a propuesta</span></span>
+                </button>
+                <button type="button" class="classic-radio-item" role="radio" aria-checked="false" tabindex="-1">
+                  <span class="classic-radio-ring"><span class="classic-radio-dot"></span></span>
+                  <span><strong style="display:block;font-size:12px">Equipo comercial</strong><span class="crm-hint">Lectura y notas para el área</span></span>
+                </button>
+                <button type="button" class="classic-radio-item" role="radio" aria-checked="false" tabindex="-1">
+                  <span class="classic-radio-ring"><span class="classic-radio-dot"></span></span>
+                  <span><strong style="display:block;font-size:12px">Organización completa</strong><span class="crm-hint">Visible para finanzas y soporte</span></span>
+                </button>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Escala con curva spring</span><span class="mono">role=radiogroup</span></div>
+          </article>
+
+          <article id="obj-12" class="lab-card span-4" data-category="B" data-num="12" data-keywords="12 multi select filter pills pastillas filtro contador">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">12</span><div><h3 class="lab-card__title">Multi-select Filter Pills</h3><p class="lab-card__sub">Pastillas independientes con check y contador</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 12">&lt;/&gt;</button>
+            </div>
+            <div id="obj-12" class="lab-card__body">
+              <div class="flex-between">
+                <span class="crm-hint tnum" data-filter-count>2 activos</span>
+                <button type="button" class="crm-btn crm-btn--ghost" data-filter-clear>Limpiar</button>
+              </div>
+              <div class="filter-pills">
+                <button type="button" class="filter-pill" data-value="enterprise" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>Enterprise</button>
+                <button type="button" class="filter-pill" data-value="inbound" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>Inbound</button>
+                <button type="button" class="filter-pill" data-value="urgente" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>Cierre Q4</button>
+                <button type="button" class="filter-pill" data-value="riesgo" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>Riesgo</button>
+                <button type="button" class="filter-pill" data-value="renovacion" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="3 8.5 6.5 12 13 4.5"/></svg>Renovación</button>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Conmutación independiente</span><span class="mono">aria-pressed</span></div>
+          </article>
+
+          <article id="obj-13" class="lab-card span-4" data-category="B" data-num="13" data-keywords="13 chips etiquetas dinamicas eliminables dot añadir">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">13</span><div><h3 class="lab-card__title">Chips / Etiquetas Dinámicas</h3><p class="lab-card__sub">Punto cromático, cierre individual y alta en vivo</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 13">&lt;/&gt;</button>
+            </div>
+            <div id="obj-13" class="lab-card__body">
+              <div class="chips-wrap"></div>
+              <form class="chip-add-form">
+                <input type="text" class="chip-add-input" placeholder="+ Añadir etiqueta" maxlength="20" aria-label="Nueva etiqueta">
+                <button type="submit" class="crm-btn crm-btn--outline">Añadir</button>
+              </form>
+            </div>
+            <div class="lab-card__foot"><span>Enfoca un chip y pulsa Delete</span><span class="mono">status dot</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="C"><h2>C. Listas, Selectores con Búsqueda, Fechas y Archivos</h2><span>Objetos 14 – 19</span></div>
+
+          <article id="obj-14" class="lab-card span-4" data-category="C" data-num="14" data-keywords="14 dropdown select personalizado chevron scale base-select">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">14</span><div><h3 class="lab-card__title">Dropdown Select Personalizado</h3><p class="lab-card__sub">Escala 0.96, rotación chevron y cierre con Esc</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 14">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="crm-field">
+                <span class="crm-label">Etapa comercial</span>
+                <div id="obj-14-select" class="select-wrap">
+                  <button type="button" class="crm-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span data-select-label>Negociación</span>
+                    <svg class="crm-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                  <div class="crm-popover-panel" role="listbox" data-open="false"></div>
+                </div>
+              </div>
+              <span class="crm-hint">Incluye soporte CSS @supports (appearance: base-select).</span>
+            </div>
+            <div class="lab-card__foot"><span>↑/↓ · Enter · Esc</span><span class="mono">listbox</span></div>
+          </article>
+
+          <article id="obj-15" class="lab-card span-4" data-category="C" data-num="15" data-keywords="15 listbox fijo multiple grupos espacio checkmark">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">15</span><div><h3 class="lab-card__title">Listbox Agrupado Multi-selección</h3><p class="lab-card__sub">Conmutación con Espacio (W3C APG)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 15">&lt;/&gt;</button>
+            </div>
+            <div id="obj-15-multi" class="lab-card__body">
+              <div class="flex-between">
+                <span class="crm-hint">Asignar ejecutivos</span>
+                <span class="crm-hint tnum" data-listbox-count>2 seleccionados</span>
+              </div>
+              <div class="crm-listbox-box" role="listbox" tabindex="0" aria-multiselectable="true" aria-label="Ejecutivos"></div>
+            </div>
+            <div class="lab-card__foot"><span>↑/↓ · Home · End · Espacio</span><span class="mono">multiselect</span></div>
+          </article>
+
+          <article id="obj-16" class="lab-card span-4" data-category="C" data-num="16" data-keywords="16 combobox filtrable aria activedescendant crear registro multi">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">16</span><div><h3 class="lab-card__title">Combobox WAI-ARIA 1.2</h3><p class="lab-card__sub">Foco virtual + «Crear nuevo registro»</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 16">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-16-single" class="combobox-wrap">
+                <div class="crm-input-wrap">
+                  <input type="text" class="crm-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cb-single-list" placeholder="Buscar o crear cuenta..." autocomplete="off">
+                </div>
+                <div id="cb-single-list" class="crm-popover-panel" role="listbox" data-open="false"></div>
+              </div>
+              <div id="obj-16-multi" class="combobox-wrap">
+                <div class="combo-multi-box">
+                  <span data-combo-chips class="chips-wrap" style="gap:4px"></span>
+                  <input type="text" class="combo-multi-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="cb-multi-list" placeholder="Etiquetas..." autocomplete="off">
+                </div>
+                <div id="cb-multi-list" class="crm-popover-panel" role="listbox" data-open="false"></div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>aria-activedescendant en input</span><span class="mono">ARIA 1.2</span></div>
+          </article>
+
+          <article id="obj-17" class="lab-card span-4" data-category="C" data-num="17" data-keywords="17 date time picker calendario atajos hoy mañana cierre mes">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">17</span><div><h3 class="lab-card__title">Date &amp; Time Picker Minimalista</h3><p class="lab-card__sub">Atajos rápidos de CRM y cuadrícula mensual</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 17">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-17-dp" class="datepicker-wrap">
+                <button type="button" class="crm-select-trigger" aria-expanded="false">
+                  <span data-dp-label class="tnum">Seleccionar fecha</span>
+                  <svg class="crm-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg>
+                </button>
+                <div class="crm-popover-panel datepicker-popover" data-open="false"></div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Hoy · Mañana · +7 días · Cierre</span><span class="mono">custom date</span></div>
+          </article>
+
+          <article id="obj-18" class="lab-card span-4" data-category="C" data-num="18" data-keywords="18 selector color swatch hex picker contraste">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">18</span><div><h3 class="lab-card__title">Selector de Color (Swatch &amp; Hex)</h3><p class="lab-card__sub">Paleta Okabe-Ito y contraste vs superficie</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 18">&lt;/&gt;</button>
+            </div>
+            <div id="obj-18" class="lab-card__body">
+              <div class="swatch-palette">
+                <button type="button" class="swatch-btn" data-color="#2563EB" style="background:#2563EB" aria-label="Azul cobalto" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#0D9488" style="background:#0D9488" aria-label="Teal" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#D97706" style="background:#D97706" aria-label="Ámbar" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#7C3AED" style="background:#7C3AED" aria-label="Violeta" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#DB2777" style="background:#DB2777" aria-label="Rosa" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#C7F000" style="background:#C7F000" aria-label="Lima eléctrico" aria-pressed="true"></button>
+                <button type="button" class="swatch-btn" data-color="#10B981" style="background:#10B981" aria-label="Esmeralda" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#5E6AD2" style="background:#5E6AD2" aria-label="Índigo" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#F43F5E" style="background:#F43F5E" aria-label="Coral" aria-pressed="false"></button>
+                <button type="button" class="swatch-btn" data-color="#64748B" style="background:#64748B" aria-label="Pizarra" aria-pressed="false"></button>
+              </div>
+              <div class="flex-between">
+                <div class="crm-input-wrap" style="max-width:130px">
+                  <input type="text" class="crm-input mono" data-swatch-hex value="#C7F000" maxlength="7" aria-label="Hexadecimal">
+                </div>
+                <span class="color-preview-pill">
+                  <span data-swatch-preview class="status-dot" style="width:12px;height:12px;background:#C7F000"></span>
+                  <span class="mono tnum" data-swatch-contrast>—</span>
+                </span>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Se recalcula al cambiar el perfil</span><span class="mono">WCAG</span></div>
+          </article>
+
+          <article id="obj-19" class="lab-card span-4" data-category="C" data-num="19" data-keywords="19 carga archivos drag drop file zone adjuntos progreso">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">19</span><div><h3 class="lab-card__title">Zona Drag &amp; Drop de Archivos</h3><p class="lab-card__sub">Validación de extensión/peso y barra GPU</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 19">&lt;/&gt;</button>
+            </div>
+            <div id="obj-19" class="lab-card__body">
+              <div class="dropzone" data-dragover="false">
+                <input type="file" hidden multiple accept=".pdf,.xlsx,.csv,.png,.docx">
+                <span style="font-size:12px;font-weight:600">Arrastra documentos aquí o haz clic</span>
+                <span class="crm-hint">.pdf, .xlsx, .csv, .png, .docx · máx. 10 MB</span>
+              </div>
+              <button type="button" class="crm-btn crm-btn--outline" data-simulate-file>Simular adjunto PDF</button>
+              <div class="file-list"></div>
+            </div>
+            <div class="lab-card__foot"><span>Progreso por scaleX</span><span class="mono">file zone</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="D"><h2>D. Botones, Acciones e Indicadores de Progreso</h2><span>Objetos 20 – 23</span></div>
+
+          <article id="obj-20" class="lab-card span-6" data-category="D" data-num="20" data-keywords="20 botones jerarquia split button tooltip retardo inteligente">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">20</span><div><h3 class="lab-card__title">Jerarquía de Botones y Split Button</h3><p class="lab-card__sub">Primario, outline, ghost, destructivo y tooltips (500ms → 0ms)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 20">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="flex-row">
+                <button type="button" class="crm-btn">Primario sólido</button>
+                <button type="button" class="crm-btn crm-btn--outline">Secundario</button>
+                <button type="button" class="crm-btn crm-btn--ghost">Terciario</button>
+                <button type="button" class="crm-btn crm-btn--danger">Eliminar</button>
+              </div>
+              <div class="flex-between" style="padding-top:4px">
+                <div id="obj-20-toolbar" class="icon-toolbar" role="toolbar" aria-label="Acciones rápidas">
+                  <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-smart-tip="Editar registro" aria-label="Editar">✎</button>
+                  <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-smart-tip="Duplicar trato" aria-label="Duplicar">⧉</button>
+                  <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-smart-tip="Fijar nota" aria-label="Fijar">★</button>
+                  <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-smart-tip="Exportar CSV" aria-label="Exportar">↓</button>
+                </div>
+
+                <div id="obj-20-split" class="split-btn">
+                  <button type="button" class="crm-btn split-btn__main">Guardar trato</button>
+                  <button type="button" class="crm-btn split-btn__caret" aria-expanded="false" aria-label="Más opciones">▾</button>
+                  <div class="crm-popover-panel split-btn__menu" data-open="false">
+                    <button type="button" class="crm-option" data-split-opt="Guardar y crear otro">Guardar y crear otro</button>
+                    <button type="button" class="crm-option" data-split-opt="Guardar como plantilla">Guardar como plantilla</button>
+                    <button type="button" class="crm-option" data-split-opt="Archivar trato">Archivar trato</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>W3C C40 focus double-ring</span><span class="mono">500ms → 0ms</span></div>
+          </article>
+
+          <article id="obj-21" class="lab-card span-6" data-category="D" data-num="21" data-keywords="21 boton asincrono carga spinner inline grid aria-busy">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">21</span><div><h3 class="lab-card__title">Botón Asíncrono sin Salto de Ancho</h3><p class="lab-card__sub">Capas superpuestas en inline-grid + aria-busy sin perder foco</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 21">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="flex-row" style="gap:12px">
+                <button id="obj-21-async" type="button" class="crm-btn">
+                  <span class="crm-btn__layer crm-btn__label">Sincronizar con ERP</span>
+                  <span class="crm-btn__layer crm-btn__spinner" aria-hidden="true">
+                    <svg class="spinner-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9" opacity="0.28"/><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"/></svg>
+                  </span>
+                  <span class="crm-btn__layer crm-btn__done">Guardado ✓</span>
+                </button>
+                <p id="obj-21-status" role="status" class="crm-hint">Listo para sincronizar.</p>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>El ancho nunca oscila al píxel</span><span class="mono">aria-busy</span></div>
+          </article>
+
+          <article id="obj-22" class="lab-card span-6" data-category="D" data-num="22" data-keywords="22 progress bar lineal indeterminada pipeline etapas">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">22</span><div><h3 class="lab-card__title">Progress Bar y Pipeline</h3><p class="lab-card__sub">Lineal, indeterminada y por hitos comerciales</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 22">&lt;/&gt;</button>
+            </div>
+            <div id="obj-22" class="lab-card__body">
+              <div class="flex-between">
+                <span class="crm-hint">Importación de contactos</span>
+                <span class="mono tnum" data-prog-pct>68%</span>
+              </div>
+              <div class="crm-progress-track"><div class="crm-progress-fill" data-prog-fill></div></div>
+              <div class="mini-option-row">
+                <button type="button" class="mini-opt-btn tnum" data-prog-set="25">25%</button>
+                <button type="button" class="mini-opt-btn tnum" data-prog-set="68">68%</button>
+                <button type="button" class="mini-opt-btn tnum" data-prog-set="100">100%</button>
+              </div>
+              <div class="crm-hint" style="margin-top:4px">Actividad indeterminada</div>
+              <div class="crm-progress-track"><div class="crm-progress-fill crm-progress-fill--indeterminate"></div></div>
+              <div class="flex-between" style="margin-top:4px">
+                <span class="crm-hint">Pipeline actual</span>
+                <span style="font-size:11.5px;font-weight:600" data-stage-label>Propuesta</span>
+              </div>
+              <div class="pipeline-steps">
+                <button type="button" class="pipeline-step" data-stage="Prospecto" data-active="true"><span class="pipeline-step__bar"></span><span>Prospecto</span></button>
+                <button type="button" class="pipeline-step" data-stage="Calificado" data-active="true"><span class="pipeline-step__bar"></span><span>Calificado</span></button>
+                <button type="button" class="pipeline-step" data-stage="Propuesta" data-active="true"><span class="pipeline-step__bar"></span><span>Propuesta</span></button>
+                <button type="button" class="pipeline-step" data-stage="Negociación" data-active="false"><span class="pipeline-step__bar"></span><span>Negoc.</span></button>
+                <button type="button" class="pipeline-step" data-stage="Ganado" data-active="false"><span class="pipeline-step__bar"></span><span>Ganado</span></button>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>100% GPU scaleX / translateX</span><span class="mono">progress</span></div>
+          </article>
+
+          <article id="obj-23" class="lab-card span-6" data-category="D" data-num="23" data-keywords="23 meter cuota skeleton carga umbral semantico">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">23</span><div><h3 class="lab-card__title">Medidor de Cuota y Skeletons</h3><p class="lab-card__sub">Cambio semántico automático por umbral + esqueletos</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 23">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-23-meter" class="flex-col">
+                <div class="flex-between">
+                  <span class="crm-hint">Límite de crédito mensual</span>
+                  <span class="flex-row" style="gap:6px"><span class="mono tnum" data-meter-pct>62%</span><span class="delta-pill ok" data-meter-state>Saludable</span></span>
+                </div>
+                <div class="crm-progress-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+                  <div class="crm-progress-fill crm-meter-fill" data-tone="ok" style="transform:scaleX(0.62)"></div>
+                </div>
+                <input type="range" data-meter-range min="10" max="100" value="62" aria-label="Simular porcentaje de cuota" style="width:100%;accent-color:var(--accent-primary);cursor:pointer;appearance:auto;-webkit-appearance:auto">
+              </div>
+
+              <div id="obj-23-skel" class="flex-col" style="margin-top:4px">
+                <div class="flex-between">
+                  <span class="crm-hint">Vista previa de carga</span>
+                  <button type="button" class="crm-btn crm-btn--outline" data-skel-toggle>Ver datos reales</button>
+                </div>
+                <div data-skel-loading class="skeleton-card">
+                  <div class="skel-block" style="width:34px;height:34px;border-radius:50%;flex-shrink:0"></div>
+                  <div class="flex-col" style="flex:1"><div class="skel-block" style="height:10px;width:58%"></div><div class="skel-block" style="height:8px;width:36%"></div></div>
+                  <div class="skel-block" style="height:16px;width:62px"></div>
+                </div>
+                <div data-skel-real class="skeleton-card" hidden>
+                  <span class="avatar-badge">GA</span>
+                  <div class="flex-col" style="flex:1;gap:2px"><strong style="font-size:12px">Grupo Andino</strong><span class="crm-hint">Actualizado hace 2 min</span></div>
+                  <span class="mono tnum" style="font-weight:700">$42,800</span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Umbrales: &lt;75% ok · 75–89% warn · ≥90% err</span><span class="mono">role=meter</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="E"><h2>E. Tarjetas KPI con Gráficos, Datos y Contenedores de Vista</h2><span>Objetos 24 – 30</span></div>
+
+          <article id="obj-24" class="lab-card span-4" data-category="E" data-num="24" data-keywords="24 kpi sparkline svg interactivo mrr tendencia">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">24</span><div><h3 class="lab-card__title">KPI con Sparkline Interactivo</h3><p class="lab-card__sub">Ingresos Recurrentes (MRR) · 30 días</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 24">&lt;/&gt;</button>
+            </div>
+            <div id="obj-24-spark" class="lab-card__body">
+              <div class="flex-between">
+                <span class="kpi-value tnum">$128,450</span>
+                <span class="delta-pill ok tnum">+14.2% ↑</span>
+              </div>
+              <div class="sparkline-wrap"><svg class="sparkline-svg" aria-label="Tendencia MRR 30 días"></svg></div>
+              <span class="crm-hint mono tnum" data-spark-readout>Día 30 · $141k</span>
+            </div>
+            <div class="lab-card__foot"><span>Mueve el cursor sobre la curva</span><span class="mono">SVG/JS</span></div>
+          </article>
+
+          <article id="obj-25" class="lab-card span-4" data-category="E" data-num="25" data-keywords="25 kpi micro barras comparativas volumen comercial">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">25</span><div><h3 class="lab-card__title">KPI con Micro-Barras</h3><p class="lab-card__sub">Volumen de tratos cerrados (12 meses)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 25">&lt;/&gt;</button>
+            </div>
+            <div id="obj-25-bars" class="lab-card__body">
+              <div class="flex-between">
+                <span class="kpi-value tnum">883</span>
+                <span class="delta-pill info tnum" data-bar-readout>Dic: 106 tratos</span>
+              </div>
+              <div class="micro-bars" role="group" aria-label="Tratos por mes"></div>
+            </div>
+            <div class="lab-card__foot"><span>Sin ejes pesados · alta relación data-ink</span><span class="mono">hover/focus</span></div>
+          </article>
+
+          <article id="obj-26" class="lab-card span-4" data-category="E" data-num="26" data-keywords="26 kpi bullet chart anillo cumplimiento objetivo cuota">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">26</span><div><h3 class="lab-card__title">KPI Bullet Chart &amp; Anillo</h3><p class="lab-card__sub">Cumplimiento frente a meta mensual ($150k)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 26">&lt;/&gt;</button>
+            </div>
+            <div id="obj-26-bullet" class="lab-card__body">
+              <div class="bullet-row">
+                <div class="ring-wrap">
+                  <svg width="68" height="68" viewBox="0 0 68 68" style="transform:rotate(-90deg)">
+                    <circle cx="34" cy="34" r="27" fill="none" stroke="var(--bg-elevated)" stroke-width="6"/>
+                    <circle data-ring-progress cx="34" cy="34" r="27" fill="none" stroke="var(--accent-primary)" stroke-width="6" stroke-linecap="round"/>
+                  </svg>
+                  <span class="ring-label tnum" data-ring-label>82%</span>
+                </div>
+                <div class="flex-col" style="flex:1">
+                  <div class="flex-between"><span class="crm-hint">Cerrado</span><strong class="tnum">$123,000</strong></div>
+                  <div class="bullet-track">
+                    <div class="bullet-pipeline" style="width:94%"></div>
+                    <div class="bullet-actual" style="width:74%"></div>
+                    <div class="bullet-target" style="left:90%" title="Meta: $150k"></div>
+                  </div>
+                  <div class="flex-between"><span class="crm-hint">En negociación: $34k</span><span class="crm-hint tnum">Brecha: $27k</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Target marker vertical</span><span class="mono">bullet+ring</span></div>
+          </article>
+
+          <article id="obj-27" class="lab-card span-4" data-category="E" data-num="27" data-keywords="27 tarjeta trato kanban ficha oportunidad drawer menu">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">27</span><div><h3 class="lab-card__title">Tarjeta Operativa (Kanban)</h3><p class="lab-card__sub">Clic para abrir en Slide-Over Drawer #32</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 27">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-27-card" class="kanban-card" data-deal-id="d1">
+                <div class="flex-between">
+                  <span class="stage-pill"><span class="status-dot" style="background:#D97706"></span><span style="font-size:11.5px;color:var(--text-secondary)">Negociación</span></span>
+                  <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-card-menu aria-label="Opciones del trato">⋮</button>
+                </div>
+                <strong id="kanbanDealTitle" style="font-size:13px">Migración Cloud — Grupo Andino</strong>
+                <div class="flex-between">
+                  <span id="kanbanDealAmount" class="tnum" style="font-size:15px;font-weight:700">$42,800</span>
+                  <span class="flex-row" style="gap:6px">
+                    <span class="crm-hint tnum">30 dic</span>
+                    <span class="avatar-badge">RV</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Conectada a #32 y menú #33</span><span class="mono">Kanban</span></div>
+          </article>
+
+          <article id="obj-28" class="lab-card span-8" data-category="E" data-num="28" data-keywords="28 tabla datos inline editing edicion celda seleccion masiva ordenacion">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">28</span><div><h3 class="lab-card__title">Mini Tabla CRM con Edición en Celda</h3><p class="lab-card__sub">Ordenación, selección múltiple, acciones masivas y edición inline (Enter/Esc)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 28">&lt;/&gt;</button>
+            </div>
+            <div id="obj-28-table" class="lab-card__body">
+              <div class="bulk-bar" data-open="false">
+                <span class="tnum" style="font-weight:600;font-size:12px" data-bulk-count>0 seleccionadas</span>
+                <div class="flex-row" style="gap:6px">
+                  <button type="button" class="crm-btn crm-btn--outline" data-bulk-stage>A Negociación</button>
+                  <button type="button" class="crm-btn crm-btn--outline" data-bulk-msg>Enviar mensaje</button>
+                  <button type="button" class="crm-btn crm-btn--danger" data-bulk-delete>Eliminar</button>
+                  <button type="button" class="crm-btn crm-btn--ghost" data-bulk-clear>Limpiar</button>
+                </div>
+              </div>
+              <div class="table-shell">
+                <table class="crm-table">
+                  <thead>
+                    <tr>
+                      <th style="width:36px">
+                        <button type="button" role="checkbox" class="crm-check-btn" data-tbl-master aria-checked="false" aria-label="Seleccionar todas">
+                          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline class="check-path" points="3.5 8.5 6.5 11.5 12.5 4.5"/><line class="mixed-path" x1="3.5" y1="8" x2="12.5" y2="8"/></svg>
+                        </button>
+                      </th>
+                      <th data-col="account" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="account">Cuenta ↕</button></th>
+                      <th data-col="stage" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="stage">Etapa ↕</button></th>
+                      <th data-col="amount" aria-sort="descending" class="text-right"><button type="button" class="sort-btn" data-sort-col="amount">Monto ↕</button></th>
+                      <th data-col="closeDate" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="closeDate">Cierre ↕</button></th>
+                      <th style="width:42px"></th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="flex-between">
+                <span class="crm-hint">Haz clic en cualquier Etapa o Monto para editar en línea.</span>
+                <span class="crm-hint">Total pipeline: <strong class="tnum" style="color:var(--text-primary)" data-tbl-total>$202,500</strong></span>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Total recalculado en vivo</span><span class="mono">inline edit</span></div>
+          </article>
+
+          <article id="obj-29" class="lab-card span-6" data-category="E" data-num="29" data-keywords="29 acordeon propiedades details summary grid-template-rows sin saltos">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">29</span><div><h3 class="lab-card__title">Acordeón de Propiedades sin Saltos</h3><p class="lab-card__sub">Animado por CSS Grid (0fr → 1fr)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 29">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div id="obj-29-acc" class="accordion-list">
+                <div class="accordion-item" data-open="true">
+                  <button type="button" class="accordion-trigger" aria-expanded="true"><span>Datos Fiscales y Facturación</span><svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  <div class="accordion-wrapper"><div class="accordion-inner"><div class="accordion-content">
+                    <div class="flex-between"><span class="muted">RIF / Tax ID</span><span class="mono">J-40928172-4</span></div>
+                    <div class="flex-between"><span class="muted">Condición de pago</span><span>Net 30 días</span></div>
+                  </div></div></div>
+                </div>
+                <div class="accordion-item" data-open="false">
+                  <button type="button" class="accordion-trigger" aria-expanded="false"><span>Atribución y UTM</span><svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  <div class="accordion-wrapper"><div class="accordion-inner"><div class="accordion-content">
+                    <div class="flex-between"><span class="muted">Origen</span><span>Orgánico · LinkedIn</span></div>
+                    <div class="flex-between"><span class="muted">Campaña</span><span class="mono">q4-enterprise-demo</span></div>
+                  </div></div></div>
+                </div>
+                <div class="accordion-item" data-open="false">
+                  <button type="button" class="accordion-trigger" aria-expanded="false"><span>SLA y Soporte</span><svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+                  <div class="accordion-wrapper"><div class="accordion-inner"><div class="accordion-content">
+                    <div class="flex-between"><span class="muted">Respuesta inicial</span><span class="tnum">&lt; 2 horas</span></div>
+                    <div class="flex-between"><span class="muted">Nivel</span><span>Prioritario 24/7</span></div>
+                  </div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Sin medición JS de altura</span><span class="mono">0fr → 1fr</span></div>
+          </article>
+
+          <article id="obj-30" class="lab-card span-6" data-category="E" data-num="30" data-keywords="30 tabs pestanas horizontales indicador deslizante transform flechas">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">30</span><div><h3 class="lab-card__title">Pestañas con Indicador Deslizante</h3><p class="lab-card__sub">Línea inferior por transform + flechas ←/→</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 30">&lt;/&gt;</button>
+            </div>
+            <div id="obj-30-tabs" class="lab-card__body">
+              <div class="tabs-bar" role="tablist" aria-label="Ficha de cuenta">
+                <button type="button" class="tab-btn" role="tab" aria-selected="true">Resumen</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false">Actividad</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false">Archivos</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false">Facturación</button>
+                <div class="tabs-indicator" aria-hidden="true"></div>
+              </div>
+              <div role="tabpanel" class="tab-panel">Resumen ejecutivo: 3 oportunidades abiertas, MRR estimado de $12,400 y próxima revisión el 30 de diciembre.</div>
+              <div role="tabpanel" class="tab-panel" hidden>Actividad reciente: 2 llamadas registradas, 1 correo respondido y propuesta PDF descargada hoy.</div>
+              <div role="tabpanel" class="tab-panel" hidden>Archivos adjuntos: Contrato_Marco_2027.pdf (1.4 MB) y Cotizacion_Licencias.xlsx (320 KB).</div>
+              <div role="tabpanel" class="tab-panel" hidden>Facturación al día: última factura #1042 liquidada vía transferencia hace 9 días.</div>
+            </div>
+            <div class="lab-card__foot"><span>translateX + scaleX</span><span class="mono">tablist</span></div>
+          </article>
+
+          <div class="lab-section-banner" data-category="F"><h2>F. Capas Flotantes, Mensajería y Notificaciones</h2><span>Objetos 31 – 33</span></div>
+
+          <article id="obj-31" class="lab-card span-4" data-category="F" data-num="31" data-keywords="31 modal mensajes focus trap destinatarios combobox canal adjunto borrador">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">31</span><div><h3 class="lab-card__title">Modal para Enviar Mensajes</h3><p class="lab-card__sub">Focus trap, Combobox, canales y protección de borrador</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 31">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <p class="crm-hint">Incluye destinatarios multi-etiqueta, selector Email/Nota/Mensaje, adjunto rápido, alerta si cierras con texto escrito y sincronización con el Glass Sidebar.</p>
+              <div><button id="launchMessageModalBtn" type="button" class="crm-btn">Abrir Modal de Mensajes</button></div>
+            </div>
+            <div class="lab-card__foot"><span>Entrada 180 ms · scale(0.96) → 1</span><span class="mono">role=dialog</span></div>
+          </article>
+
+          <article id="obj-32" class="lab-card span-4" data-category="F" data-num="32" data-keywords="32 slide over drawer inspector lateral 400px contacto">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">32</span><div><h3 class="lab-card__title">Slide-Over Drawer (400px)</h3><p class="lab-card__sub">Inspector lateral que edita la Mini Tabla #28 en vivo</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 32">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <p class="crm-hint">Formulario en una sola columna (solo Nombre + Apellido emparejados), 280 ms con curva --ease-drawer y botón Deshacer al guardar.</p>
+              <div><button id="launchDrawerBtn" type="button" class="crm-btn crm-btn--outline">Abrir Inspector Lateral</button></div>
+            </div>
+            <div class="lab-card__foot"><span>Transición 280 ms</span><span class="mono">drawer</span></div>
+          </article>
+
+          <article id="obj-33" class="lab-card span-4" data-category="F" data-num="33" data-keywords="33 toasts apilados deshacer menu contextual popover">
+            <div class="lab-card__head">
+              <div class="lab-card__title-wrap"><span class="lab-card__num">33</span><div><h3 class="lab-card__title">Toasts Apilados y Menú Contextual</h3><p class="lab-card__sub">Pausa en hover, acción Deshacer y popover (⋮)</p></div></div>
+              <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-copy-card aria-label="Copiar snippet 33">&lt;/&gt;</button>
+            </div>
+            <div class="lab-card__body">
+              <div class="flex-row" style="gap:6px">
+                <button type="button" class="crm-btn crm-btn--outline" data-fire-toast="ok">Toast OK</button>
+                <button type="button" class="crm-btn crm-btn--outline" data-fire-toast="warn">Warn</button>
+                <button type="button" class="crm-btn crm-btn--outline" data-fire-toast="err">Error</button>
+                <button type="button" class="crm-btn crm-btn--outline" data-fire-toast="info">Info</button>
+              </div>
+              <div class="flex-row" style="padding-top:4px">
+                <button id="launchContextMenuBtn" type="button" class="crm-btn crm-btn--ghost" style="border:1px solid var(--border-control)">Menú contextual ⋮</button>
+              </div>
+            </div>
+            <div class="lab-card__foot"><span>Origin anclado al disparador</span><span class="mono">popover</span></div>
+          </article>
+
+          <div id="catalogEmptyState" class="catalog-empty-state" role="status" aria-live="polite" hidden>
+            <div class="catalog-empty-state__text">
+              <strong>Sin coincidencias en el catálogo</strong>
+              <span>No se encontraron objetos para «<span id="catalogEmptyQuery" class="mono"></span>».</span>
+            </div>
+            <button id="catalogClearSearchBtn" type="button" class="crm-btn crm-btn--outline">Limpiar búsqueda (Esc)</button>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="messageModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <h2 id="messageModalTitle" style="font-size:14px;font-weight:700">Enviar mensaje comercial</h2>
+          <p class="crm-hint">Sincroniza automáticamente con la bandeja del Glass Sidebar</p>
+        </div>
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-modal-close aria-label="Cerrar modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalUnsavedBanner" class="unsaved-banner" hidden>
+          <span>Tienes un borrador sin enviar. ¿Descartar cambios?</span>
+          <span class="flex-row" style="gap:6px">
+            <button id="modalKeepEditing" type="button" class="crm-btn crm-btn--outline">Seguir editando</button>
+            <button id="modalDiscard" type="button" class="crm-btn crm-btn--danger">Descartar</button>
+          </span>
+        </div>
+
+        <div class="crm-field">
+          <label class="crm-label">Canal</label>
+          <div id="modalChannelSeg" class="segmented-control" role="radiogroup" aria-label="Canal de envío">
+            <div class="segmented-control__thumb" aria-hidden="true"></div>
+            <button type="button" class="segmented-control__btn" role="radio" data-value="Email" aria-checked="true" tabindex="0">Email</button>
+            <button type="button" class="segmented-control__btn" role="radio" data-value="Nota interna" aria-checked="false" tabindex="-1">Nota interna</button>
+            <button type="button" class="segmented-control__btn" role="radio" data-value="Mensaje" aria-checked="false" tabindex="-1">Mensaje</button>
+          </div>
+        </div>
+
+        <div class="crm-field">
+          <label class="crm-label">Destinatarios</label>
+          <div id="modalRecipientsCombo" class="combobox-wrap">
+            <div class="combo-multi-box">
+              <span data-combo-chips class="chips-wrap" style="gap:4px"></span>
+              <input type="text" class="combo-multi-input" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="modal-rcpt-list" placeholder="Añadir cuenta..." autocomplete="off">
+            </div>
+            <div id="modal-rcpt-list" class="crm-popover-panel" role="listbox" data-open="false"></div>
+          </div>
+        </div>
+
+        <div class="crm-field">
+          <label class="crm-label" for="modalSubject">Asunto</label>
+          <div class="crm-input-wrap"><input id="modalSubject" type="text" class="crm-input" placeholder="Seguimiento propuesta Q4"></div>
+        </div>
+
+        <div class="crm-field">
+          <label class="crm-label" for="modalBody"><span>Mensaje</span><span id="modalBodyCounter" class="char-counter tnum">0 / 400</span></label>
+          <textarea id="modalBody" class="crm-textarea" placeholder="Escribe el mensaje para el cliente o el equipo..."></textarea>
+        </div>
+
+        <div class="flex-between">
+          <label class="crm-btn crm-btn--outline" style="cursor:pointer">
+            <input id="modalAttachInput" type="file" hidden>
+            Adjuntar archivo
+          </label>
+          <span id="modalAttachLabel" class="crm-hint mono">Sin adjunto</span>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="crm-btn crm-btn--ghost" data-modal-close>Cancelar</button>
+        <button id="modalSendBtn" type="button" class="crm-btn">
+          <span class="crm-btn__layer crm-btn__label">Enviar mensaje</span>
+          <span class="crm-btn__layer crm-btn__spinner" aria-hidden="true"><svg class="spinner-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><circle cx="12" cy="12" r="9" opacity="0.28"/><path d="M21 12a9 9 0 0 0-9-9" stroke-linecap="round"/></svg></span>
+          <span class="crm-btn__layer crm-btn__done">Enviado ✓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="contactDrawer" class="overlay-backdrop drawer-backdrop" data-open="false" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="modal-head">
+        <div>
+          <span class="crm-hint">Inspector Lateral · 400px</span>
+          <h2 id="drawerTitle" style="font-size:15px;font-weight:700">Grupo Andino</h2>
+        </div>
+        <button type="button" class="crm-btn crm-btn--ghost crm-btn--icon" data-drawer-close aria-label="Cerrar inspector">×</button>
+      </div>
+      <div class="drawer-body">
+        <div id="drawerUnsavedBanner" class="unsaved-banner" hidden>
+          <span>Cambios sin guardar.</span>
+          <span class="flex-row" style="gap:6px">
+            <button id="drawerKeepEditing" type="button" class="crm-btn crm-btn--outline">Seguir</button>
+            <button id="drawerDiscard" type="button" class="crm-btn crm-btn--danger">Descartar</button>
+          </span>
+        </div>
+        <div class="form-pair">
+          <div class="crm-field"><label class="crm-label" for="drFirstName">Nombre</label><div class="crm-input-wrap"><input id="drFirstName" type="text" class="crm-input"></div></div>
+          <div class="crm-field"><label class="crm-label" for="drLastName">Apellido</label><div class="crm-input-wrap"><input id="drLastName" type="text" class="crm-input"></div></div>
+        </div>
+        <div class="crm-field"><label class="crm-label" for="drAccount">Cuenta</label><div class="crm-input-wrap"><input id="drAccount" type="text" class="crm-input"></div></div>
+        <div class="crm-field">
+          <label class="crm-label" for="drStage">Etapa</label>
+          <div class="crm-input-wrap">
+            <select id="drStage" class="crm-input">
+              <option value="Prospecto">Prospecto</option>
+              <option value="Calificado">Calificado</option>
+              <option value="Propuesta">Propuesta</option>
+              <option value="Negociación">Negociación</option>
+              <option value="Ganado">Ganado</option>
+            </select>
+          </div>
+        </div>
+        <div class="crm-field"><label class="crm-label" for="drAmount">Monto (USD)</label><div class="crm-input-wrap"><input id="drAmount" type="number" class="crm-input tnum" min="0" step="100"></div></div>
+        <div class="crm-field"><label class="crm-label" for="drNotes">Notas internas</label><textarea id="drNotes" class="crm-textarea"></textarea></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="crm-btn crm-btn--ghost" data-drawer-close>Cancelar</button>
+        <button id="drawerSaveBtn" type="button" class="crm-btn">Guardar ficha</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cssExportModal" class="overlay-backdrop" data-open="false" role="dialog" aria-modal="true" aria-labelledby="cssExportTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="cssExportTitle" style="font-size:14px;font-weight:700">Exportar tokens :root CSS</h2>
+        <button id="cssExportClose" type="button" class="crm-btn crm-btn--ghost crm-btn--icon" aria-label="Cerrar">×</button>
+      </div>
+      <div class="modal-body">
+        <pre id="cssExportPre" class="css-export-pre"></pre>
+      </div>
+      <div class="modal-foot">
+        <span class="crm-hint">Listo para copiar a producción</span>
+        <button id="cssExportCopy" type="button" class="crm-btn">Copiar bloque CSS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rowContextMenu" class="context-menu" role="menu" data-open="false">
+    <button type="button" role="menuitem" class="context-menu__item" data-menu-action="inspect"><span>Inspeccionar ficha</span><span class="muted">→</span></button>
+    <button type="button" role="menuitem" class="context-menu__item" data-menu-action="message"><span>Enviar mensaje</span><span class="muted">#31</span></button>
+    <button type="button" role="menuitem" class="context-menu__item" data-menu-action="won"><span>Marcar como Ganado</span><span class="status-dot" style="background:#0D9488"></span></button>
+    <div class="context-menu__sep" role="separator"></div>
+    <button type="button" role="menuitem" class="context-menu__item danger" data-menu-action="archive"><span>Archivar trato</span><span>⌫</span></button>
+  </div>
+
+  <div id="toastViewport" class="toast-viewport" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

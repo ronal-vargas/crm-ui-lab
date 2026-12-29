@@ -1,0 +1,92 @@
+# CRM UI Lab
+
+Catálogo interactivo, laboratorio de temas en vivo y librería de **33 controles CRM en HTML5, CSS3 (`@layer`) y JavaScript ES6 puro** (cero frameworks y cero dependencias externas), diseñado para que cualquier desarrollador copie componentes y le aplique una piel minimalista y accesible a su CRM.
+
+> **Demo en vivo (GitHub Pages):** [https://ronal-vargas.github.io/crm-ui-lab/](https://ronal-vargas.github.io/crm-ui-lab/)
+
+---
+
+## Qué incluye
+
+- **1. Motor de Perfiles & Tokens CSS (`ThemeStudio`)**:
+  - 4 pieles prediseñadas: **Twenty Light**, **Linear Dark**, **Espresso Mono** y **Graphite & Electric Lime**.
+  - Creación de perfiles personalizados (persistencia JSON en FastAPI local o `localStorage` automático en modo demo estático) y restauración segura de prediseñados.
+  - Editor cromático en vivo con auditoría perceptual **WCAG 2.2 AA + APCA `Lc`**, 8 tipografías, escala de radios (`0px`–`12px`), densidad (`Estándar` / `Compacta 0.78×`) y **exportador CSS `:root`**.
+- **2. Motor de Backgrounds & Lienzo (`BackgroundManager`)**:
+  - `01 · Mesh gradient` (4 colores editables en vivo, CSS puro).
+  - `02 · Aurora` (3 cintas animadas con Play/Pause, velocidad, opacidad y modo de onda).
+  - `03 · Imagen personalizada` (drag & drop, opacidad, blur y ajuste `cover`/`contain`/`repeat`).
+  - `04 · Dithering` (Bayer 4×4 en Canvas 2D con selector de 2 colores o sincronización de marca).
+  - `05 · Rejilla de puntos` (Canvas interactivo reactivo al cursor/touch con 0% CPU en reposo).
+- **Floating Glass Sidebar**: colapsable (`Ctrl+B` / `⌘B`), tooltips flotantes, bandeja de mensajes sincronizada con el Modal `#31` y **Modo cristal** aplicable a todas las tarjetas `.lab-card`.
+- **33 Objetos Interactivos (`#01`–`#33`)**:
+  - **A. Entradas y Numéricos (01–07):** validación tardía (*Reward Early, Punish Late*), moneda/teléfono con `tabular-nums`, API token con entropía, buscador global (`Ctrl+K` / `⌘K`), stepper acelerado, slider simple/doble y textarea auto-grow.
+  - **B. Selección y Pastillas (08–13):** switch toggle, checkbox tri-estado, radio pills / segmented control deslizante, radio clásico, filter pills y chips dinámicos.
+  - **C. Listas, Fechas y Archivos (14–19):** dropdown select custom, listbox multi-select (`Space`), combobox WAI-ARIA 1.2 (`aria-activedescendant`), date & time picker, swatch/hex picker y file dropzone.
+  - **D. Botones y Progreso (20–23):** jerarquía de botones + smart tooltips (`500 ms → 0 ms`) + split button, botón asíncrono sin salto de ancho, progress bar (3 formatos), quota meter y skeletons.
+  - **E. KPI, Datos y Contenedores (24–30):** sparkline SVG, micro-barras, bullet chart, tarjeta Kanban, tabla CRM con edición en celda y barra masiva, acordeón CSS Grid (`0fr → 1fr`) y tabs deslizantes.
+  - **F. Capas Flotantes (31–33):** modal de mensajes con protección de borrador, slide-over drawer (`400px`) y toasts apilados con `Deshacer` + menú contextual (`⋮`).
+
+---
+
+## Guía Maestra para Desarrolladores y Agentes de IA
+
+Toda la especificación genérica (tokens OKLCH, reglas WCAG 2.2/APCA, 7 leyes de movimiento GPU-only, 8 recetas copiables A–H, contratos de los 33 controles, checklist de 25 reglas de auditoría y prompt maestro para agentes) está unificada en:
+
+👉 **[CRM_UI_LAB_MASTER_GUIDE.md](./CRM_UI_LAB_MASTER_GUIDE.md)**
+
+---
+
+## Cómo copiar y usar en tu CRM
+
+1. Abre la demo y ajusta tu tema en **ThemeStudio**.
+2. Pulsa **Exportar `:root`** y pega las variables en tu hoja de estilos global (junto con las capas `@layer reset, tokens, base, layouts, components, utilities;`).
+3. Haz clic en **`</>`** en cualquier tarjeta para copiar su HTML y extrae su clase ES6 desde `static/js/` (o usa `CRM_UI_LAB_MASTER_GUIDE.md` para que un agente lo adapte a React, Vue, Svelte, etc.).
+
+---
+
+## Estructura del repositorio
+
+```text
+crm-ui-lab/
+├── static/                         # Portal 100% estático (publicado en GitHub Pages)
+│   ├── index.html
+│   ├── favicon.svg / favicon.ico
+│   ├── .nojekyll
+│   ├── css/                        # @layer, sidebar, controles y backgrounds
+│   └── js/                         # Clases ES6 independientes sin dependencias
+├── app/                            # Backend opcional FastAPI (persistencia JSON local)
+│   ├── main.py
+│   └── data/color_profiles.json
+├── .github/workflows/
+│   └── deploy-pages.yml            # Despliegue automático a GitHub Pages
+├── CRM_UI_LAB_MASTER_GUIDE.md      # Manual maestro genérico + reglas para agentes IA
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Ejecutar localmente
+
+### Opción 1 — Modo Estático (igual que GitHub Pages)
+No requiere build ni Node.js. Sirve `static/` con cualquier servidor estático:
+```bash
+python -m http.server 8080 --directory static
+```
+Abre `http://127.0.0.1:8080`. Los perfiles personalizados y preferencias se guardan en `localStorage`.
+
+### Opción 2 — Con Backend FastAPI (persistencia JSON en disco)
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate  |  Linux/WSL: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+Abre `http://127.0.0.1:8000`. Los perfiles creados se guardan en `app/data/color_profiles.json` y las imágenes subidas en `static/uploads/`.
+
+---
+
+## Licencia
+
+Distribuido como recurso abierto para la comunidad frontend. Ajusta la licencia (p. ej. `MIT`) según tus necesidades antes de publicar.

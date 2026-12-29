@@ -1,0 +1,245 @@
+{
+  "activeProfileId": "graphite-lime",
+  "profiles": {
+    "twenty-light": {
+      "id": "twenty-light",
+      "label": "Twenty Light",
+      "swatch": "#FFFFFF",
+      "builtin": true,
+      "ctaUsesAccent": false,
+      "font": "Inter",
+      "radius": 8,
+      "density": "standard",
+      "glassCards": false,
+      "background": "none",
+      "bgConfig": {
+        "meshColors": [
+          "#2BFF4F",
+          "#00B3FF",
+          "#7A5CFF",
+          "#FF5AA0"
+        ],
+        "aurora": {
+          "playing": true,
+          "speed": 7,
+          "opacity": 62,
+          "mode": "wave"
+        },
+        "image": {
+          "url": "",
+          "name": "",
+          "opacity": 55,
+          "blur": 0,
+          "fit": "cover"
+        },
+        "dither": {
+          "useBrand": true,
+          "color1": "#0B0D12",
+          "color2": "#C7F000",
+          "pixelSize": 3
+        }
+      },
+      "tokens": {
+        "--bg-canvas": "#F7F8FA",
+        "--bg-surface": "#FFFFFF",
+        "--bg-elevated": "#F0F2F5",
+        "--border-subtle": "#DFE1E5",
+        "--border-control": "#8C9198",
+        "--text-primary": "#101317",
+        "--text-secondary": "#494D54",
+        "--text-muted": "#686C73",
+        "--accent-primary": "#215CD0",
+        "--cta-solid-bg": "#15171B",
+        "--cta-solid-fg": "#FFFFFF",
+        "--status-ok-fg": "#005220",
+        "--status-ok-bg": "#E0F7E5",
+        "--status-warn-fg": "#733900",
+        "--status-warn-bg": "#FFEFD1",
+        "--status-err-fg": "#8F151E",
+        "--status-err-bg": "#FFE8E6",
+        "--status-info-fg": "#154694",
+        "--status-info-bg": "#E3F1FF"
+      }
+    },
+    "linear-dark": {
+      "id": "linear-dark",
+      "label": "Linear Dark",
+      "swatch": "#5E6AD2",
+      "builtin": true,
+      "ctaUsesAccent": true,
+      "font": "Inter",
+      "radius": 8,
+      "density": "standard",
+      "glassCards": false,
+      "background": "none",
+      "bgConfig": {
+        "meshColors": [
+          "#2BFF4F",
+          "#00B3FF",
+          "#7A5CFF",
+          "#FF5AA0"
+        ],
+        "aurora": {
+          "playing": true,
+          "speed": 7,
+          "opacity": 62,
+          "mode": "wave"
+        },
+        "image": {
+          "url": "",
+          "name": "",
+          "opacity": 55,
+          "blur": 0,
+          "fit": "cover"
+        },
+        "dither": {
+          "useBrand": true,
+          "color1": "#0B0D12",
+          "color2": "#C7F000",
+          "pixelSize": 3
+        }
+      },
+      "tokens": {
+        "--bg-canvas": "#08090A",
+        "--bg-surface": "#0F1011",
+        "--bg-elevated": "#191A1B",
+        "--border-subtle": "#23252A",
+        "--border-control": "#5E636E",
+        "--text-primary": "#EEF0F3",
+        "--text-secondary": "#B4B8C0",
+        "--text-muted": "#8A8F98",
+        "--accent-primary": "#5E6AD2",
+        "--cta-solid-bg": "#5E6AD2",
+        "--cta-solid-fg": "#FFFFFF",
+        "--status-ok-fg": "#89E2A2",
+        "--status-ok-bg": "#0E2615",
+        "--status-warn-fg": "#FBC369",
+        "--status-warn-bg": "#2F1E02",
+        "--status-err-fg": "#FFA29F",
+        "--status-err-bg": "#361413",
+        "--status-info-fg": "#98CBFF",
+        "--status-info-bg": "#132139"
+      }
+    },
+    "espresso-mono": {
+      "id": "espresso-mono",
+      "label": "Espresso Mono",
+      "swatch": "#171717",
+      "builtin": true,
+      "ctaUsesAccent": true,
+      "font": "Inter",
+      "radius": 6,
+      "density": "standard",
+      "glassCards": false,
+      "background": "none",
+      "bgConfig": {
+        "meshColors": [
+          "#2BFF4F",
+          "#00B3FF",
+          "#7A5CFF",
+          "#FF5AA0"
+        ],
+        "aurora": {
+          "playing": true,
+          "speed": 7,
+          "opacity": 62,
+          "mode": "wave"
+        },
+        "image": {
+          "url": "",
+          "name": "",
+          "opacity": 55,
+          "blur": 0,
+          "fit": "cover"
+        },
+        "dither": {
+          "useBrand": true,
+          "color1": "#0B0D12",
+          "color2": "#C7F000",
+          "pixelSize": 3
+        }
+      },
+      "tokens": {
+        "--bg-canvas": "#F6F6F5",
+        "--bg-surface": "#FFFFFF",
+        "--bg-elevated": "#EDEDEB",
+        "--border-subtle": "#E2E2DF",
+        "--border-control": "#878782",
+        "--text-primary": "#171717",
+        "--text-secondary": "#4A4A48",
+        "--text-muted": "#6E6E6A",
+        "--accent-primary": "#171717",
+        "--cta-solid-bg": "#171717",
+        "--cta-solid-fg": "#FFFFFF",
+        "--status-ok-fg": "#0A5427",
+        "--status-ok-bg": "#E4F5EA",
+        "--status-warn-fg": "#753B00",
+        "--status-warn-bg": "#FDF0D5",
+        "--status-err-fg": "#8E1720",
+        "--status-err-bg": "#FCE8E6",
+        "--status-info-fg": "#1F2937",
+        "--status-info-bg": "#EAECEF"
+      }
+    },
+    "graphite-lime": {
+      "id": "graphite-lime",
+      "label": "Graphite & Electric Lime",
+      "swatch": "#C7F000",
+      "builtin": true,
+      "ctaUsesAccent": true,
+      "font": "Montserrat",
+      "radius": 8,
+      "density": "standard",
+      "glassCards": false,
+      "background": "none",
+      "bgConfig": {
+        "meshColors": [
+          "#2BFF4F",
+          "#00B3FF",
+          "#7A5CFF",
+          "#FF5AA0"
+        ],
+        "aurora": {
+          "playing": true,
+          "speed": 7,
+          "opacity": 62,
+          "mode": "wave"
+        },
+        "image": {
+          "url": "",
+          "name": "",
+          "opacity": 55,
+          "blur": 0,
+          "fit": "cover"
+        },
+        "dither": {
+          "useBrand": true,
+          "color1": "#0B0D12",
+          "color2": "#C7F000",
+          "pixelSize": 3
+        }
+      },
+      "tokens": {
+        "--bg-canvas": "#0B0D12",
+        "--bg-surface": "#171D26",
+        "--bg-elevated": "#202834",
+        "--border-subtle": "#283241",
+        "--border-control": "#64748B",
+        "--text-primary": "#F1F5F9",
+        "--text-secondary": "#CBD5E1",
+        "--text-muted": "#94A3B8",
+        "--accent-primary": "#C7F000",
+        "--cta-solid-bg": "#C7F000",
+        "--cta-solid-fg": "#0B0D12",
+        "--status-ok-fg": "#A3F7B5",
+        "--status-ok-bg": "#0F291A",
+        "--status-warn-fg": "#FCD34D",
+        "--status-warn-bg": "#2E2006",
+        "--status-err-fg": "#FDA4AF",
+        "--status-err-bg": "#351319",
+        "--status-info-fg": "#7DD3FC",
+        "--status-info-bg": "#0F2537"
+      }
+    }
+  }
+}
