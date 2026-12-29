@@ -19,3 +19,22 @@ Thumbs.db
 
 # Artefactos temporales internos de herramientas
 .github/modernize/
+
+# Flutter / Dart build & ephemeral files
+flutter/**/.dart_tool/
+flutter/**/build/
+flutter/**/.flutter-plugins
+flutter/**/.flutter-plugins-dependencies
+flutter/**/android/.gradle/
+flutter/**/android/app/debug/
+flutter/**/android/app/profile/
+flutter/**/android/app/release/
+flutter/**/android/local.properties
+flutter/**/ios/Pods/
+flutter/**/ios/.symlinks/
+flutter/dist/*.apk
+*.iml
+
+# Keep compiled Flutter Web build tracked for GitHub Pages
+!static/flutter-web/
+!static/flutter-web/**

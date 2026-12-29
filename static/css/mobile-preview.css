@@ -1,0 +1,485 @@
+/* CRM UI Lab — Simulated Mobile Preview & Flutter APK Download Hub */
+:root {
+  --mp-bg: #0B0D12;
+  --mp-surface: #141821;
+  --mp-elevated: #1D2330;
+  --mp-border: rgba(255, 255, 255, 0.10);
+  --mp-text: #F1F5F9;
+  --mp-muted: #94A3B8;
+  --mp-accent: #C7F000;
+  --mp-accent-fg: #0B0D12;
+  --mp-radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(900px 520px at 14% 8%, rgba(15, 123, 108, 0.24), transparent 62%),
+    radial-gradient(840px 500px at 88% 12%, rgba(199, 240, 0, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 50% 98%, rgba(94, 106, 210, 0.18), transparent 62%),
+    var(--mp-bg);
+  color: var(--mp-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.mp-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 22px;
+  background: rgba(11, 13, 18, 0.78);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--mp-border);
+}
+
+.mp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--mp-accent);
+  color: var(--mp-accent-fg);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.mp-brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.mp-brand-sub {
+  font-size: 11.5px;
+  color: var(--mp-muted);
+}
+
+.mp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--mp-border);
+  background: var(--mp-surface);
+  color: var(--mp-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.mp-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: var(--mp-elevated);
+}
+
+.mp-btn--accent {
+  background: var(--mp-accent);
+  color: var(--mp-accent-fg);
+  border-color: var(--mp-accent);
+}
+
+.mp-btn--accent:hover {
+  background: #d8ff2b;
+  border-color: #d8ff2b;
+}
+
+.mp-btn[aria-pressed="true"] {
+  border-color: var(--mp-accent);
+  background: rgba(199, 240, 0, 0.14);
+  color: #E8FF75;
+}
+
+.mp-grid {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 20px 22px 42px;
+  display: grid;
+  grid-template-columns: 310px minmax(360px, 1fr) 330px;
+  gap: 22px;
+  align-items: start;
+}
+
+.mp-panel {
+  background: rgba(20, 24, 33, 0.84);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--mp-border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mp-section-title {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--mp-muted);
+}
+
+.mp-device-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.mp-skin-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.mp-skin-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--mp-border);
+  background: var(--mp-elevated);
+  color: var(--mp-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.mp-skin-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.mp-skin-btn[aria-pressed="true"] {
+  border-color: var(--mp-accent);
+  background: rgba(199, 240, 0, 0.12);
+}
+
+.mp-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.mp-skin-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mp-skin-tag {
+  font-size: 10px;
+  color: var(--mp-muted);
+  font-weight: 500;
+}
+
+.mp-view-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+/* Center Smartphone Chassis */
+.mp-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mp-stage-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--mp-muted);
+}
+
+.mp-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--mp-border);
+  color: var(--mp-text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mp-chassis-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+  padding: 6px 0 12px;
+}
+
+.mp-phone {
+  position: relative;
+  padding: 13px;
+  border-radius: 46px;
+  background: linear-gradient(145deg, #2D3342 0%, #161922 50%, #262C3B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    0 34px 90px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: width 0.28s cubic-bezier(.22, 1, .36, 1), height 0.28s cubic-bezier(.22, 1, .36, 1), border-radius 0.24s ease;
+}
+
+.mp-phone::before,
+.mp-phone::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  border-radius: 2px;
+  background: #3A4254;
+}
+
+.mp-phone::before {
+  left: -4px;
+  top: 120px;
+  height: 54px;
+  box-shadow: 0 68px 0 #3A4254;
+}
+
+.mp-phone::after {
+  right: -4px;
+  top: 146px;
+  height: 74px;
+}
+
+.mp-phone[data-device="tablet"] {
+  border-radius: 28px;
+}
+
+.mp-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: var(--phone-w, 412px);
+  height: var(--phone-h, 815px);
+  border-radius: 34px;
+  overflow: hidden;
+  background: #D6CDC1;
+  transition: width 0.28s cubic-bezier(.22, 1, .36, 1), height 0.28s cubic-bezier(.22, 1, .36, 1), border-radius 0.24s ease;
+}
+
+.mp-phone[data-device="tablet"] .mp-screen {
+  border-radius: 16px;
+}
+
+.mp-statusbar {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0F1218;
+  color: #F8FAFC;
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+  z-index: 4;
+}
+
+.mp-camera-island {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 82px;
+  height: 20px;
+  border-radius: 999px;
+  background: #020305;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+.mp-phone[data-device="pixel"] .mp-camera-island {
+  width: 14px;
+  height: 14px;
+}
+
+.mp-phone[data-device="tablet"] .mp-camera-island {
+  width: 10px;
+  height: 10px;
+}
+
+.mp-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+}
+
+.mp-iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #0B0D12;
+}
+
+.mp-homebar {
+  flex-shrink: 0;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: #0F1218;
+}
+
+.mp-homebar span {
+  width: 116px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+/* APK & Reuse Column */
+.mp-apk-hero {
+  background: linear-gradient(155deg, rgba(199, 240, 0, 0.14), rgba(15, 123, 108, 0.16));
+  border: 1px solid rgba(199, 240, 0, 0.30);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-apk-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mp-apk-desc {
+  margin: 0;
+  font-size: 12px;
+  color: #CBD5E1;
+  line-height: 1.45;
+}
+
+.mp-apk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: #CBD5E1;
+}
+
+.mp-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #0F172A;
+}
+
+.mp-qr-box {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.mp-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mp-qr-copy {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.mp-qr-copy strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 12.5px;
+}
+
+.mp-code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0A0C12;
+  border: 1px solid var(--mp-border);
+  color: #E2E8F0;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.mp-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--mp-accent);
+  color: var(--mp-accent-fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  z-index: 60;
+}
+
+.mp-toast[data-open="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1180px) {
+  .mp-grid {
+    grid-template-columns: 1fr;
+  }
+  .mp-stage {
+    order: -1;
+  }
+}

@@ -256,6 +256,8 @@ document.addEventListener('DOMContentLoaded', () => {
         studio.openExportModal();
       } else if (action === 'spatial-demo') {
         window.location.href = './spatial-dashboard.html';
+      } else if (action === 'flutter-mobile') {
+        window.location.href = './mobile-preview.html';
       }
     },
     onToggle: (isExpanded) => {

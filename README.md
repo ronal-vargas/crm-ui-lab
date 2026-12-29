@@ -2,7 +2,26 @@
 
 Catálogo interactivo, laboratorio de temas en vivo y librería de **43 controles CRM en HTML5, CSS3 (`@layer`) y JavaScript ES6 puro** (cero frameworks y cero dependencias externas), más una **Vista Demo Espacial completa** (`spatial-dashboard.html`) con agenda de meses/días/horas para que cualquier desarrollador copie componentes y le aplique una piel minimalista, editorial, táctil o glassmórfica accesible a su CRM.
 
-> **Demo en vivo (GitHub Pages):** [https://ronal-vargas.github.io/crm-ui-lab/](https://ronal-vargas.github.io/crm-ui-lab/)
+> **Demo en vivo (GitHub Pages):** [https://ronal-vargas.github.io/crm-ui-lab/](https://ronal-vargas.github.io/crm-ui-lab/)  
+> **Simulador Móvil Flutter en vivo:** [https://ronal-vargas.github.io/crm-ui-lab/mobile-preview.html](https://ronal-vargas.github.io/crm-ui-lab/mobile-preview.html)  
+> **Descargar Demo Android (.APK):** [crm-ui-lab-demo.apk (`v1.0.0-flutter`)](https://github.com/ronal-vargas/crm-ui-lab/releases/download/v1.0.0-flutter/crm-ui-lab-demo.apk)
+
+---
+
+## Versión Flutter Reutilizable (`flutter/`)
+
+Todo el sistema de diseño está portado a **Flutter** con **0 dependencias externas** (solo Flutter SDK):
+
+- **`flutter/packages/crm_ui_lab_kit`**: paquete reutilizable listo para copiar o importar en cualquier app Flutter (`9` skins con **72/72 pares WCAG 2.2 AA**, `6` fondos ambientales, cristal espacial `CrmGlassSurface`/`CrmGlassSidebar`, los **43 controles interactivos `#01`–`#43`**, Post-its/Corcho/Legal Pad aislados del tema oscuro y `CrmSchedulePlanner`).
+- **`flutter/apps/crm_ui_lab_demo`**: app demo móvil/tablet/web con arquitectura MVVM (`ChangeNotifier` + `ListenableBuilder`), catálogo buscable con botón `</>` para copiar snippets Dart, Dashboard Espacial de 7 vistas y `ThemeStudio` móvil.
+- **`static/mobile-preview.html`**: simulador realista de smartphone (`Pixel 9`, `iPhone 16 Pro`, `Compacto`, `Tablet` + rotación) ejecutando la compilación real de **Flutter Web** (`static/flutter-web/`) con selector externo en vivo de los 9 skins, código QR SVG escaneable y descarga directa del `.APK`.
+
+```yaml
+# Reutilizar el kit en cualquier proyecto Flutter:
+dependencies:
+  crm_ui_lab_kit:
+    path: ../ruta/a/crm-ui-lab/flutter/packages/crm_ui_lab_kit
+```
 
 ---
 

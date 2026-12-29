@@ -1,11 +1,15 @@
 import hashlib
 import json
+import mimetypes
 import re
 import unicodedata
 from copy import deepcopy
 from pathlib import Path
 from typing import Dict, Optional
 from urllib.parse import unquote
+
+mimetypes.add_type("application/wasm", ".wasm")
+mimetypes.add_type("application/javascript", ".js")
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.staticfiles import StaticFiles
